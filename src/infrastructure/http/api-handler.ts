@@ -71,7 +71,7 @@ function enforceRateLimit(request: Request, services: RuntimeServices): void {
       code: 'RATE_LIMITED',
       httpStatus: 429,
       userMessage: 'Too many requests from this device in a short time.',
-      recovery: 'Wait a moment and try again. If anyone is in danger, call 112 now.',
+      recovery: 'Wait a moment and try again.',
       retryable: true,
       retryAfterSeconds: decision.retryAfterSeconds,
     });

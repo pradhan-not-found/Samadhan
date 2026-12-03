@@ -34,10 +34,13 @@ describe('API route handlers (no Supabase configured)', () => {
     resetRuntimeServicesForTests();
   });
 
-  it('health responds and is never cached', () => {
-    const response = health();
+  it('health responds, reports the database and is never cached', async () => {
+    const response = await health();
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
+    const body = (await response.json()) as { status: string; database: { ok: boolean } };
+    expect(body.database.ok).toBe(true);
+    expect(body.status).toBe('ok');
   });
 
   it('session returns user: null for anonymous visitors', async () => {

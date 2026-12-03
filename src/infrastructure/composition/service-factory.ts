@@ -29,6 +29,13 @@ import { OpenMeteoWeatherVerifier } from '../verifiers/open-meteo-weather-verifi
 
 export type StorageMode = 'supabase' | 'memory';
 
+/** Result of a cheap read against the profiles table; never contains data or secrets. */
+export interface DatabaseStatus {
+  readonly ok: boolean;
+  readonly code?: string;
+  readonly message?: string;
+}
+
 export interface RuntimeServices {
   readonly config: ServerConfig;
   readonly rateLimiter: TokenBucketRateLimiter;
@@ -45,6 +52,8 @@ export interface RuntimeServices {
   readonly keyVault: ApiKeyVault | null;
   readonly keyVerifier: ApiKeyVerifier;
   readonly usage: UsageRepository;
+  /** Checks that the server can read its tables (used by /api/health). */
+  readonly probeDatabase: () => Promise<DatabaseStatus>;
   readonly now: () => Date;
 }
 
@@ -66,7 +75,10 @@ export function geminiConfig(config: ServerConfig) {
   };
 }
 
-type StorageServices = Pick<RuntimeServices, 'reports' | 'accounts' | 'identity' | 'storage' | 'keyVault' | 'usage'>;
+type StorageServices = Pick<
+  RuntimeServices,
+  'reports' | 'accounts' | 'identity' | 'storage' | 'keyVault' | 'usage' | 'probeDatabase'
+>;
 
 function buildStorage(config: ServerConfig): StorageServices {
   const cipher = config.keyEncryptionSecret === null ? null : new KeyCipher(config.keyEncryptionSecret);
@@ -78,6 +90,7 @@ function buildStorage(config: ServerConfig): StorageServices {
       accounts: new InMemoryAccountRepository(),
       identity: null,
       storage: 'memory',
+      probeDatabase: () => Promise.resolve({ ok: true }),
     };
   }
   const { url, anonKey, serviceRoleKey } = config.supabase;
@@ -89,6 +102,10 @@ function buildStorage(config: ServerConfig): StorageServices {
     accounts: new SupabaseAccountRepository(admin),
     identity: new SupabasePasswordIdentityProvider(admin, url, anonKey),
     storage: 'supabase',
+    probeDatabase: async () => {
+      const { error } = await admin.from('user_profiles').select('id', { head: true, count: 'exact' });
+      return error ? { ok: false, code: error.code, message: error.message.slice(0, 160) } : { ok: true };
+    },
   };
 }
 
