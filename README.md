@@ -177,8 +177,7 @@ src/
 
 ## Getting started
 
-**Requirements:** Node.js 24 and a Supabase project. To deploy on Vercel, follow
-[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+**Requirements:** Node.js 24 and a Supabase project.
 
 ```bash
 npm install
