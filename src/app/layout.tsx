@@ -42,7 +42,7 @@ const JSON_LD = {
 
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
