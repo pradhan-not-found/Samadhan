@@ -12,6 +12,14 @@
   Next.js 16 · React 19 · TypeScript (strict) · Google Gemini · Supabase · Vitest
 </p>
 
+<p align="center">
+  <a href="https://samadhan-in.vercel.app"><strong>Live: samadhan-in.vercel.app</strong></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/landing-hero.webp" alt="Samadhan landing page" width="900" />
+</p>
+
 ---
 
 ## The problem
@@ -22,7 +30,7 @@ least structure: a shaky photo, a voice note in Hinglish, a half-remembered land
 act on it needs the opposite: a category, a severity, a responsible department, a location, and a clear
 next step. Reports get lost in the gap between the two.
 
-**Samadhan** (Hindi: *resolution*) closes that gap.
+**Samadhan** (Hindi: _resolution_) closes that gap.
 
 ## Vertical and approach
 
@@ -63,11 +71,11 @@ flowchart LR
    attaching a photo, which is resized and stripped of EXIF in the browser. They can add their GPS location.
 2. **Triage.** The server runs the pipeline above and stores a ticket with the full plan: severity and its
    rationale, the responsible department, emergency contacts (112, 108, 101 …), recommended actions, any
-   missing information, and an evidence ledger that separates what was *reported* from what was *verified*.
+   missing information, and an evidence ledger that separates what was _reported_ from what was _verified_.
 3. **Review.** Department admins see the incoming queue and approve or override the AI's category and
    severity. Routing is recomputed from the officer's decision.
 4. **Vision check.** Admins can run Gemini vision over photo evidence (pothole, waterlogging, faded
-   markings) and record a *verified* or *false positive* verdict.
+   markings) and record a _verified_ or _false positive_ verdict.
 5. **Route and resolve.** Tickets move through `PENDING_TRIAGE → TRIAGE_APPROVED → ROUTED → RESOLVED`.
    Citizens track progress, earn impact points, and appear on a ward leaderboard.
 
@@ -88,13 +96,28 @@ user sees their own usage ledger.
 
 ## Features
 
-| Citizen | Department admin |
-| --- | --- |
-| Multimodal report (text, voice, photo, GPS) | Platform analytics from live data |
-| Instant triage plan with emergency banner | Incoming issues queue |
-| My reports, ticket tracking, timeline | Approve or override AI categorisation |
-| Impact score and ward leaderboard | Auto-routing and resolution |
-| Profile, plus own Gemini key and usage | Gemini vision with human verdicts |
+<p align="center">
+  <img src="docs/images/citizen-dashboard.webp" alt="Citizen dashboard: impact score, resolved issues, city rank and recent activity" width="900" />
+</p>
+
+<table>
+  <tr>
+    <td><img src="docs/images/my-reports.webp" alt="My Reports: every ticket with its category and status" /></td>
+    <td><img src="docs/images/leaderboard.webp" alt="City leaderboard ranking citizens by impact score" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>My Reports: every ticket and its status</sub></td>
+    <td align="center"><sub>City leaderboard</sub></td>
+  </tr>
+</table>
+
+| Citizen                                     | Department admin                      |
+| ------------------------------------------- | ------------------------------------- |
+| Multimodal report (text, voice, photo, GPS) | Platform analytics from live data     |
+| Instant triage plan with emergency banner   | Incoming issues queue                 |
+| My reports, ticket tracking, timeline       | Approve or override AI categorisation |
+| Impact score and ward leaderboard           | Auto-routing and resolution           |
+| Profile, plus own Gemini key and usage      | Gemini vision with human verdicts     |
 
 ## Architecture
 
@@ -154,7 +177,8 @@ src/
 
 ## Getting started
 
-**Requirements:** Node.js 20.9 or later and a Supabase project.
+**Requirements:** Node.js 24 and a Supabase project. To deploy on Vercel, follow
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ```bash
 npm install
@@ -170,13 +194,13 @@ npm run dev                     # http://localhost:3000
 
 **Environment variables** (all server-side; see `.env.example`)
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | yes | Database and accounts |
-| `SESSION_SECRET` | yes | Signs session cookies (32+ characters) |
-| `KEY_ENCRYPTION_SECRET` | for personal keys | Encrypts users' Gemini keys (32+ characters) |
-| `ADMIN_EMAILS` | for admins | Comma-separated emails allowed to be Department Admin |
-| `GEMINI_API_KEY` | optional | Platform key for users without their own |
+| Variable                                                         | Required          | Purpose                                               |
+| ---------------------------------------------------------------- | ----------------- | ----------------------------------------------------- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | yes               | Database and accounts                                 |
+| `SESSION_SECRET`                                                 | yes               | Signs session cookies (32+ characters)                |
+| `KEY_ENCRYPTION_SECRET`                                          | for personal keys | Encrypts users' Gemini keys (32+ characters)          |
+| `ADMIN_EMAILS`                                                   | for admins        | Comma-separated emails allowed to be Department Admin |
+| `GEMINI_API_KEY`                                                 | optional          | Platform key for users without their own              |
 
 ## Quality gates
 
@@ -189,6 +213,7 @@ npm run verify          # all of the above, plus the secret scan and a productio
 ```
 
 The tests cover the following:
+
 - **Key encryption:** round-trip, tamper detection, and cross-user and wrong-secret rejection.
 - **Accounts:** role allowlisting and admin self-promotion prevention.
 - **Validation:** schema rules, including the password policy and mass-assignment rejection.

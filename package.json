@@ -5,7 +5,7 @@
   "description": "Samadhan: a Gemini-powered bridge that turns messy civic and emergency reports (text, voice, photos) into verified, routed, trackable actions for Indian cities.",
   "license": "MIT",
   "engines": {
-    "node": ">=20.9.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "next dev",

@@ -10,7 +10,7 @@ import '@/styles/AuthPage.css';
 import '@/styles/CreateAccount.css';
 import '@/styles/samadhan-extensions.css';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://samadhan-in.vercel.app';
 const DESCRIPTION =
   'Samadhan turns messy civic reports (text, voice, photos, Hinglish or Bengali) into verified, routed, life-saving action plans with Gemini, deterministic safety rules and human review.';
 

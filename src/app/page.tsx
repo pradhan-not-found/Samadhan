@@ -6,7 +6,9 @@ import { Footer } from '@/ui/landing/Footer';
 import { HeroDashboardPreview } from '@/ui/landing/HeroDashboardPreview';
 import { JoinNow } from '@/ui/landing/JoinNow';
 import { LandingNav } from '@/ui/landing/LandingNav';
-import { GamificationPreview, VisionPreview } from '@/ui/landing/PreviewPanels';
+import { Point, PointList, SparkleGradientDefs } from '@/ui/landing/FeaturePoints';
+import type { PreviewTab } from '@/ui/landing/HeroDashboardPreview';
+import { ShowcaseWindow } from '@/ui/landing/ShowcaseWindow';
 import { initials } from '@/ui/lib/format';
 
 const stack = (index: number, extra: CSSProperties = {}): CSSProperties =>
@@ -54,39 +56,6 @@ const TESTIMONIALS = [
   },
 ];
 
-const PREVIEW_FRAME: CSSProperties = {
-  position: 'relative',
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'flex-end',
-  alignItems: 'center',
-  borderRadius: '24px',
-  minHeight: '580px',
-  overflow: 'hidden',
-  background: 'linear-gradient(to bottom, #13121e 0%, #a5bbfc 116.55%)',
-};
-const PREVIEW_INNER: CSSProperties = {
-  width: '85%',
-  height: '550px',
-  background: 'white',
-  borderRadius: '16px 16px 0 0',
-  overflow: 'hidden',
-  boxShadow: '0 -10px 30px rgba(0,0,0,0.2)',
-  display: 'flex',
-  flexDirection: 'column',
-};
-const CTA: CSSProperties = {
-  display: 'inline-flex',
-  width: '100%',
-  justifyContent: 'center',
-  padding: '1rem 3rem',
-  fontSize: '1rem',
-  borderRadius: '12px',
-  backgroundColor: '#1e293b',
-  color: 'white',
-  textDecoration: 'none',
-  fontWeight: 500,
-};
 const GLOW: CSSProperties = {
   position: 'absolute',
   top: '50%',
@@ -99,67 +68,46 @@ const GLOW: CSSProperties = {
   filter: 'blur(40px)',
 };
 
-function Sparkle() {
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M12 2C12 7.52 16.48 12 22 12C16.48 12 12 16.48 12 22C12 16.48 7.52 12 2 12C7.52 12 12 7.52 12 2Z"
-        fill="url(#sparkleGrad1)"
-      />
-    </svg>
-  );
+interface ShowcaseProps {
+  readonly id: string;
+  readonly number: string;
+  readonly title: string;
+  readonly tab: PreviewTab;
+  readonly windowTitle: string;
+  readonly reverse?: boolean;
+  readonly children: ReactNode;
 }
 
-function Point({ title, children }: { readonly title: string; readonly children: ReactNode }) {
-  return (
-    <li style={{ display: 'flex', gap: '1rem' }}>
-      <div style={{ flexShrink: 0, marginTop: '0.25rem' }}>
-        <Sparkle />
-      </div>
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '0.5rem', color: 'var(--text-main)' }}>
-          {title}
-        </h3>
-        <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.6 }}>{children}</p>
-      </div>
-    </li>
+/** Numbered feature section: sparkle points beside a real dashboard screen. */
+function Showcase({ id, number, title, tab, windowTitle, reverse = false, children }: ShowcaseProps) {
+  const text = (
+    <div className="smd-showcase-text">
+      <span className="section-number">{number}</span>
+      <h2 id={`${id}-heading`}>{title}</h2>
+      <PointList>{children}</PointList>
+    </div>
   );
-}
-
-function PointList({ children }: { readonly children: ReactNode }) {
+  const screen = <ShowcaseWindow tab={tab} title={windowTitle} />;
   return (
-    <ul
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '2rem',
-        marginBottom: '3rem',
-        listStyle: 'none',
-        padding: 0,
-      }}
-    >
-      {children}
-    </ul>
+    <section id={id} className="section card-page smd-anchor" aria-labelledby={`${id}-heading`}>
+      <div className={`container smd-showcase ${reverse ? 'smd-showcase--reverse' : ''}`}>
+        {reverse ? screen : text}
+        {reverse ? text : screen}
+      </div>
+    </section>
   );
 }
 
 export default function LandingPage() {
   return (
     <>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="sparkleGrad1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#a3e635" />
-            <stop offset="100%" stopColor="#3b82f6" />
-          </linearGradient>
-        </defs>
-      </svg>
+      <SparkleGradientDefs />
       <LandingNav />
 
       <main id="main-content" className="main-wrapper">
         <section
           id="top"
-          className="hero card-page"
+          className="hero card-page smd-hero-dusk"
           style={stack(1, {
             minHeight: '100vh',
             display: 'flex',
@@ -168,8 +116,8 @@ export default function LandingPage() {
             paddingBottom: 0,
           })}
         >
-          <div className="hero-grid" aria-hidden="true" />
-          <div className="hero-glow" aria-hidden="true" />
+          <div className="smd-hero-arcs" aria-hidden="true" />
+          <div className="smd-hero-grain" aria-hidden="true" />
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
             <div className="hero-content" style={{ padding: '0 2rem' }}>
               <img
@@ -183,8 +131,8 @@ export default function LandingPage() {
               </div>
               <h1 className="hero-title-centered smd-hero-title">Empowering the civic revolutionary</h1>
               <p className="hero-description-centered">
-                Built on community collaboration. Powered by Gemini-verified categorization. Delivering hyperlocal
-                problem resolution.
+                Report a civic problem by text, voice or photo, in your own language. Gemini triages it, safety rules
+                route it to the right department, and an officer verifies it before action.
               </p>
               <div className="hero-actions-wrapper">
                 <a
@@ -221,7 +169,7 @@ export default function LandingPage() {
                   fontWeight: 600,
                 }}
               >
-                Routes to
+                Built for India&apos;s public service ecosystem
               </h2>
               <div className="logo-marquee-container">
                 <div className="logo-marquee">
@@ -294,97 +242,73 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section
+        <Showcase
           id="vision"
-          className="section card-page smd-anchor"
-          style={stack(4, { overflow: 'hidden', position: 'relative' })}
-          aria-labelledby="vision-heading"
+          number="01"
+          title="The vision: Transparency & Action"
+          tab="my-reports"
+          windowTitle="My Reports"
         >
-          <div className="container">
-            <div className="grid-section smd-split">
-              <div className="smd-preview-frame" style={PREVIEW_FRAME}>
-                <div style={PREVIEW_INNER}>
-                  <VisionPreview />
-                </div>
-              </div>
-              <div className="grid-content">
-                <span className="section-number">01</span>
-                <h2
-                  id="vision-heading"
-                  style={{
-                    fontSize: 'clamp(2.5rem, 3.5vw, 3rem)',
-                    lineHeight: 1.1,
-                    marginBottom: '2.5rem',
-                    fontWeight: 600,
-                  }}
-                >
-                  The vision: Transparency &amp; Action
-                </h2>
-                <PointList>
-                  <Point title="Hyperlocal Resolution">
-                    Our platform brings citizens and authorities closer to resolve problems efficiently.
-                  </Point>
-                  <Point title="Rebuilding Trust">
-                    Fragmented reporting and untracked issues lead to public distrust. We fix that.
-                  </Point>
-                  <Point title="Accountable Action">
-                    By combining gamification and AI categorization, Samadhan transforms complaints into community
-                    action.
-                  </Point>
-                </PointList>
-                <a href="/signup" className="btn-hero-dark" style={CTA}>
-                  Explore Vision
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+          <Point title="Hyperlocal Resolution">
+            Our platform brings citizens and authorities closer to resolve problems efficiently.
+          </Point>
+          <Point title="Rebuilding Trust">
+            Fragmented reporting and untracked issues lead to public distrust. We fix that.
+          </Point>
+          <Point title="Accountable Action">
+            By combining gamification and AI categorization, Samadhan transforms complaints into community action.
+          </Point>
+        </Showcase>
 
-        <section
+        <Showcase
           id="gamification"
-          className="section card-page smd-anchor"
-          style={stack(5, { overflow: 'hidden', position: 'relative' })}
-          aria-labelledby="gamification-heading"
+          number="02"
+          title="Gamification & Tracking"
+          tab="leaderboard"
+          windowTitle="City Leaderboard"
+          reverse
         >
-          <div className="container">
-            <div className="grid-section smd-split">
-              <div className="grid-content">
-                <span className="section-number">02</span>
-                <h2
-                  id="gamification-heading"
-                  style={{
-                    fontSize: 'clamp(2.5rem, 3.5vw, 3rem)',
-                    lineHeight: 1.1,
-                    marginBottom: '2.5rem',
-                    fontWeight: 600,
-                  }}
-                >
-                  Gamification &amp; Tracking
-                </h2>
-                <PointList>
-                  <Point title="Rewarding Participation">
-                    Earn reputation points, badges, and recognition for valid reports and successful verifications.
-                  </Point>
-                  <Point title="Transparent Tracking">
-                    A real-time transparent window into issue resolution progress from reporting to fixing.
-                  </Point>
-                  <Point title="Community Leaderboards">
-                    Compete alongside neighbors to become a top civic guardian and track your community&apos;s overall
-                    impact.
-                  </Point>
-                </PointList>
-                <a href="/signup" className="btn-hero-dark" style={CTA}>
-                  Join the Movement
-                </a>
-              </div>
-              <div className="smd-preview-frame" style={PREVIEW_FRAME}>
-                <div style={PREVIEW_INNER}>
-                  <GamificationPreview />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+          <Point title="Rewarding Participation">
+            Earn reputation points, badges, and recognition for valid reports and successful verifications.
+          </Point>
+          <Point title="Transparent Tracking">
+            A real-time transparent window into issue resolution progress from reporting to fixing.
+          </Point>
+          <Point title="Community Leaderboards">
+            Compete alongside neighbors to become a top civic guardian and track your community&apos;s overall impact.
+          </Point>
+        </Showcase>
+
+        <Showcase id="tracking" number="03" title="Live Status & Safety" tab="track-report" windowTitle="Track Report">
+          <Point title="Every Step Visible">
+            Tickets move from triage to approval, routing and resolution, and every change is shown as it happens.
+          </Point>
+          <Point title="Emergencies First">
+            Life-threatening reports surface 112 and the right national helpline before anything else.
+          </Point>
+          <Point title="Verified Evidence">
+            Each plan separates what was reported from what an officer verified, so decisions rest on facts.
+          </Point>
+        </Showcase>
+
+        <Showcase
+          id="your-gemini"
+          number="04"
+          title="Your Gemini, Your Control"
+          tab="my-profile"
+          windowTitle="My Profile"
+          reverse
+        >
+          <Point title="Bring Your Own Key">
+            Add a personal Gemini API key. It is verified with Google, then stored encrypted with AES-256-GCM.
+          </Point>
+          <Point title="Every Call Metered">
+            See the tokens, latency and outcome of each AI request made on your behalf.
+          </Point>
+          <Point title="Private by Design">
+            Keys are write-only and never shown again; only their last four characters appear.
+          </Point>
+        </Showcase>
 
         <section
           id="voices"

@@ -12,7 +12,7 @@ import { ReportArt, type ReportArtKind } from './ReportArt';
  * and is only reachable after email sign-in.
  */
 
-type PreviewTab = 'home' | 'my-reports' | 'track-report' | 'impact-score' | 'leaderboard' | 'my-profile';
+export type PreviewTab = 'home' | 'my-reports' | 'track-report' | 'impact-score' | 'leaderboard' | 'my-profile';
 type PreviewStatus = 'resolved' | 'in_progress' | 'pending';
 type PreviewCategory = 'Electrical' | 'Infrastructure' | 'Sanitation';
 
@@ -728,8 +728,15 @@ const HOME_ICON = (
   </svg>
 );
 
-export function HeroDashboardPreview() {
-  const [tab, setTab] = useState<PreviewTab>('home');
+interface HeroDashboardPreviewProps {
+  /** Screen shown first. */
+  readonly initialTab?: PreviewTab;
+  /** `window`: borderless, fills an app-window frame (used by the landing showcases). */
+  readonly variant?: 'framed' | 'window';
+}
+
+export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }: HeroDashboardPreviewProps = {}) {
+  const [tab, setTab] = useState<PreviewTab>(initialTab);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const link = (id: PreviewTab, label: string, icon: ReactNode) => (
@@ -752,14 +759,18 @@ export function HeroDashboardPreview() {
     <section
       aria-label="Citizen dashboard preview"
       className="dashboard-layout theme-light smd-preview"
-      style={{
-        height: '700px',
-        borderRadius: '16px',
-        overflow: 'hidden',
-        border: '1px solid var(--border-medium)',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
-        position: 'relative',
-      }}
+      style={
+        variant === 'window'
+          ? { height: '100%', overflow: 'hidden', position: 'relative' }
+          : {
+              height: '700px',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              border: '1px solid var(--border-medium)',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
+              position: 'relative',
+            }
+      }
     >
       {menuOpen && (
         <div

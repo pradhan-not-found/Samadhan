@@ -14,8 +14,11 @@ export function assertOriginAllowed(request: Request, allowedOrigins: readonly s
   if (origin === null) {
     return;
   }
-  const host = request.headers.get('host');
-  const sameOrigin = host !== null && (origin === `https://${host}` || origin === `http://${host}`);
+  // Behind a proxy (Vercel, Cloud Run) the public host may arrive as x-forwarded-host.
+  const hosts = [request.headers.get('x-forwarded-host'), request.headers.get('host')].filter(
+    (value): value is string => value !== null && value.length > 0,
+  );
+  const sameOrigin = hosts.some((host) => origin === `https://${host}` || origin === `http://${host}`);
   if (!sameOrigin && !allowedOrigins.includes(origin)) {
     throw new AppError({
       code: 'FORBIDDEN_ORIGIN',
