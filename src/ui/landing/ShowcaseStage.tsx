@@ -51,7 +51,10 @@ export function ShowcaseStage({ variant = 'layered' }: { readonly variant?: Stag
     const frame = frameRef.current;
     if (!frame) return;
     const fit = () => {
-      frame.style.setProperty('--stage-scale', String(frame.clientWidth / STAGE_WIDTH));
+      const scale = frame.clientWidth / STAGE_WIDTH;
+      frame.style.setProperty('--stage-scale', String(scale));
+      // Stage height in stage pixels, so the composition can be centred vertically.
+      frame.style.setProperty('--stage-height', `${String(frame.clientHeight / scale)}px`);
     };
     fit();
     const observer = new ResizeObserver(fit);
@@ -64,7 +67,9 @@ export function ShowcaseStage({ variant = 'layered' }: { readonly variant?: Stag
   return (
     <div ref={frameRef} className="smd-showcase-frame smd-stage-frame">
       <div className="smd-stage" inert aria-hidden="true">
-        <StageContent variant={variant} />
+        <div className={`smd-stage-group smd-stage-group--${variant}`}>
+          <StageContent variant={variant} />
+        </div>
       </div>
     </div>
   );

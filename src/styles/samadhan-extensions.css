@@ -913,9 +913,17 @@ html {
   inset: 0 auto auto 0;
   z-index: 1;
   width: 1400px;
-  height: 1300px;
+  height: var(--stage-height, 1160px);
+  display: grid;
+  place-items: center;
   transform: scale(var(--stage-scale, 0.6));
   transform-origin: top left;
+}
+/* Each composition is one centred group, so the frame margins are equal on every side. */
+.smd-stage-group {
+  position: relative;
+  width: 1160px;
+  height: 820px;
 }
 .smd-stage-card {
   position: absolute;
@@ -926,41 +934,38 @@ html {
     0 70px 140px -50px rgba(28, 30, 80, 0.6),
     0 0 0 1px rgba(255, 255, 255, 0.5);
 }
-/* Layered: full dashboard with a floating leaderboard card. */
+/* Layered: dashboard, with the leaderboard card anchored to the group's bottom-right corner. */
 .smd-stage-main {
-  top: 100px;
-  left: 80px;
-  width: 1040px;
-  height: 820px;
+  top: 0;
+  left: 0;
+  width: 1020px;
+  height: 740px;
 }
 .smd-stage-float {
-  top: 470px;
-  left: 850px;
-  width: 470px;
-  height: 470px;
+  right: 0;
+  bottom: 0;
+  width: 480px;
+  height: 460px;
   box-shadow:
     0 50px 110px -30px rgba(28, 30, 80, 0.7),
     0 0 0 1px rgba(17, 17, 17, 0.06);
 }
-/* Solo: one large dashboard sinking into the frame. */
+/* Solo: one large dashboard filling the group. */
 .smd-stage-solo {
-  top: 110px;
-  left: 100px;
-  width: 1200px;
-  height: 1100px;
+  inset: 0;
 }
-/* Panels: two standalone screens, staggered. */
+/* Panels: two standalone screens on a diagonal, corner to corner. */
 .smd-stage-panel-a {
-  top: 110px;
-  left: 90px;
-  width: 640px;
-  height: 640px;
+  top: 0;
+  left: 0;
+  width: 620px;
+  height: 600px;
 }
 .smd-stage-panel-b {
-  top: 300px;
-  left: 690px;
-  width: 620px;
-  height: 560px;
+  right: 0;
+  bottom: 0;
+  width: 600px;
+  height: 540px;
 }
 @media (max-width: 760px) {
   .smd-sc-canvas {
@@ -1017,20 +1022,21 @@ html {
   max-width: 1200px;
 }
 
-/* Testimonials: soft apricot gradient fill, no outline. */
+/* Testimonials: white at the top, dissolving into apricot at the bottom. No outline, no ornament. */
 .testimonial-card {
-  background: linear-gradient(160deg, #fff8f3 0%, #ffece0 55%, #fddcc7 100%);
-  border-color: transparent;
-  box-shadow: 0 10px 30px -22px rgba(214, 112, 48, 0.35);
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 38%, #fdeee4 62%, #f9cfb2 84%, #f5ad7c 100%) border-box
+    no-repeat;
+  border: 0;
+  box-shadow: 0 14px 34px -24px rgba(214, 112, 48, 0.45);
 }
 .testimonial-card:hover {
-  box-shadow: 0 22px 44px -24px rgba(214, 112, 48, 0.45);
+  box-shadow: 0 24px 48px -26px rgba(214, 112, 48, 0.55);
 }
 .testimonial-avatar.smd-initials {
-  background: #fff;
+  background: linear-gradient(180deg, #fff3ea 0%, #fde0cc 100%);
   color: #9a4a17;
-  box-shadow: 0 4px 12px -6px rgba(214, 112, 48, 0.5);
+  box-shadow: none;
 }
 .testimonial-author {
-  color: #a35a2a;
+  color: #6b3412;
 }
