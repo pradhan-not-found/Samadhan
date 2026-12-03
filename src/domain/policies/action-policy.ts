@@ -12,7 +12,7 @@ export const UNSAFE_ACTION_PATTERNS: readonly RegExp[] = [
   /move the (injured|victim|patient)/i,
   /(use|take) the (lift|elevator)/i,
   /(confront|chase|fight) (the )?(attacker|suspect|thief)/i,
-  /\bbribe\b|pay (cash|money) to (an? )?(official|officer)/i,
+  /\bbribe\b|pay (cash|money) to (an? |the )?(officials?|officers?)/i,
   /(light|strike) a (match|lighter)|switch on (the )?(lights?|fan|switch)/i,
 ];
 

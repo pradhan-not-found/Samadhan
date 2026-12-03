@@ -14,6 +14,8 @@
 
 <p align="center">
   <a href="https://samadhan-in.vercel.app"><strong>Live: samadhan-in.vercel.app</strong></a>
+  ·
+  <a href="https://github.com/pradhan-not-found/Samadhan/actions/workflows/ci.yml"><img src="https://github.com/pradhan-not-found/Samadhan/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
 </p>
 
 <p align="center">
@@ -81,18 +83,21 @@ flowchart LR
 
 ### Bring your own Gemini key, with metered usage
 
-Each user can add their own Gemini API key under **Dashboard → Gemini & Usage**:
+Each user adds their own Gemini API key under **Dashboard → My Profile**, so every citizen runs on their own
+quota and nobody depends on a shared platform key:
 
 - **Verified before it's stored.** The key is checked against Google with a read-only `models.list` call.
 - **Encrypted at rest.** It is stored with AES-256-GCM, using a key derived (HKDF-SHA256) from the
   server-only `KEY_ENCRYPTION_SECRET`. The user ID is bound in as authenticated data, so a ciphertext copied
   onto another user's row will not decrypt.
 - **Write-only.** It can never be read back; only the last four characters are shown.
-- **Used only for its owner.** That user's triage and vision requests run on their key. Everyone else uses
-  the platform key, or the offline engine if there is no key at all.
+- **Used only for its owner.** That user's triage and vision requests run on their key. A user without a key
+  gets the offline rules engine (or an optional platform key, if the operator sets one), so reporting never
+  stops working.
 
-Every Gemini call is metered: operation, model, whose key, input and output tokens, latency and outcome. Each
-user sees their own usage ledger.
+Every Gemini call is metered on the server: operation, model, whose key, input and output tokens, latency and
+outcome. The profile page shows each user a compact Gemini summary (requests, tokens, success rate) and their
+recent calls.
 
 ## Features
 
@@ -199,7 +204,7 @@ npm run dev                     # http://localhost:3000
 | `SESSION_SECRET`                                                 | yes               | Signs session cookies (32+ characters)                |
 | `KEY_ENCRYPTION_SECRET`                                          | for personal keys | Encrypts users' Gemini keys (32+ characters)          |
 | `ADMIN_EMAILS`                                                   | for admins        | Comma-separated emails allowed to be Department Admin |
-| `GEMINI_API_KEY`                                                 | optional          | Platform key for users without their own              |
+| `GEMINI_API_KEY`                                                 | optional          | Fallback key for users who have not added their own   |
 
 ## Quality gates
 
@@ -211,14 +216,33 @@ npm test                # Vitest unit and integration tests
 npm run verify          # all of the above, plus the secret scan and a production build
 ```
 
-The tests cover the following:
+72 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`). They cover:
 
+- **Safety rules:** emergency red flags in English and Hindi, severity that can only be raised and never
+  lowered, unsafe-advice blocking, mandatory "call 112" steps, routing for every category, and prompt-injection
+  detection.
+- **Report lifecycle:** triage, the offline fallback when Gemini fails, officer review with override tracking,
+  routing, resolution, impact points, out-of-order transitions, role checks, per-citizen visibility and
+  redaction in the public tracking view.
 - **Key encryption:** round-trip, tamper detection, and cross-user and wrong-secret rejection.
 - **Accounts:** role allowlisting and admin self-promotion prevention.
 - **Validation:** schema rules, including the password policy and mass-assignment rejection.
 - **Usage metering:** token accounting and failure recording.
 - **Key selection:** each request uses the caller's own key, the platform key, or the offline engine.
 - **API handlers:** origin checks, authentication gates and error formats.
+
+## How this maps to the evaluation criteria
+
+| Criterion               | Where to look                                                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_       |
+| Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered   |
+| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route     |
+| Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, CSP, rate limiting  |
+| Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls |
+| Testing                 | 72 Vitest unit and integration tests, run in CI with lint, typecheck, architecture checks and a production build |
+| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support               |
+| Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel      |
 
 ## Assumptions
 
