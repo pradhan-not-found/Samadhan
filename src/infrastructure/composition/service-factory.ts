@@ -32,6 +32,7 @@ export type StorageMode = 'supabase' | 'memory';
 /** Result of a cheap read against the profiles table; never contains data or secrets. */
 export interface DatabaseStatus {
   readonly ok: boolean;
+  readonly httpStatus?: number;
   readonly code?: string;
   readonly message?: string;
 }
@@ -103,8 +104,10 @@ function buildStorage(config: ServerConfig): StorageServices {
     identity: new SupabasePasswordIdentityProvider(admin, url, anonKey),
     storage: 'supabase',
     probeDatabase: async () => {
-      const { error } = await admin.from('user_profiles').select('id', { head: true, count: 'exact' });
-      return error ? { ok: false, code: error.code, message: error.message.slice(0, 160) } : { ok: true };
+      const { error, status } = await admin.from('user_profiles').select('id').limit(1);
+      return error
+        ? { ok: false, httpStatus: status, code: error.code, message: error.message.slice(0, 160) }
+        : { ok: true };
     },
   };
 }
