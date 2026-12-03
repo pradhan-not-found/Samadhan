@@ -2,7 +2,7 @@ import type { Extraction, IssueCategory, Severity } from '@/domain/models/triage
 import { maxSeverity, severityRank } from '@/domain/models/triage';
 import type { PreScreenResult } from './emergency-prescreen';
 
-export const LOW_CONFIDENCE_THRESHOLD = 0.6;
+const LOW_CONFIDENCE_THRESHOLD = 0.6;
 
 const EMERGENCY_CATEGORIES: ReadonlySet<IssueCategory> = new Set<IssueCategory>([
   'MEDICAL_EMERGENCY',
@@ -32,7 +32,7 @@ export interface RiskAssessment {
   readonly severityConflict: boolean;
 }
 
-export function isEmergencyCategory(category: IssueCategory): boolean {
+function isEmergencyCategory(category: IssueCategory): boolean {
   return EMERGENCY_CATEGORIES.has(category);
 }
 

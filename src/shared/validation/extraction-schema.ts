@@ -16,7 +16,7 @@ export const LocationSchema = z.object({
   city: shortText(80),
 });
 
-export const KeyFactSchema = z.object({
+const KeyFactSchema = z.object({
   statement: shortText(240),
   source: z.enum(FACT_SOURCES),
 });
@@ -53,5 +53,3 @@ export const ExtractionSchema = z.object({
   healthRecord: HealthRecordSchema.describe('Only for medical inputs; otherwise empty lists.'),
   confidence: z.number().min(0).max(1),
 });
-
-export type ExtractionPayload = z.infer<typeof ExtractionSchema>;

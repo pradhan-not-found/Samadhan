@@ -1,4 +1,4 @@
-export type { CivicReport, ImageAnalysis, ReportStatus, UserRole } from '@/domain/models/report';
+export type { CivicReport, ImageAnalysis, ReportStatus } from '@/domain/models/report';
 export type { IssueCategory, Severity, TriagePlan } from '@/domain/models/triage';
 export type { LeaderboardEntry, PlatformStats } from '@/domain/services/report-analytics';
 

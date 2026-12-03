@@ -39,3 +39,21 @@ describe('aiFor (bring-your-own Gemini key)', () => {
     expect(services({}).keyVault).toBeNull();
   });
 });
+
+describe('composition root', () => {
+  it('wires Supabase adapters when Supabase is configured, without touching the network', () => {
+    const runtime = services({
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_ANON_KEY: 'anon-test-value',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-test-value',
+    });
+    expect(runtime.storage).toBe('supabase');
+    expect(runtime.identity).not.toBeNull();
+  });
+
+  it('falls back to in-memory storage and reports the database as healthy', async () => {
+    const runtime = services({});
+    expect(runtime.storage).toBe('memory');
+    expect(await runtime.probeDatabase()).toEqual({ ok: true });
+  });
+});

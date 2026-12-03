@@ -27,7 +27,7 @@ const { DISASTER, HIGHWAY } = HELPLINES;
  * delayed or suppressed by a model error, timeout or prompt-injection attempt.
  * Ordered by priority: the first matching rule provides the category hint.
  */
-export const RED_FLAG_RULES: readonly RedFlagRule[] = [
+const RED_FLAG_RULES: readonly RedFlagRule[] = [
   {
     id: 'self-harm',
     label: 'Risk of self-harm',

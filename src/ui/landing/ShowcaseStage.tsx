@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { DashboardPanel, HeroDashboardPreview } from './HeroDashboardPreview';
 import type { StageVariant } from './stage-variants';
+import { useFitToFrame } from './use-fit-to-frame';
 
 /** The stage is laid out at this width, then scaled as one piece to fit its frame. */
 const STAGE_WIDTH = 1400;
@@ -43,26 +44,16 @@ function StageContent({ variant }: { readonly variant: StageVariant }) {
   );
 }
 
+function fitStage(frame: HTMLDivElement): void {
+  const scale = frame.clientWidth / STAGE_WIDTH;
+  frame.style.setProperty('--stage-scale', String(scale));
+  // Stage height in stage pixels, so the composition can be centred vertically.
+  frame.style.setProperty('--stage-height', `${String(frame.clientHeight / scale)}px`);
+}
+
 /** Dashboard screens composed on the brand gradient. Decorative, so it is inert. */
 export function ShowcaseStage({ variant = 'layered' }: { readonly variant?: StageVariant }) {
-  const frameRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const fit = () => {
-      const scale = frame.clientWidth / STAGE_WIDTH;
-      frame.style.setProperty('--stage-scale', String(scale));
-      // Stage height in stage pixels, so the composition can be centred vertically.
-      frame.style.setProperty('--stage-height', `${String(frame.clientHeight / scale)}px`);
-    };
-    fit();
-    const observer = new ResizeObserver(fit);
-    observer.observe(frame);
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+  const frameRef = useFitToFrame(fitStage);
 
   return (
     <div ref={frameRef} className="smd-showcase-frame smd-stage-frame">

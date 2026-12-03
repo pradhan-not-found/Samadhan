@@ -39,7 +39,7 @@ export function Spinner({
   );
 }
 
-/** Full-page loader from the original `main.jsx`. */
+/** Full-page loader shown while a route streams in. */
 export function FullPageLoader({ label = 'Loading Samadhan...' }: { readonly label?: string }) {
   return (
     <div

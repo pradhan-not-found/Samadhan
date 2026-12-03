@@ -54,13 +54,3 @@ export const TriagePlanSchema = z.object({
   confidence: z.number().min(0).max(1),
   latencyMs: z.number().min(0),
 });
-
-export const ApiErrorSchema = z.object({
-  error: z.object({
-    code: z.string(),
-    message: z.string(),
-    recovery: z.string(),
-    retryable: z.boolean(),
-    requestId: z.string(),
-  }),
-});

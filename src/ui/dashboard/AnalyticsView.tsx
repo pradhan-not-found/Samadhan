@@ -61,7 +61,7 @@ export function AnalyticsView() {
 
   const accuracy = stats?.aiAccuracyPct;
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <h2 className="section-title">Platform Analytics</h2>
       {error && <Alert tone="error">{error}</Alert>}
       <div className="analytics-grid" aria-busy={stats === null}>

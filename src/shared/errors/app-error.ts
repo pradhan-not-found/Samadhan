@@ -1,18 +1,15 @@
-export const ERROR_CODES = [
-  'INVALID_INPUT',
-  'UNSUPPORTED_MEDIA',
-  'PAYLOAD_TOO_LARGE',
-  'FORBIDDEN_ORIGIN',
-  'UNAUTHENTICATED',
-  'FORBIDDEN',
-  'NOT_FOUND',
-  'CONFLICT',
-  'RATE_LIMITED',
-  'PROVIDER_ERROR',
-  'INTERNAL_ERROR',
-] as const;
-
-export type ErrorCode = (typeof ERROR_CODES)[number];
+export type ErrorCode =
+  | 'INVALID_INPUT'
+  | 'UNSUPPORTED_MEDIA'
+  | 'PAYLOAD_TOO_LARGE'
+  | 'FORBIDDEN_ORIGIN'
+  | 'UNAUTHENTICATED'
+  | 'FORBIDDEN'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'RATE_LIMITED'
+  | 'PROVIDER_ERROR'
+  | 'INTERNAL_ERROR';
 
 export interface AppErrorOptions {
   readonly code: ErrorCode;

@@ -11,7 +11,7 @@ const PALETTES = [
 ] as const;
 
 /** Same deterministic string hash as the original `getDefaultAvatar`, so people keep their colour. */
-export function avatarPalette(seed: string): (typeof PALETTES)[number] {
+function avatarPalette(seed: string): (typeof PALETTES)[number] {
   let hash = 0;
   for (let index = 0; index < seed.length; index++) {
     hash = seed.charCodeAt(index) + ((hash << 5) - hash);

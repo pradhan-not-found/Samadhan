@@ -26,16 +26,16 @@ export const ISSUE_CATEGORIES = [
 export type IssueCategory = (typeof ISSUE_CATEGORIES)[number];
 
 export const FACT_SOURCES = ['USER_REPORTED', 'OBSERVED_IN_MEDIA', 'AI_INFERENCE'] as const;
-export type FactSource = (typeof FACT_SOURCES)[number];
+type FactSource = (typeof FACT_SOURCES)[number];
 
 export const VERIFICATION_STATUSES = ['VERIFIED', 'CONSISTENT', 'UNVERIFIED', 'CONFLICT'] as const;
-export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
+type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
 
 export const ACTION_ACTORS = ['CITIZEN', 'AUTHORITY', 'EMERGENCY_SERVICES'] as const;
-export type ActionActor = (typeof ACTION_ACTORS)[number];
+type ActionActor = (typeof ACTION_ACTORS)[number];
 
 export const ACTION_URGENCIES = ['IMMEDIATE', 'WITHIN_24H', 'ROUTINE'] as const;
-export type ActionUrgency = (typeof ACTION_URGENCIES)[number];
+type ActionUrgency = (typeof ACTION_URGENCIES)[number];
 
 export const INPUT_MODALITIES = ['TEXT', 'VOICE', 'IMAGE', 'DOCUMENT', 'AUDIO', 'LOCATION'] as const;
 export type InputModality = (typeof INPUT_MODALITIES)[number];

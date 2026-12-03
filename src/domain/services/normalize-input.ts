@@ -1,6 +1,6 @@
 import type { GeoPoint, InputModality } from '@/domain/models/triage';
 
-export interface RawAttachment {
+interface RawAttachment {
   readonly name: string;
   readonly mimeType: string;
   readonly base64Data: string;

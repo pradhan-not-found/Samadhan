@@ -3,7 +3,7 @@ import type { IssueCategory, Severity } from '@/domain/models/triage';
 import { routeToDepartment } from './department-routing';
 
 /** Impact points: rewards verified participation, not volume alone. */
-export const IMPACT_POINTS = { SUBMITTED: 15, APPROVED: 10, RESOLVED: 25 } as const;
+const IMPACT_POINTS = { SUBMITTED: 15, APPROVED: 10, RESOLVED: 25 } as const;
 
 export class WorkflowError extends Error {
   constructor(message: string) {

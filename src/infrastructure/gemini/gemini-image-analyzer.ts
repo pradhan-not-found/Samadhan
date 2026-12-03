@@ -7,7 +7,7 @@ import type { GeminiAdapterConfig, GenerateContentClient } from './gemini-triage
 
 const score = z.number().min(0).max(100);
 
-export const ImageAnalysisOutputSchema = z.object({
+const ImageAnalysisOutputSchema = z.object({
   description: z.string().max(400).describe('One or two factual sentences describing the civic issue visible.'),
   pothole: score.describe('Likelihood (0-100) that a pothole or road surface failure is visible.'),
   waterlogging: score.describe('Likelihood (0-100) of standing water, flooding or a leak.'),

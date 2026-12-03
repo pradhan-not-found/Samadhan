@@ -229,7 +229,7 @@ export function MyReportsView() {
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <ViewHeader
         title="My Reports"
         subtitle="Track and manage your civic issue submissions"
@@ -257,7 +257,7 @@ export function MyReportsView() {
       {latest && <TriagePlanCard plan={latest.plan} />}
       <div className="smd-report-grid">
         <ReportForm onSubmitted={onSubmitted} />
-        <div className="dashboard-card" style={{ padding: '1.75rem' }}>
+        <div className="dashboard-card smd-card-body">
           <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', margin: '0 0 1.25rem' }}>
             My Submissions
             {!(loading && reports.length === 0) && (
@@ -313,7 +313,7 @@ export function ImpactScoreView() {
   const points = user.impactScore;
   const percentage = Math.min(Math.round((points / 500) * 100), 100);
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <h2 className="section-title">Your Impact Score</h2>
       <div className="impact-grid">
         <div
@@ -474,7 +474,7 @@ export function LeaderboardView() {
 
   const podium = leaders ? [leaders[1], leaders[0], leaders[2]] : [];
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <ViewHeader
         title={
           <>

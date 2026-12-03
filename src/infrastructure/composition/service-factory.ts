@@ -27,10 +27,10 @@ import { SupabasePasswordIdentityProvider } from '../supabase/supabase-password-
 import { SupabaseReportRepository } from '../supabase/supabase-report-repository';
 import { OpenMeteoWeatherVerifier } from '../verifiers/open-meteo-weather-verifier';
 
-export type StorageMode = 'supabase' | 'memory';
+type StorageMode = 'supabase' | 'memory';
 
 /** Result of a cheap read against the profiles table; never contains data or secrets. */
-export interface DatabaseStatus {
+interface DatabaseStatus {
   readonly ok: boolean;
   readonly httpStatus?: number;
   readonly code?: string;
@@ -60,7 +60,7 @@ export interface RuntimeServices {
 
 const NO_OP_VERIFIER: ContextVerifierPort = { verify: () => Promise.resolve([]) };
 
-export function createTicketId(): string {
+function createTicketId(): string {
   return `SMD-${randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`;
 }
 

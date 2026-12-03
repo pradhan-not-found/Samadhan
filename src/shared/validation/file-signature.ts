@@ -11,7 +11,7 @@ export const SUPPORTED_MIME_TYPES = [
 
 export type SupportedMimeType = (typeof SUPPORTED_MIME_TYPES)[number];
 
-export const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 export const MAX_ATTACHMENTS = 3;
 
 function hasBytesAt(bytes: Uint8Array, offset: number, signature: readonly number[]): boolean {

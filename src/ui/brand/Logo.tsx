@@ -34,19 +34,3 @@ export function LogoMark({
     </svg>
   );
 }
-
-/** Logo + wordmark, used in the navbar, sidebar, footer and cookie banner. */
-export function Wordmark({
-  size = 28,
-  className,
-}: {
-  readonly size?: number;
-  readonly className?: string | undefined;
-}) {
-  return (
-    <>
-      <LogoMark size={size} className={className} />
-      Samadhan
-    </>
-  );
-}

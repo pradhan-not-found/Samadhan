@@ -12,7 +12,8 @@ import { AnalyticsView } from './AnalyticsView';
 import { ImpactScoreView, LeaderboardView, MyReportsView } from './CitizenViews';
 import { ImageAnalysisView } from './ImageAnalysisView';
 import { DashboardContext } from './shared';
-import { ProfileView, TrackReportView } from './TrackAndProfile';
+import { ProfileView } from './ProfileView';
+import { TrackReportView } from './TrackReportView';
 
 const svg = (children: ReactNode, size = 22) => (
   <svg

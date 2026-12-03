@@ -212,11 +212,13 @@ npm run dev                     # http://localhost:3000
 npm run lint            # ESLint, strict type-checked rules, complexity limits
 npm run typecheck       # TypeScript strict, exactOptionalPropertyTypes, noUncheckedIndexedAccess
 npm run check:architecture
-npm test                # Vitest unit and integration tests
+npm test                # Vitest unit, integration and accessibility tests
+npm run test:coverage   # the same, with the coverage report and floors
 npm run verify          # all of the above, plus the secret scan and a production build
 ```
 
-72 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`). They cover:
+140 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
+domain, application, infrastructure and shared layers. CI fails if coverage drops below 93%. They cover:
 
 - **Safety rules:** emergency red flags in English and Hindi, severity that can only be raised and never
   lowered, unsafe-advice blocking, mandatory "call 112" steps, routing for every category, and prompt-injection
@@ -224,6 +226,13 @@ npm run verify          # all of the above, plus the secret scan and a productio
 - **Report lifecycle:** triage, the offline fallback when Gemini fails, officer review with override tracking,
   routing, resolution, impact points, out-of-order transitions, role checks, per-citizen visibility and
   redaction in the public tracking view.
+- **API end to end:** real route handlers with signed session cookies, from submission through officer review,
+  routing, photo verification and resolution, plus 401/403/409 checks, mass-assignment rejection and body limits
+  (415, 413, malformed JSON).
+- **Adapters:** Gemini extraction and vision against a fake client, key verification without the key in the URL,
+  Supabase row mapping, live-weather corroboration, file magic bytes, rate limiting and log redaction.
+- **Accessibility:** axe-core finds no violations in the sign-in, sign-up and Gemini panels, and keyboard and
+  screen-reader behaviour is checked with Testing Library.
 - **Key encryption:** round-trip, tamper detection, and cross-user and wrong-secret rejection.
 - **Accounts:** role allowlisting and admin self-promotion prevention.
 - **Validation:** schema rules, including the password policy and mass-assignment rejection.
@@ -233,16 +242,16 @@ npm run verify          # all of the above, plus the secret scan and a productio
 
 ## How this maps to the evaluation criteria
 
-| Criterion               | Where to look                                                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_       |
-| Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered   |
-| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route     |
-| Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, CSP, rate limiting  |
-| Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls |
-| Testing                 | 72 Vitest unit and integration tests, run in CI with lint, typecheck, architecture checks and a production build |
-| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support               |
-| Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel      |
+| Criterion               | Where to look                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_        |
+| Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered    |
+| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route      |
+| Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, CSP, rate limiting   |
+| Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls  |
+| Testing                 | 140 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build |
+| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                |
+| Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel       |
 
 ## Assumptions
 

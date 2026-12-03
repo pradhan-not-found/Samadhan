@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type SyntheticEvent } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { AuthVisual, FormAlert, VISUAL_BODY, VISUAL_HEADING } from './AuthVisual';
-import { EyeIcon } from './LoginForm';
+import { PasswordInput } from './PasswordInput';
 
 type Role = 'citizen' | 'admin';
 
@@ -90,7 +90,6 @@ export function SignupForm() {
   const router = useRouter();
   const [role, setRole] = useState<Role>('citizen');
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', password: '', stateRegion: '', ward: '' });
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -173,31 +172,17 @@ export function SignupForm() {
             </div>
             <div className="ca-field">
               <label htmlFor="su-password">Password {REQUIRED}</label>
-              <div className="ca-input-group" style={{ position: 'relative' }}>
-                <input
-                  id="su-password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  className="ca-input"
-                  placeholder="8+ characters, letters and numbers"
-                  minLength={8}
-                  maxLength={72}
-                  aria-describedby="su-password-hint"
-                  required
-                  {...field('password')}
-                />
-                <button
-                  type="button"
-                  className="auth-password-toggle"
-                  onClick={() => {
-                    setShowPassword((shown) => !shown);
-                  }}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  aria-pressed={showPassword}
-                >
-                  <EyeIcon open={showPassword} />
-                </button>
-              </div>
+              <PasswordInput
+                id="su-password"
+                autoComplete="new-password"
+                inputClassName="ca-input"
+                groupClassName="ca-input-group"
+                groupStyle={{ position: 'relative' }}
+                placeholder="8+ characters, letters and numbers"
+                minLength={8}
+                describedBy="su-password-hint"
+                {...field('password')}
+              />
               <span id="su-password-hint" className="sr-only">
                 At least 8 characters, including a letter and a number.
               </span>

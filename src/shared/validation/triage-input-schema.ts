@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { MAX_ATTACHMENTS, SUPPORTED_MIME_TYPES } from './file-signature';
 
 export const MAX_TEXT_LENGTH = 5000;
-export const MAX_LOCATION_LENGTH = 200;
+const MAX_LOCATION_LENGTH = 200;
 /** Base64 inflates bytes by 4/3; this bounds a 4 MB file. */
 const MAX_BASE64_LENGTH = Math.ceil((4 * 1024 * 1024 * 4) / 3) + 4;
 
@@ -11,7 +11,7 @@ export const GeoPointSchema = z.object({
   longitude: z.number().min(-180).max(180),
 });
 
-export const AttachmentSchema = z.object({
+const AttachmentSchema = z.object({
   name: z.string().trim().min(1).max(120),
   mimeType: z.enum(SUPPORTED_MIME_TYPES),
   base64Data: z.string().min(4).max(MAX_BASE64_LENGTH),

@@ -1,7 +1,7 @@
 import type { ReportRepository } from '@/application/ports/repositories';
 import type { CivicReport } from '@/domain/models/report';
 
-export const MAX_MEMORY_REPORTS = 500;
+const MAX_MEMORY_REPORTS = 500;
 
 /**
  * Process-local ticket store used by the automated tests (and as a no-database fallback).

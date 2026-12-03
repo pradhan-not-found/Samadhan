@@ -18,7 +18,7 @@ const CHART_GROUPS: Readonly<Partial<Record<IssueCategory, ChartGroup>>> = {
   ELECTRICAL_HAZARD: 'electrical',
 };
 
-export interface DailyPoint {
+interface DailyPoint {
   readonly name: string;
   readonly roads: number;
   readonly water: number;

@@ -39,7 +39,7 @@ export interface UsageEvent {
   readonly createdAt: string;
 }
 
-export interface UsageTotals {
+interface UsageTotals {
   readonly requests: number;
   readonly successful: number;
   readonly inputTokens: number;

@@ -4,7 +4,7 @@ import type { RedFlagRule } from './emergency-prescreen';
 export const MAX_ACTIONS = 7;
 
 /** Directives the AI must never give, regardless of context. */
-export const UNSAFE_ACTION_PATTERNS: readonly RegExp[] = [
+const UNSAFE_ACTION_PATTERNS: readonly RegExp[] = [
   /(enter|wade|walk|swim|drive) (in|into|through) (the )?(flood|water)/i,
   /touch (the )?(live )?(wire|cable|pole)/i,
   /(stop|change|double|increase|skip|reduce) (the |your |their )?(medication|medicine|dose|dosage)/i,

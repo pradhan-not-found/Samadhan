@@ -1,11 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useState, type SyntheticEvent } from 'react';
+import { useCallback, useState, type SyntheticEvent } from 'react';
 import type { StoredKeyStatus, UsageEvent, UsageSummary } from '@/application/ports/ai-usage';
 import { GeminiMark } from '../brand/GeminiMark';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { timeAgo } from '../lib/format';
-import { Alert, SpinIcon } from './shared';
+import { Alert, SpinIcon, useApiResource } from './shared';
 
 interface KeyState {
   readonly enabled: boolean;
@@ -34,60 +34,31 @@ export const PRIMARY_BUTTON = {
   whiteSpace: 'nowrap',
 } as const;
 
+interface GeminiData {
+  readonly keyState: KeyState | null;
+  readonly usage: UsageSummary | null;
+}
+
+const NO_GEMINI_DATA: GeminiData = { keyState: null, usage: null };
+
+async function loadGemini(): Promise<GeminiData> {
+  const [keyState, usage] = await Promise.all([
+    apiFetch<KeyState>('/api/ai-key'),
+    apiFetch<{ usage: UsageSummary }>('/api/usage'),
+  ]);
+  return { keyState, usage: usage.usage };
+}
+
 /** The user's Gemini key status and metered usage, loaded together. */
 export function useGemini() {
-  const [keyState, setKeyState] = useState<KeyState | null>(null);
-  const [usage, setUsage] = useState<UsageSummary | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  const load = useCallback(async () => {
-    const [nextKey, nextUsage] = await Promise.all([
-      apiFetch<KeyState>('/api/ai-key'),
-      apiFetch<{ usage: UsageSummary }>('/api/usage'),
-    ]);
-    return { nextKey, nextUsage: nextUsage.usage };
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    load()
-      .then(({ nextKey, nextUsage }) => {
-        if (active) {
-          setKeyState(nextKey);
-          setUsage(nextUsage);
-        }
-      })
-      .catch((caught: unknown) => {
-        if (active) {
-          setError(errorMessage(caught));
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setLoading(false);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [load]);
-
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    try {
-      const { nextKey, nextUsage } = await load();
-      setKeyState(nextKey);
-      setUsage(nextUsage);
-      setError('');
-    } catch (caught) {
-      setError(errorMessage(caught));
-    } finally {
-      setLoading(false);
-    }
-  }, [load]);
-
-  return { keyState, setKeyState, usage, loading, error, refresh };
+  const { data, setData, loading, error, refresh } = useApiResource(loadGemini, NO_GEMINI_DATA);
+  const setKeyState = useCallback(
+    (keyState: KeyState) => {
+      setData((current) => ({ ...current, keyState }));
+    },
+    [setData],
+  );
+  return { keyState: data.keyState, setKeyState, usage: data.usage, loading, error, refresh };
 }
 
 export type GeminiState = ReturnType<typeof useGemini>;
@@ -194,7 +165,7 @@ export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
   };
 
   return (
-    <section className="dashboard-card" style={{ padding: '1.75rem' }} aria-labelledby="byok-title">
+    <section className="dashboard-card smd-card-body" aria-labelledby="byok-title">
       <h3 id="byok-title" className="smd-card-title">
         <GeminiMark size={18} />
         Gemini API key
@@ -270,7 +241,7 @@ export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
 export function GeminiActivity({ gemini }: { readonly gemini: GeminiState }) {
   const events = gemini.usage?.recent ?? [];
   return (
-    <section className="dashboard-card" style={{ padding: '1.75rem' }} aria-labelledby="usage-title">
+    <section className="dashboard-card smd-card-body" aria-labelledby="usage-title">
       <h3 id="usage-title" className="smd-card-title">
         Recent Gemini activity
       </h3>

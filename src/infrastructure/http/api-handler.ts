@@ -14,7 +14,7 @@ import {
 } from '../security/session-token';
 
 /** public: anyone; optional: actor resolved if signed in; user: any signed-in role; admin: department staff. */
-export type AuthLevel = 'public' | 'optional' | 'user' | 'admin';
+type AuthLevel = 'public' | 'optional' | 'user' | 'admin';
 
 export interface ApiContext {
   readonly request: Request;
@@ -39,7 +39,7 @@ type RouteContext = { params?: Promise<Record<string, string | string[]> | undef
 
 const NO_STORE = 'no-store';
 
-export function readCookie(request: Request, name: string): string | undefined {
+function readCookie(request: Request, name: string): string | undefined {
   const header = request.headers.get('cookie') ?? '';
   for (const part of header.split(';')) {
     const [key, ...rest] = part.trim().split('=');

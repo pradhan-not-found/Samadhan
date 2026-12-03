@@ -20,31 +20,21 @@ export function useDashboard(): DashboardContextValue {
   return value;
 }
 
-/** Loads the actor's visible tickets (own tickets for citizens, the whole queue for admins). */
-export function useReports() {
-  const [reports, setReports] = useState<readonly CivicReport[]>([]);
+/**
+ * Loads data once on mount and on demand. Ignores results that arrive after unmount,
+ * keeps the last good data while refreshing, and exposes the error as a user-facing message.
+ */
+export function useApiResource<T>(load: () => Promise<T>, initial: T) {
+  const [data, setData] = useState<T>(initial);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const refresh = useCallback(async () => {
-    setLoading(true);
-    try {
-      const result = await apiFetch<{ reports: CivicReport[] }>('/api/reports');
-      setReports(result.reports);
-      setError('');
-    } catch (caught) {
-      setError(errorMessage(caught));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
     let active = true;
-    apiFetch<{ reports: CivicReport[] }>('/api/reports')
+    load()
       .then((result) => {
         if (active) {
-          setReports(result.reports);
+          setData(result);
         }
       })
       .catch((caught: unknown) => {
@@ -60,16 +50,44 @@ export function useReports() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [load]);
 
-  const replace = useCallback((updated: CivicReport) => {
-    setReports((current) => {
-      const exists = current.some((report) => report.ticketId === updated.ticketId);
-      return exists
-        ? current.map((report) => (report.ticketId === updated.ticketId ? updated : report))
-        : [updated, ...current];
-    });
-  }, []);
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    try {
+      setData(await load());
+      setError('');
+    } catch (caught) {
+      setError(errorMessage(caught));
+    } finally {
+      setLoading(false);
+    }
+  }, [load]);
+
+  return { data, setData, loading, error, refresh };
+}
+
+const NO_REPORTS: readonly CivicReport[] = [];
+
+async function loadReports(): Promise<readonly CivicReport[]> {
+  return (await apiFetch<{ reports: CivicReport[] }>('/api/reports')).reports;
+}
+
+/** Loads the actor's visible tickets (own tickets for citizens, the whole queue for admins). */
+export function useReports() {
+  const { data: reports, setData, loading, error, refresh } = useApiResource(loadReports, NO_REPORTS);
+
+  const replace = useCallback(
+    (updated: CivicReport) => {
+      setData((current) => {
+        const exists = current.some((report) => report.ticketId === updated.ticketId);
+        return exists
+          ? current.map((report) => (report.ticketId === updated.ticketId ? updated : report))
+          : [updated, ...current];
+      });
+    },
+    [setData],
+  );
 
   return { reports, loading, error, refresh, replace };
 }

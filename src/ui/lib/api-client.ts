@@ -1,5 +1,5 @@
 /** Typed browser client for Samadhan's API. Every call is same-origin and cookie-authenticated. */
-export class ApiClientError extends Error {
+class ApiClientError extends Error {
   constructor(
     message: string,
     readonly recovery: string,

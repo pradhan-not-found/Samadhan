@@ -53,7 +53,7 @@ function HeaderRow({ title, children }: { readonly title: string; readonly child
 export function IncomingIssuesView({ onOpen }: { readonly onOpen: (ticketId: string) => void }) {
   const { reports, loading, error, refresh } = useReports();
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <HeaderRow title="Incoming Triage Queue">
         <RefreshButton onClick={() => void refresh()} busy={loading} />
       </HeaderRow>
@@ -352,7 +352,7 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
 
   if (!loading && !ticket) {
     return (
-      <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+      <div className="animate-fade-in smd-view">
         <h2 className="section-title">Issue Categorization Review</h2>
         <div className="dashboard-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
           No citizen reports in the queue yet. Submit one from a citizen account to see live Gemini triage.
@@ -364,7 +364,7 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
   const approved = ticket !== null && ticket.status !== 'PENDING_TRIAGE';
   const disabled = !ticket || approved || busy;
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <HeaderRow title="Issue Categorization Review">
         <label
           style={{
@@ -493,7 +493,7 @@ export function AutoRoutingView() {
   };
 
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <HeaderRow title="Auto-Routing Log">
         <div style={{ display: 'flex', gap: '0.75rem' }}>
           <RefreshButton onClick={() => void refresh()} busy={loading} />

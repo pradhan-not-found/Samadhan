@@ -1,7 +1,7 @@
 import { AppError, invalidInput } from '@/shared/errors/app-error';
 
 /** 3 attachments × 4 MB, base64-inflated, plus text fields. */
-export const MAX_BODY_BYTES = 17 * 1024 * 1024;
+const MAX_BODY_BYTES = 17 * 1024 * 1024;
 
 export function clientIdentifier(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();

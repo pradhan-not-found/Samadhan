@@ -36,12 +36,7 @@ module.exports = {
         path: '^src/application',
       },
       to: {
-        path: [
-          '^src/infrastructure/',
-          '^src/ui/',
-          '^src/app/',
-          'node_modules/(react|react-dom|next|@google/genai)',
-        ],
+        path: ['^src/infrastructure/', '^src/ui/', '^src/app/', 'node_modules/(react|react-dom|next|@google/genai)'],
       },
     },
     {

@@ -401,7 +401,7 @@ export function ImageAnalysisView() {
   const decided = result !== null && result.verdict !== 'PENDING';
   const canDecide = result !== null && !decided && target?.ticketId != null && !busy;
   return (
-    <div className="animate-fade-in" style={{ padding: '2rem 0' }}>
+    <div className="animate-fade-in smd-view">
       <div
         style={{
           display: 'flex',

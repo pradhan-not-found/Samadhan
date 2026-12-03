@@ -6,7 +6,7 @@ import { LogoMark } from '../brand/Logo';
 import { useSession } from '../lib/use-session';
 
 /** In-page anchors: every navbar link stays on the landing page and scrolls to its section. */
-export const SECTION_LINKS = [
+const SECTION_LINKS = [
   { href: '#platform', label: 'Report Issue' },
   { href: '#vision', label: 'Track Progress' },
   { href: '#gamification', label: 'Leaderboard' },

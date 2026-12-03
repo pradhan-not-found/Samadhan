@@ -28,7 +28,7 @@ const EnvSchema = z.object({
   NODE_ENV: z.string().default('development'),
 });
 
-export interface SupabaseConfig {
+interface SupabaseConfig {
   readonly url: string;
   readonly anonKey: string;
   readonly serviceRoleKey: string;
