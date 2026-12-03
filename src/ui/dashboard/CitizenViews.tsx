@@ -259,7 +259,13 @@ export function MyReportsView() {
         <ReportForm onSubmitted={onSubmitted} />
         <div className="dashboard-card" style={{ padding: '1.75rem' }}>
           <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', margin: '0 0 1.25rem' }}>
-            My Submissions · {reports.length} report{reports.length === 1 ? '' : 's'}
+            My Submissions
+            {!(loading && reports.length === 0) && (
+              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+                {' '}
+                · {reports.length} report{reports.length === 1 ? '' : 's'}
+              </span>
+            )}
           </h3>
           {error && <Alert tone="error">{error}</Alert>}
           {!loading && reports.length === 0 && !error ? (
