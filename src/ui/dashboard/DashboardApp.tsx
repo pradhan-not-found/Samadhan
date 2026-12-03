@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { AvatarCircle } from '../brand/Avatar';
@@ -9,7 +8,6 @@ import { apiFetch } from '../lib/api-client';
 import { useClientValue } from '../lib/use-client-value';
 import type { SessionUser } from '../lib/types';
 import { AutoRoutingView, IncomingIssuesView, IssueCategorizationView } from './AdminViews';
-import { AiSettingsView } from './AiSettingsView';
 import { AnalyticsView } from './AnalyticsView';
 import { ImpactScoreView, LeaderboardView, MyReportsView } from './CitizenViews';
 import { ImageAnalysisView } from './ImageAnalysisView';
@@ -97,18 +95,6 @@ const CITIZEN_NAV: readonly NavItem[] = [
       24,
     ),
   },
-  {
-    id: 'ai-settings',
-    label: 'Gemini & Usage',
-    icon: svg(
-      <>
-        <circle cx="7.5" cy="15.5" r="5.5" />
-        <path d="m21 2-9.6 9.6" />
-        <path d="m15.5 7.5 3 3L22 7l-3-3" />
-      </>,
-      24,
-    ),
-  },
 ];
 
 const ADMIN_TRIAGE_NAV: readonly NavItem[] = [
@@ -165,7 +151,6 @@ const ADMIN_AI_NAV: readonly NavItem[] = [
   },
   { id: 'track-report', label: 'Track Report', icon: CITIZEN_NAV[1]?.icon },
   { id: 'profile', label: 'My Profile', icon: CITIZEN_NAV[4]?.icon },
-  { id: 'ai-settings', label: 'Gemini & Usage', icon: CITIZEN_NAV[5]?.icon },
 ];
 
 const GROUP_CHEVRON = svg(<polyline points="18 15 12 9 6 15" />, 12);
@@ -190,7 +175,9 @@ export function DashboardApp({
   const [user, setUser] = useState(initialUser);
   const [tab, setTab] = useState(() => {
     const defaultTab = initialUser.role === 'admin' ? 'analytics' : 'my-reports';
-    return requestedTab !== null && allowedTabs(initialUser.role).includes(requestedTab) ? requestedTab : defaultTab;
+    // The Gemini key and usage now live on the profile page.
+    const wanted = requestedTab === 'ai-settings' ? 'profile' : requestedTab;
+    return wanted !== null && allowedTabs(initialUser.role).includes(wanted) ? wanted : defaultTab;
   });
   const [focusTicket, setFocusTicket] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -250,8 +237,7 @@ export function DashboardApp({
     <DashboardContext.Provider value={contextValue}>
       <div className="dashboard-layout">
         <div className="mobile-header" style={{ display: 'none' }}>
-          <Link
-            href="/"
+          <div
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -259,12 +245,11 @@ export function DashboardApp({
               fontWeight: 700,
               fontSize: '1.25rem',
               color: 'var(--text-main)',
-              textDecoration: 'none',
             }}
           >
             <LogoMark size={28} />
             Samadhan
-          </Link>
+          </div>
           <button
             type="button"
             onClick={() => {
@@ -301,33 +286,12 @@ export function DashboardApp({
 
         <aside id="dashboard-sidebar" className={`dashboard-sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
           <div className="sidebar-header">
-            <Link
-              href="/"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                textDecoration: 'none',
-                color: 'var(--text-main)',
-              }}
-            >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-main)' }}>
               <LogoMark size={32} />
               Samadhan
-            </Link>
+            </div>
           </div>
           <nav aria-label="Dashboard">
-            <div className="sidebar-nav-group">
-              <Link href="/" className="sidebar-link">
-                {svg(
-                  <>
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    <polyline points="9 22 9 12 15 12 15 22" />
-                  </>,
-                  24,
-                )}
-                Home
-              </Link>
-            </div>
             {isAdmin ? (
               <>
                 {group('Triage & Analytics', ADMIN_TRIAGE_NAV)}
@@ -422,7 +386,6 @@ export function DashboardApp({
           {tab === 'impact-score' && <ImpactScoreView />}
           {tab === 'leaderboard' && <LeaderboardView />}
           {tab === 'profile' && <ProfileView />}
-          {tab === 'ai-settings' && <AiSettingsView />}
           {tab === 'analytics' && <AnalyticsView />}
           {tab === 'incoming-issues' && (
             <IncomingIssuesView

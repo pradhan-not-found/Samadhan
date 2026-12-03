@@ -203,30 +203,12 @@ function SkeletonRows() {
   return (
     <>
       {[0, 1, 2].map((index) => (
-        <li
-          key={index}
-          className="animate-pulse"
-          aria-hidden="true"
-          style={{
-            display: 'flex',
-            gap: '0.9rem',
-            padding: '1rem 1.1rem',
-            backgroundColor: 'var(--glass-bg)',
-            borderRadius: '12px',
-            border: '1px solid var(--border-light)',
-          }}
-        >
-          <div
-            style={{ width: '52px', height: '52px', borderRadius: '10px', backgroundColor: 'var(--border-medium)' }}
-          />
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem', justifyContent: 'center' }}>
-            <div
-              style={{ height: '14px', width: '80%', backgroundColor: 'var(--border-medium)', borderRadius: '4px' }}
-            />
-            <div
-              style={{ height: '10px', width: '40%', backgroundColor: 'var(--border-medium)', borderRadius: '4px' }}
-            />
-          </div>
+        <li key={index} className="smd-feed-skeleton" aria-hidden="true">
+          <span className="smd-skeleton" style={{ width: '48px', height: '48px', borderRadius: '10px' }} />
+          <span style={{ flex: 1, display: 'grid', gap: '0.5rem' }}>
+            <span className="smd-skeleton" style={{ height: '12px', width: '72%' }} />
+            <span className="smd-skeleton" style={{ height: '10px', width: '38%' }} />
+          </span>
         </li>
       ))}
     </>
@@ -280,31 +262,27 @@ export function MyReportsView() {
             My Submissions · {reports.length} report{reports.length === 1 ? '' : 's'}
           </h3>
           {error && <Alert tone="error">{error}</Alert>}
-          <ul
-            aria-busy={loading}
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0.75rem',
-              maxHeight: '520px',
-              overflowY: 'auto',
-              paddingRight: '0.25rem',
-              listStyle: 'none',
-              margin: 0,
-              paddingLeft: 0,
-            }}
-          >
-            {loading && reports.length === 0 ? (
-              <SkeletonRows />
-            ) : (
-              reports.map((report) => <FeedItem key={report.ticketId} report={report} />)
-            )}
-          </ul>
-          {!loading && reports.length === 0 && (
-            <EmptyState>
-              <div style={{ color: 'var(--text-main)', fontWeight: 500 }}>No reports yet</div>
-              Submit your first issue using the form.
-            </EmptyState>
+          {!loading && reports.length === 0 && !error ? (
+            <div className="smd-empty">
+              <span className="smd-empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="12" y1="18" x2="12" y2="12" />
+                  <line x1="9" y1="15" x2="15" y2="15" />
+                </svg>
+              </span>
+              <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>No reports yet</span>
+              <span>Describe an issue in the form and it will appear here with its live status.</span>
+            </div>
+          ) : (
+            <ul className="smd-feed" aria-busy={loading}>
+              {loading && reports.length === 0 ? (
+                <SkeletonRows />
+              ) : (
+                reports.map((report) => <FeedItem key={report.ticketId} report={report} />)
+              )}
+            </ul>
           )}
         </div>
       </div>

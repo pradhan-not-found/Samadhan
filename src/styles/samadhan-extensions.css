@@ -1040,3 +1040,281 @@ html {
 .testimonial-author {
   color: #6b3412;
 }
+
+/* ---------- Inner scroll areas: thin and light; only the page scrollbar is black ---------- */
+body *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+body *::-webkit-scrollbar-track,
+body *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+body *::-webkit-scrollbar-thumb {
+  background: rgba(30, 32, 51, 0.16);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+body *::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 32, 51, 0.3);
+  background-clip: padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  body * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(30, 32, 51, 0.2) transparent;
+  }
+}
+
+/* ---------- Dashboard: loading, empty and list states ---------- */
+.smd-skeleton {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #eef0f4 0%, #f7f8fa 50%, #eef0f4 100%);
+  background-size: 200% 100%;
+  animation: smd-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes smd-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smd-skeleton {
+    animation: none;
+  }
+}
+.smd-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 520px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+}
+.smd-feed-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+}
+.smd-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  border: 1px dashed var(--border-medium);
+  border-radius: 14px;
+}
+.smd-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.35rem;
+  border-radius: 12px;
+  background: #f1f2f6;
+  color: #3a3f5c;
+}
+
+/* ---------- Profile: Gemini key and usage ---------- */
+.smd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 0.6rem;
+}
+.smd-card-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0 0 1.25rem;
+}
+.smd-link {
+  color: #1e2033;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.smd-key-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  background: #f8f9fb;
+  margin-bottom: 1rem;
+}
+.smd-key-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.smd-key-form .smd-field {
+  flex: 1 1 260px;
+}
+.smd-key-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.smd-gemini-summary {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  text-align: left;
+  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  background: linear-gradient(180deg, #ffffff 0%, #f6f5fc 100%);
+}
+.smd-gemini-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.smd-gemini-summary-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+.smd-gemini-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  color: var(--text-muted);
+  background: #eef0f4;
+  font-variant-numeric: tabular-nums;
+}
+.smd-gemini-status.is-on {
+  color: #1d5bb8;
+  background: #e6effc;
+}
+.smd-gemini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+.smd-gemini-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.smd-gemini-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+.smd-gemini-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.smd-gemini-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #e9dff3;
+  overflow: hidden;
+}
+.smd-gemini-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4796e3, #9177c7);
+  transition: width 0.4s ease;
+}
+.smd-gemini-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.smd-gemini-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.smd-gemini-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.smd-gemini-legend i.is-in {
+  background: #6a8fdc;
+}
+.smd-gemini-legend i.is-out {
+  background: #e9dff3;
+  box-shadow: inset 0 0 0 1px #cbb9e2;
+}
+.smd-activity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.smd-activity-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.85rem;
+}
+.smd-activity-list li:first-child {
+  border-top: 0;
+}
+.smd-activity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.smd-activity-dot.is-ok {
+  background: #10b981;
+}
+.smd-activity-dot.is-fail {
+  background: #ef4444;
+}
+.smd-activity-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.smd-activity-main > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.smd-activity-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -6,6 +6,7 @@ import { apiFetch, errorMessage } from '../lib/api-client';
 import { categoryLabel, severityTone, statusTone } from '../lib/presentation';
 import type { CivicReport, SessionUser } from '../lib/types';
 import { Alert, SpinIcon, useDashboard, ViewHeader } from './shared';
+import { GeminiActivity, GeminiKeyCard, GeminiUsageSummary, PRIMARY_BUTTON, useGemini } from './GeminiPanel';
 import { EmergencyBanner } from './TriagePlanCard';
 
 const SEARCH_ICON = (
@@ -467,6 +468,7 @@ function Field({
 
 export function ProfileView() {
   const { user, setUser } = useDashboard();
+  const gemini = useGemini();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<Editable>({
     name: user.name,
@@ -499,7 +501,7 @@ export function ProfileView() {
     padding: '0.6rem 1.2rem',
     backgroundColor: 'var(--glass-bg)',
     border: '1px solid var(--border-medium)',
-    borderRadius: '9px',
+    borderRadius: '30px',
     color: 'var(--text-main)',
     fontSize: '0.85rem',
     cursor: 'pointer',
@@ -526,19 +528,7 @@ export function ProfileView() {
                 type="button"
                 onClick={() => void save()}
                 disabled={saving}
-                style={{
-                  padding: '0.6rem 1.5rem',
-                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
-                  border: 'none',
-                  borderRadius: '9px',
-                  color: '#fff',
-                  fontSize: '0.85rem',
-                  cursor: 'pointer',
-                  fontWeight: 600,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '0.4rem',
-                }}
+                style={{ ...PRIMARY_BUTTON, padding: '0.6rem 1.4rem', fontSize: '0.85rem', cursor: 'pointer' }}
               >
                 {saving && <SpinIcon />}
                 Save Changes
@@ -599,43 +589,47 @@ export function ProfileView() {
               {user.ward}, {user.stateRegion}
             </div>
           )}
+          <GeminiUsageSummary gemini={gemini} />
         </div>
-        <div className="dashboard-card" style={{ padding: '1.75rem' }}>
-          <h3
-            style={{
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              color: 'var(--text-main)',
-              margin: '0 0 1.5rem',
-              paddingBottom: '1rem',
-              borderBottom: '1px solid var(--border-light)',
-            }}
-          >
-            Personal Information
-          </h3>
-          <div className="smd-two-col">
-            <Field id="pf-name" label="Full Name" value={draft.name} editing={editing} onChange={set('name')} />
-            <Field id="pf-email" label="Email Address" value={user.email} editing={false} />
-            <Field
-              id="pf-role"
-              label="Role"
-              value={user.role === 'admin' ? 'Department admin' : 'Citizen'}
-              editing={false}
-            />
-            <Field id="pf-ward" label="Ward / Sector" value={draft.ward} editing={editing} onChange={set('ward')} />
-            <Field
-              id="pf-state"
-              label="State"
-              value={draft.stateRegion}
-              editing={editing}
-              onChange={set('stateRegion')}
-            />
-            <Field id="pf-bio" label="Bio" value={draft.bio} editing={editing} onChange={set('bio')} multiline />
+        <div style={{ display: 'grid', gap: '1.5rem' }}>
+          <div className="dashboard-card" style={{ padding: '1.75rem' }}>
+            <h3
+              style={{
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                color: 'var(--text-main)',
+                margin: '0 0 1.5rem',
+                paddingBottom: '1rem',
+                borderBottom: '1px solid var(--border-light)',
+              }}
+            >
+              Personal Information
+            </h3>
+            <div className="smd-two-col">
+              <Field id="pf-name" label="Full Name" value={draft.name} editing={editing} onChange={set('name')} />
+              <Field id="pf-email" label="Email Address" value={user.email} editing={false} />
+              <Field
+                id="pf-role"
+                label="Role"
+                value={user.role === 'admin' ? 'Department admin' : 'Citizen'}
+                editing={false}
+              />
+              <Field id="pf-ward" label="Ward / Sector" value={draft.ward} editing={editing} onChange={set('ward')} />
+              <Field
+                id="pf-state"
+                label="State"
+                value={draft.stateRegion}
+                editing={editing}
+                onChange={set('stateRegion')}
+              />
+              <Field id="pf-bio" label="Bio" value={draft.bio} editing={editing} onChange={set('bio')} multiline />
+            </div>
+            <p style={{ marginTop: '1.25rem', fontSize: '0.775rem', color: 'var(--text-muted)' }}>
+              Your email and role are fixed. Role changes require an administrator.
+            </p>
           </div>
-          <p style={{ marginTop: '1.25rem', fontSize: '0.775rem', color: 'var(--text-muted)' }}>
-            AI features use Samadhan&apos;s server-side Gemini key. No API key is ever stored in your browser. Role
-            changes require an administrator.
-          </p>
+          <GeminiKeyCard gemini={gemini} />
+          <GeminiActivity gemini={gemini} />
         </div>
       </div>
     </div>
