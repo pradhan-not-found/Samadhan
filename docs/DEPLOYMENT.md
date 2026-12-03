@@ -18,6 +18,8 @@ Then redeploy.
 1. **Create the tables.** In Supabase → **SQL Editor**, run both migrations in order:
    - `supabase/migrations/20261203000000_samadhan_schema.sql`
    - `supabase/migrations/20261203120000_byok_and_ai_usage.sql`
+   - `supabase/migrations/20261203190000_service_role_grants.sql` (needed when sign-up fails
+     right after the account is created: the server role has no table access)
 2. **Enable email sign-in.** Under Authentication → **Sign In / Providers** → **Email**, make sure it is enabled.
    Accounts are created on the server and are active immediately, so email confirmation is not needed.
 3. **Set the site URL.** Under Authentication → **URL Configuration**, set **Site URL** to

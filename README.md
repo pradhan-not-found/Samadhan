@@ -188,7 +188,7 @@ npm run dev                     # http://localhost:3000
 
 **Supabase setup**
 
-1. In the SQL Editor, run both files in `supabase/migrations/` in order.
+1. In the SQL Editor, run the files in `supabase/migrations/` in order.
 2. Under Authentication → Sign In / Providers, make sure **Email** is enabled.
 3. Copy the project URL, the publishable key and the secret key into `.env.local`.
 

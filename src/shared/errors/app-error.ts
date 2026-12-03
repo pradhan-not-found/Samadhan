@@ -86,7 +86,7 @@ export function toAppError(error: unknown): AppError {
   return new AppError({
     code: 'INTERNAL_ERROR',
     httpStatus: 500,
-    userMessage: 'Something went wrong while processing the report.',
+    userMessage: 'Something went wrong on our side.',
     recovery: 'Please retry. If anyone is in danger, call 112 now.',
     retryable: true,
     internalDetail: error instanceof Error ? error.message : 'Unknown error',
