@@ -1,166 +1,214 @@
 <p align="center">
-  <img src="src/assets/repo.png" alt="Samadhan — Resolution for India starts here." width="100%" />
+  <img src="src/app/icon.svg" alt="Samadhan logo" width="88" />
+</p>
+
+<h1 align="center">Samadhan</h1>
+
+<p align="center">
+  <strong>A Gemini-powered bridge from messy, real-world civic and emergency reports to verified, routed, trackable action.</strong>
 </p>
 
 <p align="center">
-  <em>AI-powered civic grievance triage — report, categorize, route, resolve.</em>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Gemma_4_E2B-4-blue?style=for-the-badge&logo=google&logoColor=white" alt="Gemma 4" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
-</p>
-
-<p align="center">
-  Built for <strong>Build with Gemma: Kolkata</strong> · Kaggle Hackathon
+  Next.js 16 · React 19 · TypeScript (strict) · Google Gemini · Supabase · Vitest
 </p>
 
 ---
 
-## Overview
+## The problem
 
-In most Indian cities, reporting a broken streetlight, a dangerous pothole, or an overflowing garbage dump means navigating fragmented helplines and untracked paper trails. Complaints disappear into bureaucratic silos, and public trust erodes along with the infrastructure.
+When something goes wrong in an Indian city (a live wire on a flooded street, a pothole that has already
+thrown two riders, chest pain at a bus stop), the person who sees it has the most information and the
+least structure: a shaky photo, a voice note in Hinglish, a half-remembered landmark. The system that has to
+act on it needs the opposite: a category, a severity, a responsible department, a location, and a clear
+next step. Reports get lost in the gap between the two.
 
-**Samadhan** (Hindi: *resolution*) attacks the real bottleneck — **triage**. Every incoming report is read, categorized, severity-scored, and routed by **Gemma 4 (E2B edge variant)** running locally, with a human administrator retaining one-click authority over every decision.
+**Samadhan** (Hindi: *resolution*) closes that gap.
 
+## Vertical and approach
+
+**Vertical:** civic grievances and public safety. One flow serves infrastructure complaints (roads, water,
+sanitation, streetlights) and also recognises emergencies (medical, fire, electrical, gas, flooding,
+women and child safety) inside those reports.
+
+**Approach:** Gemini does the understanding, and deterministic code does the deciding.
+
+- **Gemini reads the input.** Free text, speech transcripts and photos are turned into a strictly typed,
+  schema-validated extraction: category, facts, location clues, language and translation.
+- **Safety rules make the calls.** Pure, unit-tested domain rules decide severity, department routing, and
+  which actions are safe to suggest. A model can never invent a helpline number or downgrade an emergency.
+- **A person approves.** A department officer reviews every triage and can approve it or override it.
+  Overrides are recorded.
+- **It fails safe.** If Gemini is unavailable, an offline rules engine produces the plan, so life-safety
+  guidance never depends on an API being up.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Citizen: text, voice, photo, GPS] --> B[Validate and normalise<br/>size limits, file signatures,<br/>prompt-injection markers]
+  B --> C[Emergency pre-screen<br/>deterministic red flags]
+  B --> D[Gemini structured extraction<br/>JSON schema, time-bounded]
+  D -. failure .-> E[Offline rules engine]
+  C --> F[Risk assessment]
+  D --> F
+  E --> F
+  F --> G[Department routing<br/>and helplines]
+  G --> H[Action policy<br/>blocks unsafe advice]
+  H --> I[Ticket and evidence ledger]
+  I --> J[Officer review: approve or override]
+  J --> K[Route, resolve, citizen tracks status]
 ```
-Citizen Report ──▶ Gemma 4 Triage ──▶ Human Approval ──▶ Agent Routing ──▶ Transparent Tracking
-   (text + photo)    (category,          (approve /        (function call     (live status,
-                      severity,           override)         to department)     ward-scoped)
-                      keywords)
-```
 
-## Why an Edge Model?
+1. **Report.** A signed-in citizen describes the issue by typing, dictating (Web Speech API, `en-IN`) or
+   attaching a photo, which is resized and stripped of EXIF in the browser. They can add their GPS location.
+2. **Triage.** The server runs the pipeline above and stores a ticket with the full plan: severity and its
+   rationale, the responsible department, emergency contacts (112, 108, 101 …), recommended actions, any
+   missing information, and an evidence ledger that separates what was *reported* from what was *verified*.
+3. **Review.** Department admins see the incoming queue and approve or override the AI's category and
+   severity. Routing is recomputed from the officer's decision.
+4. **Vision check.** Admins can run Gemini vision over photo evidence (pothole, waterlogging, faded
+   markings) and record a *verified* or *false positive* verdict.
+5. **Route and resolve.** Tickets move through `PENDING_TRIAGE → TRIAGE_APPROVED → ROUTED → RESOLVED`.
+   Citizens track progress, earn impact points, and appear on a ward leaderboard.
 
-Municipal deployments have three constraints that cloud APIs cannot satisfy:
+### Bring your own Gemini key, with metered usage
 
-| Constraint | How Gemma 4 E2B solves it |
-|---|---|
-| **Cost** | Open weights on local hardware — zero per-request cost at city scale |
-| **Data sovereignty** | Citizen photos and locations never leave government infrastructure |
-| **Resilience** | Triage keeps running when connectivity doesn't |
+Each user can add their own Gemini API key under **Dashboard → Gemini & Usage**:
+
+- **Verified before it's stored.** The key is checked against Google with a read-only `models.list` call.
+- **Encrypted at rest.** It is stored with AES-256-GCM, using a key derived (HKDF-SHA256) from the
+  server-only `KEY_ENCRYPTION_SECRET`. The user ID is bound in as authenticated data, so a ciphertext copied
+  onto another user's row will not decrypt.
+- **Write-only.** It can never be read back; only the last four characters are shown.
+- **Used only for its owner.** That user's triage and vision requests run on their key. Everyone else uses
+  the platform key, or the offline engine if there is no key at all.
+
+Every Gemini call is metered: operation, model, whose key, input and output tokens, latency and outcome. Each
+user sees their own usage ledger.
 
 ## Features
 
-### For Citizens
-- 📝 **Plain-language reporting** — describe the issue in your own words, attach photo evidence with GPS location
-- 🎫 **Instant ticketing** — every report gets a ticket ID and AI-assigned category in seconds
-- 📍 **Ward-scoped tracking** — watch your report move from *Pending Triage* → *Triage Approved* → *Routed* in real time
-- 🏆 **Gamification** — earn Impact Points, climb from *Civic Hero* to *Civic Champion* on your ward's leaderboard
-
-### For Authorities
-- 🧠 **Live AI triage queue** — Gemma extracts category, severity, keywords, and priority for every incoming ticket
-- ✅ **Human-in-the-loop review** — *Approve AI Triage* or *Override AI*; the model proposes, the administrator decides
-- 🔀 **Agentic auto-routing** — Gemma invokes `route_issue_to_dept()` to dispatch tickets to PWD, Water Board, Sanitation, Electrical, or Emergency Response, with a persistent audit log
-- 🖼️ **Visual Evidence Engine** — Gemma 4's multimodal vision scans citizen photos for hazards and generates incident descriptions
-- 📊 **Platform analytics** — report volume and resolution trends per ward
-
-### Engineering
-- 🟢 **Live engine status** — sidebar badge polls `/api/health`: loading (amber) → live (green), with graceful heuristic fallback so the platform never goes down while weights warm up
-- ⚙️ **Constrained-hardware inference** — 4-bit NF4 quantization with automatic GPU/CPU layer offload, sized for a 4GB laptop GPU
-- 🌙 **Full theming** — dark/light mode via CSS variables, Framer Motion animations
+| Citizen | Department admin |
+| --- | --- |
+| Multimodal report (text, voice, photo, GPS) | Platform analytics from live data |
+| Instant triage plan with emergency banner | Incoming issues queue |
+| My reports, ticket tracking, timeline | Approve or override AI categorisation |
+| Impact score and ward leaderboard | Auto-routing and resolution |
+| Profile, plus own Gemini key and usage | Gemini vision with human verdicts |
 
 ## Architecture
 
+Clean architecture with dependencies pointing inward. The rules are enforced by `dependency-cruiser`.
+
 ```
-┌─────────────────────────┐         ┌──────────────────────────────────┐
-│   React + Vite (SPA)    │  REST   │        FastAPI Backend           │
-│                         │ ◀─────▶ │                                  │
-│  Citizen Dashboard      │         │  gemma_engine.py                 │
-│  Admin Triage Console   │         │   ├─ triage()        (JSON out)  │
-│  Visual Evidence Engine │         │   ├─ route()    (function call)  │
-│  Analytics (Recharts)   │         │   └─ describe_image() (vision)   │
-└─────────────────────────┘         │                                  │
-                                    │  Gemma 4 E2B via kagglehub       │
-                                    │  4-bit NF4 · GPU + CPU offload   │
-                                    │                                  │
-                                    │  SQLite (SQLAlchemy ORM)         │
-                                    │  Static uploads (photo evidence) │
-                                    └──────────────────────────────────┘
+src/
+├── domain/          Pure business rules: models, risk, routing, action policy, helplines (no I/O)
+├── application/     Use cases and ports (interfaces): triage pipeline, reports, accounts, AI usage
+├── infrastructure/  Adapters: Gemini, Supabase, in-memory, security, HTTP wrapper, composition root
+├── shared/          Zod schemas, configuration, errors, logging
+├── ui/              React components: landing, auth, dashboard, brand
+└── app/             Next.js App Router pages and API routes
 ```
 
-## Getting Started
+- **One HTTP wrapper for all API routes** (`apiHandler`): request ID, origin check, rate limit, session
+  lookup, role authorisation, `Cache-Control: no-store`, and uniform error bodies that never leak internals.
+- **Composition root** (`service-factory.ts`): the only place that knows which adapter implements which port.
+  It selects Supabase in production and in-memory adapters in tests.
 
-### Prerequisites
-- **Node.js** 18+
-- **Python** 3.11+
-- ~10GB disk for the Gemma 4 E2B checkpoint (downloaded automatically via `kagglehub` on first run)
-- Optional: NVIDIA GPU — install the CUDA build of PyTorch for 4-bit GPU inference
+## Security
 
-### 1. Clone
+- **Authentication:** email and password through **Supabase Auth**, so passwords are hashed and verified by
+  Supabase and never stored in Samadhan's own tables. The server then issues its own **HMAC-signed, HttpOnly,
+  SameSite** session cookie; Supabase tokens never reach the browser.
+- **Authorisation:** roles are read from the server-side profile on every request. Department Admin is
+  granted only to emails in the server's `ADMIN_EMAILS` allowlist, so it can't be self-assigned at signup.
+- **Database:** row-level security is enabled on every table with **no** policies for `anon` or
+  `authenticated`. Only the server, using the service-role key, can read or write. The publishable key in a
+  browser can do nothing.
+- **Input:** strict Zod schemas (unknown fields rejected), bounded body reads, magic-byte file signature
+  checks, a 4 MB attachment cap, prompt-injection fencing around untrusted text, and PII redaction in
+  public views.
+- **Abuse protection:** per-client token-bucket rate limiting and same-origin checks on all writes.
+- **Headers:** strict CSP (`default-src 'self'`, `frame-ancestors 'none'`), HSTS, `nosniff`,
+  `Referrer-Policy` and `Permissions-Policy`.
+- **Secrets:** server-only environment variables. `scripts/check-secrets.mjs` blocks credentials from being
+  committed.
 
-```sh
-git clone https://github.com/pradhan-not-found/Samadhan.git
-cd Samadhan
-```
+## Accessibility
 
-### 2. Backend (FastAPI + Gemma 4)
+- **Structure:** skip link, semantic landmarks and heading order, and labelled form controls.
+- **Status messages:** live regions for status and errors, and `role="radiogroup"` / `aria-pressed` for
+  toggles.
+- **Keyboard and focus:** visible focus rings on the whole field, and full keyboard operation of the
+  dashboard and mobile navigation.
+- **Motion and layout:** `prefers-reduced-motion` is respected, and responsive layouts go down to 320 px.
 
-```sh
-pip install -r requirements.txt
+## Performance
 
-# GPU users — replace the CPU torch with the CUDA build:
-pip install torch --index-url https://download.pytorch.org/whl/cu126
+- **Lean server rendering:** server components and route-level code splitting. The dashboard is rendered on
+  the server behind a session guard, so there is no flash of unauthenticated content.
+- **Smaller uploads:** images are downscaled to 1280 px JPEG in the browser before upload.
+- **Bounded calls:** Gemini calls are time-bounded with abort signals. External verification uses a short
+  timeout and degrades gracefully.
+- **No image requests for branding:** the logo, report illustrations and avatars are inline SVG and CSS.
 
-uvicorn backend:app --reload
-```
+## Getting started
 
-The API starts instantly on `http://127.0.0.1:8000`; Gemma loads in a background thread (endpoints serve heuristic fallbacks until the model reports ready on `/api/health`).
+**Requirements:** Node.js 20.9 or later and a Supabase project.
 
-### 3. Frontend (React + Vite)
-
-```sh
+```bash
 npm install
-npm run dev
+cp .env.example .env.local      # then fill in the values (see below)
+npm run dev                     # http://localhost:3000
 ```
 
-Open the printed local URL, sign in as a **Citizen** to file reports or as an **Admin** to run the triage console.
+**Supabase setup**
 
-## API Reference
+1. In the SQL Editor, run both files in `supabase/migrations/` in order.
+2. Under Authentication → Sign In / Providers, make sure **Email** is enabled.
+3. Copy the project URL, the publishable key and the secret key into `.env.local`.
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` | Gemma engine status (loading / ready / failed) |
-| `POST` | `/api/reports` | Submit a report → Gemma triage → persisted ticket |
-| `GET` | `/api/reports` | All tickets for the admin queue |
-| `POST` | `/api/reports/{ticket_id}/approve` | Approve AI triage (human-in-the-loop) |
-| `POST` | `/api/auto-route` | Gemma agent routes a ticket to a department |
-| `POST` | `/api/analyze-image` | Upload + Gemma vision analysis of photo evidence |
-| `POST` | `/api/analyze-report-image` | Re-scan a photo already attached to a ticket |
-| `POST` | `/api/categorize` | Standalone text triage |
+**Environment variables** (all server-side; see `.env.example`)
 
-## Project Structure
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | yes | Database and accounts |
+| `SESSION_SECRET` | yes | Signs session cookies (32+ characters) |
+| `KEY_ENCRYPTION_SECRET` | for personal keys | Encrypts users' Gemini keys (32+ characters) |
+| `ADMIN_EMAILS` | for admins | Comma-separated emails allowed to be Department Admin |
+| `GEMINI_API_KEY` | optional | Platform key for users without their own |
 
-```
-├── backend.py          # FastAPI app — REST API, uploads, persistence
-├── gemma_engine.py     # Gemma 4 E2B loading + triage / routing / vision
-├── models.py           # SQLAlchemy Issue model
-├── database.py         # SQLite session management
-├── src/
-│   ├── App.jsx         # Landing page
-│   ├── AuthPage.jsx    # Citizen / Admin sign-in (ward + state)
-│   ├── Dashboard.jsx   # Citizen + Admin dashboards, AI views
-│   └── ...
-└── uploads/            # Citizen photo evidence (served statically)
+## Quality gates
+
+```bash
+npm run lint            # ESLint, strict type-checked rules, complexity limits
+npm run typecheck       # TypeScript strict, exactOptionalPropertyTypes, noUncheckedIndexedAccess
+npm run check:architecture
+npm test                # Vitest unit and integration tests
+npm run verify          # all of the above, plus the secret scan and a production build
 ```
 
-## Roadmap
+The tests cover the following:
+- **Key encryption:** round-trip, tamper detection, and cross-user and wrong-secret rejection.
+- **Accounts:** role allowlisting and admin self-promotion prevention.
+- **Validation:** schema rules, including the password policy and mass-assignment rejection.
+- **Usage metering:** token accounting and failure recording.
+- **Key selection:** each request uses the caller's own key, the platform key, or the offline engine.
+- **API handlers:** origin checks, authentication gates and error formats.
 
-- 🗣️ **Multilingual intake** — Bengali and Hindi first; essential for Kolkata
-- 🎯 **Fine-tuning** Gemma on real municipal complaint corpora
-- 💬 **WhatsApp-bot intake** for citizens without smartphone apps
-- 🗺️ **Geo-clustering** — heatmaps of recurring issues for pre-emptive maintenance
+## Assumptions
+
+- **Not an emergency service.** Samadhan supports, and never replaces, emergency services. Every emergency
+  plan surfaces **112** and the relevant national helpline first.
+- **Illustrative routing.** Department routing uses national-level departments and helplines. A deployment
+  for a specific city would plug in that city's directory.
+- **Accuracy limits.** AI output is assistive. Severity can be raised by deterministic red flags but is never
+  silently lowered, and every ticket passes human review before routing.
+- **Single-instance limits.** The in-memory rate limiter is per instance. A multi-instance deployment should
+  back it with a shared store.
+- **Saved Gemini keys.** If `KEY_ENCRYPTION_SECRET` is rotated, previously saved personal keys become
+  unreadable and users simply re-enter them.
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
-
----
-
-<p align="center">
-  <i>Building a better India, block by block.</i>
-</p>
+MIT
