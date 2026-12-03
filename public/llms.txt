@@ -1,0 +1,22 @@
+# Samadhan
+
+> Samadhan (Hindi: "resolution") is a Gemini-powered civic and emergency reporting platform for Indian cities. Citizens report issues by text, voice or photo; Google Gemini turns each report into a structured, schema-validated triage plan; deterministic safety rules decide severity, routing and safe actions; and department officers review, route and resolve every ticket.
+
+## What it does
+- Multimodal reports: text, voice (Web Speech API, en-IN) and photos, with optional GPS
+- Gemini structured extraction with an offline rules engine as fail-safe fallback
+- Emergency pre-screen that surfaces 112 and national helplines first
+- Human-in-the-loop review: officers approve or override AI category and severity
+- Gemini vision checks on photo evidence with officer verdicts
+- Ticket tracking, impact scores and ward leaderboards
+- Bring-your-own Gemini API key (encrypted at rest) with per-user AI usage metering
+
+## Pages
+- /: Landing page
+- /login: Sign in (email and password)
+- /signup: Create an account
+- /dashboard: Citizen or department admin dashboard (requires sign-in)
+- /contact, /privacy, /terms
+
+## Technology
+Next.js 16 (App Router), React 19, TypeScript, Google Gemini (@google/genai), Supabase (Postgres + Auth), Zod, Vitest.

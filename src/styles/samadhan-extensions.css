@@ -1,0 +1,502 @@
+/*
+ * Samadhan v2 extensions. The original stylesheets are kept verbatim; this file only adds
+ * accessibility helpers, responsive replacements for formerly inline grids, and the
+ * panels introduced for the verified triage plan. Nothing here restyles the original look.
+ */
+
+/* ---------- Accessibility ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Unstyled buttons that keep the look of the original clickable divs */
+/* Zero-specificity reset (:where) so component classes such as .sidebar-link keep their own
+   padding, font size and colours when rendered as a <button>. */
+:where(.smd-plain-btn) {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  width: 100%;
+}
+.sidebar-link.smd-plain-btn {
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- Form fields (replaces inline onFocus/onBlur style mutation) ---------- */
+.smd-field {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background-color: var(--glass-bg);
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.smd-field:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+.smd-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.smd-hover-row {
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.smd-hover-row:hover {
+  border-color: var(--border-medium) !important;
+  background-color: var(--hover-bg) !important;
+}
+
+.smd-icon-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-medium);
+  color: #6366f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+.smd-icon-btn:hover,
+.smd-icon-btn[aria-pressed='true'] {
+  background-color: #6366f115;
+  border-color: #6366f1;
+}
+.smd-icon-btn[aria-pressed='true'] {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+/* ---------- Responsive grids (formerly inline, which media queries could not override) ---------- */
+.smd-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.smd-report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.smd-chart-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.smd-track-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+.smd-profile-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.smd-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.smd-podium {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: flex-end;
+}
+.smd-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.smd-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1100px) {
+  .smd-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .smd-report-grid,
+  .smd-chart-grid,
+  .smd-track-grid,
+  .smd-profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .smd-stat-grid,
+  .smd-two-col {
+    grid-template-columns: 1fr;
+  }
+  .smd-podium {
+    grid-template-columns: 1fr;
+  }
+  .smd-lb-hide-sm {
+    display: none !important;
+  }
+}
+
+/* ---------- Landing: split sections that used inline 1fr 1fr ---------- */
+.smd-split {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 4rem;
+}
+@media (max-width: 992px) {
+  .smd-split {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem;
+  }
+  .smd-split > .smd-preview-frame {
+    order: 2;
+  }
+}
+.smd-hero-title {
+  white-space: nowrap;
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+@media (max-width: 760px) {
+  .smd-hero-title {
+    white-space: normal;
+  }
+}
+
+/* Profile dropdown (hover + keyboard) */
+.smd-profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  min-width: 200px;
+  overflow: hidden;
+  animation: fadeIn 0.2s ease-out;
+  z-index: 60;
+}
+.smd-profile-menu a,
+.smd-profile-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.85rem;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+}
+.smd-profile-menu a:hover {
+  background: #f1f5f9;
+}
+.smd-profile-menu button {
+  color: #ef4444;
+}
+.smd-profile-menu button:hover {
+  background: #fef2f2;
+}
+
+.smd-footer-social a {
+  color: #6b7280;
+  transition: color 0.15s;
+}
+.smd-footer-social a:hover {
+  color: #111;
+}
+
+/* Testimonial initials (replaces third-party avatar images) */
+.testimonial-avatar.smd-initials {
+  display: grid;
+  place-items: center;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ---------- Hero preview of the citizen dashboard ---------- */
+.smd-preview .dashboard-sidebar {
+  position: absolute;
+  height: 100%;
+  z-index: 150;
+  transition: transform 0.3s ease;
+  transform: translateX(-100%);
+}
+.smd-preview .dashboard-sidebar.open {
+  transform: translateX(0);
+}
+.smd-preview-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background-color: var(--bg-main);
+  height: 100%;
+  overflow: hidden;
+  width: 100%;
+}
+.smd-preview-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.smd-preview-scroll::-webkit-scrollbar {
+  display: none;
+}
+.smd-preview .smd-preview-burger {
+  display: inline-flex;
+}
+@media (min-width: 769px) {
+  .smd-preview .dashboard-sidebar {
+    transform: translateX(0);
+  }
+  .smd-preview-main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+  }
+  .smd-preview .smd-preview-burger,
+  .smd-preview .smd-preview-overlay {
+    display: none !important;
+  }
+}
+@media (max-width: 768px) {
+  .smd-preview .smd-desktop {
+    display: none !important;
+  }
+  .smd-preview {
+    height: 600px !important;
+  }
+}
+
+/* ---------- Triage result + emergency banner ---------- */
+.smd-emergency {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  margin-bottom: 1.5rem;
+}
+.smd-emergency a {
+  color: #b91c1c;
+  font-weight: 700;
+}
+.smd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.smd-alert {
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.smd-alert-error {
+  background: #ef444415;
+  border: 1px solid #ef444430;
+  color: #dc2626;
+}
+.smd-alert-success {
+  background: #10b98115;
+  border: 1px solid #10b98130;
+  color: #047857;
+}
+.smd-alert-info {
+  background: #6366f110;
+  border: 1px solid #6366f130;
+  color: #4f46e5;
+}
+.smd-evidence-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.smd-evidence-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-light);
+  color: var(--text-main);
+}
+
+/* Footer columns that used to link to "#" */
+.footer-col li span {
+  color: inherit;
+  opacity: 0.8;
+}
+
+@keyframes loading-ui-classic-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+@keyframes smd-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Semantic headings that keep the original small-caps footer and card title look */
+.footer-col .smd-footer-heading {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 1.25rem;
+  color: #6b7280;
+  font-weight: 600;
+  font-family: var(--font-sans);
+}
+.custom-card h3.card-title {
+  margin: 0;
+}
+.custom-card .card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* In-page navigation: smooth scroll and room for the fixed navbar */
+html {
+  scroll-behavior: smooth;
+}
+.smd-anchor,
+#top {
+  scroll-margin-top: 0;
+}
+
+/* Browser autofill: keep the original white, rounded field instead of Chrome's blue/yellow fill
+   (which only covers the inner <input> and looks broken inside the rounded wrapper). */
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus,
+.ca-input:-webkit-autofill,
+.ca-input:-webkit-autofill:hover,
+.ca-input:-webkit-autofill:focus,
+.smd-field:-webkit-autofill {
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Password fields: hide Edge's built-in reveal/clear icons (Samadhan has its own eye toggle). */
+.auth-input::-ms-reveal,
+.auth-input::-ms-clear,
+.ca-input::-ms-reveal,
+.ca-input::-ms-clear {
+  display: none;
+}
+
+/* Keyboard focus is shown on the whole rounded field, not as a box inside it. */
+.auth-input:focus-visible,
+.ca-input:focus-visible {
+  outline: none;
+}
+.auth-input-group:focus-within,
+.ca-input-group:focus-within {
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.35);
+}
