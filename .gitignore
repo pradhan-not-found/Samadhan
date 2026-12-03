@@ -27,3 +27,19 @@ __pycache__/
 *.db
 *.sqlite3
 uploads/
+
+# Secrets: never commit real keys (the Gemini and Supabase service-role keys stay server-side)
+.env
+.env.*
+!.env.example
+
+# Next.js / TypeScript / test output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+.stryker-tmp/
+reports/

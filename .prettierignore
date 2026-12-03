@@ -1,0 +1,12 @@
+.next/
+coverage/
+node_modules/
+playwright-report/
+test-results/
+.stryker-tmp/
+reports/
+package-lock.json
+next-env.d.ts
+.next/
+tsconfig.tsbuildinfo
+public/
