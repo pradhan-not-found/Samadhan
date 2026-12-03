@@ -9,10 +9,10 @@ const WINDOW_WIDTH = 840;
 const FILL = 0.86;
 
 /**
- * A real dashboard screen inside a desktop-app window, set on the brand gradient.
+ * A real dashboard screen as a clean card, set on the brand gradient.
  * Decorative: `inert` keeps its buttons out of the tab order and away from assistive tech.
  */
-export function ShowcaseWindow({ tab, title }: { readonly tab: PreviewTab; readonly title: string }) {
+export function ShowcaseWindow({ tab }: { readonly tab: PreviewTab }) {
   const frameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -32,14 +32,6 @@ export function ShowcaseWindow({ tab, title }: { readonly tab: PreviewTab; reado
   return (
     <div ref={frameRef} className="smd-showcase-frame">
       <div className="smd-showcase-window" inert aria-hidden="true">
-        <div className="smd-window-bar">
-          <span className="smd-window-dots">
-            <i />
-            <i />
-            <i />
-          </span>
-          <span className="smd-window-title">{title}</span>
-        </div>
         <div className="smd-window-body">
           <HeroDashboardPreview initialTab={tab} variant="window" />
         </div>

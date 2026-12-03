@@ -728,6 +728,15 @@ const HOME_ICON = (
   </svg>
 );
 
+/** A single dashboard screen without the app chrome (sidebar, header), for floating cards. */
+export function DashboardPanel({ view }: { readonly view: 'my-reports' | 'leaderboard' }) {
+  return (
+    <div className="dashboard-layout theme-light" style={{ height: '100%', display: 'block', overflow: 'hidden' }}>
+      {view === 'my-reports' ? <MyReportsView /> : <LeaderboardPreview />}
+    </div>
+  );
+}
+
 interface HeroDashboardPreviewProps {
   /** Screen shown first. */
   readonly initialTab?: PreviewTab;

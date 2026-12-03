@@ -73,13 +73,12 @@ interface ShowcaseProps {
   readonly number: string;
   readonly title: string;
   readonly tab: PreviewTab;
-  readonly windowTitle: string;
   readonly reverse?: boolean;
   readonly children: ReactNode;
 }
 
 /** Numbered feature section: sparkle points beside a real dashboard screen. */
-function Showcase({ id, number, title, tab, windowTitle, reverse = false, children }: ShowcaseProps) {
+function Showcase({ id, number, title, tab, reverse = false, children }: ShowcaseProps) {
   const text = (
     <div className="smd-showcase-text">
       <span className="section-number">{number}</span>
@@ -87,7 +86,7 @@ function Showcase({ id, number, title, tab, windowTitle, reverse = false, childr
       <PointList>{children}</PointList>
     </div>
   );
-  const screen = <ShowcaseWindow tab={tab} title={windowTitle} />;
+  const screen = <ShowcaseWindow tab={tab} />;
   return (
     <section id={id} className="section card-page smd-anchor" aria-labelledby={`${id}-heading`}>
       <div className={`container smd-showcase ${reverse ? 'smd-showcase--reverse' : ''}`}>
@@ -242,13 +241,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <Showcase
-          id="vision"
-          number="01"
-          title="The vision: Transparency & Action"
-          tab="my-reports"
-          windowTitle="My Reports"
-        >
+        <Showcase id="vision" number="01" title="The vision: Transparency & Action" tab="my-reports">
           <Point title="Hyperlocal Resolution">
             Our platform brings citizens and authorities closer to resolve problems efficiently.
           </Point>
@@ -260,14 +253,7 @@ export default function LandingPage() {
           </Point>
         </Showcase>
 
-        <Showcase
-          id="gamification"
-          number="02"
-          title="Gamification & Tracking"
-          tab="leaderboard"
-          windowTitle="City Leaderboard"
-          reverse
-        >
+        <Showcase id="gamification" number="02" title="Gamification & Tracking" tab="leaderboard" reverse>
           <Point title="Rewarding Participation">
             Earn reputation points, badges, and recognition for valid reports and successful verifications.
           </Point>
@@ -279,7 +265,7 @@ export default function LandingPage() {
           </Point>
         </Showcase>
 
-        <Showcase id="tracking" number="03" title="Live Status & Safety" tab="track-report" windowTitle="Track Report">
+        <Showcase id="tracking" number="03" title="Live Status & Safety" tab="track-report">
           <Point title="Every Step Visible">
             Tickets move from triage to approval, routing and resolution, and every change is shown as it happens.
           </Point>
@@ -291,14 +277,7 @@ export default function LandingPage() {
           </Point>
         </Showcase>
 
-        <Showcase
-          id="your-gemini"
-          number="04"
-          title="Your Gemini, Your Control"
-          tab="my-profile"
-          windowTitle="My Profile"
-          reverse
-        >
+        <Showcase id="your-gemini" number="04" title="Your Gemini, Your Control" tab="my-profile" reverse>
           <Point title="Bring Your Own Key">
             Add a personal Gemini API key. It is verified with Google, then stored encrypted with AES-256-GCM.
           </Point>
