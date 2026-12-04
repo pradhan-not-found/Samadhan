@@ -17,6 +17,7 @@ import { GeminiKeyVerifier } from '../gemini/gemini-key-verifier';
 import { GeminiTriageExtractor } from '../gemini/gemini-triage-extractor';
 import { InMemoryAccountRepository } from '../memory/in-memory-account-repository';
 import { InMemoryApiKeyVault, InMemoryUsageRepository } from '../memory/in-memory-ai-usage';
+import { InMemoryIdentityProvider } from '../memory/in-memory-identity-provider';
 import { InMemoryReportRepository } from '../memory/in-memory-report-repository';
 import { OfflineRulesExtractor } from '../offline/offline-rules-extractor';
 import { KeyCipher } from '../security/key-cipher';
@@ -43,7 +44,7 @@ export interface RuntimeServices {
   readonly triage: TriageDependencies;
   readonly reports: ReportRepository;
   readonly accounts: AccountRepository;
-  /** Email + password accounts in Supabase Auth; `null` only when Supabase is not configured (sign-in disabled). */
+  /** Email + password accounts: Supabase Auth, or process-local when LOCAL_ACCOUNTS=true without Supabase; otherwise `null` (sign-in disabled). */
   readonly identity: IdentityProviderPort | null;
   readonly imageAnalyzer: ImageAnalyzerPort;
   readonly reportDeps: ReportDependencies;
@@ -89,7 +90,7 @@ function buildStorage(config: ServerConfig): StorageServices {
       usage: new InMemoryUsageRepository(),
       reports: new InMemoryReportRepository(),
       accounts: new InMemoryAccountRepository(),
-      identity: null,
+      identity: config.localAccounts ? new InMemoryIdentityProvider() : null,
       storage: 'memory',
       probeDatabase: () => Promise.resolve({ ok: true }),
     };

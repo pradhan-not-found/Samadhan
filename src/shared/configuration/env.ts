@@ -25,6 +25,7 @@ const EnvSchema = z.object({
   SESSION_SECRET: z.string().trim().optional(),
   KEY_ENCRYPTION_SECRET: z.string().trim().optional(),
   ADMIN_EMAILS: z.string().default(''),
+  LOCAL_ACCOUNTS: booleanFlag,
   NODE_ENV: z.string().default('development'),
 });
 
@@ -51,6 +52,8 @@ export interface ServerConfig {
   readonly keyEncryptionSecret: string | null;
   /** Lower-cased Google accounts that receive the department-admin role. */
   readonly adminEmails: ReadonlySet<string>;
+  /** Opt-in, process-local sign-up and sign-in when Supabase is not configured (local runs and demos). */
+  readonly localAccounts: boolean;
   readonly isProduction: boolean;
 }
 
@@ -94,6 +97,7 @@ export function loadServerConfig(source: NodeJS.ProcessEnv = process.env): Serve
         .map((email) => email.trim().toLowerCase())
         .filter((email) => email.length > 0),
     ),
+    localAccounts: env.LOCAL_ACCOUNTS,
     isProduction: env.NODE_ENV === 'production',
   };
 }

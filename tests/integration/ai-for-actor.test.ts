@@ -55,5 +55,11 @@ describe('composition root', () => {
     const runtime = services({});
     expect(runtime.storage).toBe('memory');
     expect(await runtime.probeDatabase()).toEqual({ ok: true });
+    expect(runtime.identity).toBeNull();
+  });
+
+  it('offers process-local accounts only when LOCAL_ACCOUNTS is switched on', () => {
+    expect(services({ LOCAL_ACCOUNTS: 'true' }).identity).not.toBeNull();
+    expect(services({ LOCAL_ACCOUNTS: 'false' }).identity).toBeNull();
   });
 });
