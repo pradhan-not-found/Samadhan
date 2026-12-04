@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static decorative assets, sized by the original CSS */
 import type { CSSProperties, ReactNode } from 'react';
+import { LogoMark } from '@/ui/brand/Logo';
 import { CookieBanner } from '@/ui/landing/CookieBanner';
 import { FEATURES, FeatureCard } from '@/ui/landing/FeatureCard';
 import { Footer } from '@/ui/landing/Footer';
@@ -119,12 +120,7 @@ export default function LandingPage() {
           <div className="smd-hero-grain" aria-hidden="true" />
           <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
             <div className="hero-content" style={{ padding: '0 2rem' }}>
-              <img
-                src="https://assets.sarvam.ai/assets/motifs/ui/motif.svg"
-                alt=""
-                aria-hidden="true"
-                className="hero-motif dark-motif"
-              />
+              <LogoMark size={35} className="hero-motif dark-motif" />
               <div className="hero-subtitle-box">
                 <span className="hero-subtitle-text">Community Hero Platform</span>
               </div>

@@ -11,7 +11,7 @@ export default defineConfig({
     restoreMocks: true,
     coverage: {
       provider: 'v8',
-      include: ['src/domain/**', 'src/application/**', 'src/infrastructure/**', 'src/shared/**'],
+      include: ['src/domain/**', 'src/application/**', 'src/infrastructure/**', 'src/shared/**', 'src/proxy.ts'],
       exclude: ['src/infrastructure/supabase/**'],
       reporter: ['text-summary', 'html'],
       // CI fails if coverage of the core layers drops below these floors.

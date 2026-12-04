@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import type { ReactNode } from 'react';
 import '@/styles/index.css';
 import '@/styles/App.css';
@@ -40,7 +41,9 @@ const JSON_LD = {
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
 };
 
-export default function RootLayout({ children }: { readonly children: ReactNode }) {
+/** Reading the request headers renders every page per request, so each one gets its own CSP nonce. */
+export default async function RootLayout({ children }: { readonly children: ReactNode }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html lang="en-IN" suppressHydrationWarning>
       <body>
@@ -48,7 +51,11 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
           Skip to main content
         </a>
         {children}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
+        />
       </body>
     </html>
   );

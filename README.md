@@ -157,8 +157,11 @@ src/
   checks, a 4 MB attachment cap, prompt-injection fencing around untrusted text, and PII redaction in
   public views.
 - **Abuse protection:** per-client token-bucket rate limiting and same-origin checks on all writes.
-- **Headers:** strict CSP (`default-src 'self'`, `frame-ancestors 'none'`), HSTS, `nosniff`,
-  `Referrer-Policy` and `Permissions-Policy`.
+- **Content Security Policy:** `src/proxy.ts` gives every page request a fresh nonce. Scripts run only with
+  that nonce (`'strict-dynamic'`, no `'unsafe-inline'`), and every other source is this origin only, so the site
+  makes no third-party requests at all. API responses get `default-src 'none'`.
+- **Headers:** HSTS, `X-Frame-Options: DENY`, `nosniff`, `Cross-Origin-Opener-Policy`, `Referrer-Policy` and
+  `Permissions-Policy`.
 - **Secrets:** server-only environment variables. `scripts/check-secrets.mjs` blocks credentials from being
   committed.
 
@@ -242,16 +245,16 @@ domain, application, infrastructure and shared layers. CI fails if coverage drop
 
 ## How this maps to the evaluation criteria
 
-| Criterion               | Where to look                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_        |
-| Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered    |
-| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route      |
-| Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, CSP, rate limiting   |
-| Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls  |
-| Testing                 | 140 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build |
-| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                |
-| Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel       |
+| Criterion               | Where to look                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_          |
+| Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered      |
+| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route        |
+| Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, nonce CSP, rate limits |
+| Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls    |
+| Testing                 | 140 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
+| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                  |
+| Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel         |
 
 ## Assumptions
 
