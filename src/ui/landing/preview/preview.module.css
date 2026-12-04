@@ -548,3 +548,23 @@
   color: #111;
   text-decoration: none;
 }
+
+.sidebarAvatar {
+  border: 2px solid rgba(99, 102, 241, 0.35);
+}
+
+.headerAvatar {
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.leaderAvatar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.profileAvatar {
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  outline: 2px solid rgba(99, 102, 241, 0.15);
+}

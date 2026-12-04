@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Avatar } from '../brand/Avatar';
 import { LogoMark } from '../brand/Logo';
 import { type PreviewTab, USER } from './preview/preview-data';
@@ -15,12 +15,6 @@ export type { PreviewTab } from './preview/preview-data';
  * It is a static, illustrative preview for the landing page; the real dashboard is at /dashboard
  * and is only reachable after email sign-in.
  */
-
-const SIDEBAR_AVATAR_STYLE: CSSProperties = { border: '2px solid rgba(99,102,241,0.35)' };
-const HEADER_AVATAR_STYLE: CSSProperties = {
-  boxShadow: '0 2px 8px rgba(99,102,241,0.25)',
-  border: '2px solid rgba(255,255,255,0.7)',
-};
 
 const HOME_ICON = (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -106,7 +100,7 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
         </nav>
         <div className="sidebar-bottom">
           <div className={styles.sidebarUser}>
-            <Avatar seed={USER.name} size={32} style={SIDEBAR_AVATAR_STYLE} />
+            <Avatar seed={USER.name} size={32} className={styles.sidebarAvatar} />
             <div className={styles.column}>
               <span className={styles.sidebarUserName}>{USER.name}</span>
               <span className={styles.sidebarUserRole}>Citizen Account</span>
@@ -179,7 +173,7 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
               <span className={styles.bellDot} />
             </span>
             <div className={styles.topbarUser}>
-              <Avatar seed={USER.name} size={36} style={HEADER_AVATAR_STYLE} />
+              <Avatar seed={USER.name} size={36} className={styles.headerAvatar} />
               <div className={`smd-desktop ${styles.column}`}>
                 <span className={styles.topbarUserName}>{USER.name}</span>
                 <span className={styles.topbarUserRole}>Citizen</span>

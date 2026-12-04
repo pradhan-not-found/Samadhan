@@ -126,3 +126,10 @@
   font-size: 0.75rem;
   color: var(--text-muted);
 }
+
+/* Doubled to out-rank the spinner's own default size. */
+.loadingSpinner.loadingSpinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #f59e0b;
+}

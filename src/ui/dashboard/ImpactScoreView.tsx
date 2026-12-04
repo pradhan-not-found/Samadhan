@@ -7,15 +7,13 @@ import { categoryLabel, statusTone } from '../lib/presentation';
 import styles from './ImpactScoreView.module.css';
 import { EmptyState, useDashboard, useReports } from './shared';
 
-const SPINNER_STYLE: CSSProperties = { width: '2.5rem', height: '2.5rem', color: '#6366f1' };
-
 export function ImpactScoreView() {
   const { user } = useDashboard();
   const { reports, loading } = useReports();
   if (loading) {
     return (
       <div className={`animate-fade-in ${styles.loading}`}>
-        <Spinner label="Calculating impact" style={SPINNER_STYLE} />
+        <Spinner label="Calculating impact" className={styles.loadingSpinner} />
         <div className={styles.loadingText}>Calculating impact...</div>
       </div>
     );

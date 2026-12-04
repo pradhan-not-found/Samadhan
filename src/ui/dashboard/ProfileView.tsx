@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Avatar } from '../brand/Avatar';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import type { SessionUser } from '../lib/types';
@@ -9,11 +9,6 @@ import styles from './ProfileView.module.css';
 import { Alert, SpinIcon, useDashboard, ViewHeader } from './shared';
 
 type Editable = Pick<SessionUser, 'name' | 'ward' | 'stateRegion' | 'bio'>;
-
-const AVATAR_STYLE: CSSProperties = {
-  boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
-  border: '5px solid rgba(255,255,255,0.6)',
-};
 
 function Field({
   id,
@@ -148,7 +143,7 @@ export function ProfileView() {
       <div className="smd-profile-grid">
         <div className={`dashboard-card ${styles.profileCard}`}>
           <div className={styles.avatarWrap}>
-            <Avatar seed={user.name || user.email} size={120} style={AVATAR_STYLE} />
+            <Avatar seed={user.name || user.email} size={120} className={styles.profileAvatar} />
           </div>
           <div className={styles.name}>{user.name}</div>
           <div className={styles.email}>{user.email}</div>

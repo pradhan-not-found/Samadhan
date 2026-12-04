@@ -1,4 +1,5 @@
 import { useId, type CSSProperties } from 'react';
+import { cx } from '../lib/cx';
 import styles from './Avatar.module.css';
 
 /**
@@ -24,16 +25,16 @@ function avatarPalette(seed: string): (typeof PALETTES)[number] {
 export function Avatar({
   seed,
   size = 32,
-  style,
+  className,
 }: {
   readonly seed: string;
   readonly size?: number;
-  readonly style?: React.CSSProperties;
+  readonly className?: string | undefined;
 }) {
   const id = useId().replace(/:/g, '');
   const { light, deep } = avatarPalette(seed || 'User');
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className={styles.avatar} style={style}>
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className={cx(styles.avatar, className)}>
       <defs>
         <clipPath id={`${id}-clip`}>
           <circle cx="50" cy="50" r="50" />

@@ -9,8 +9,6 @@ import styles from './LeaderboardView.module.css';
 import { Alert, Pill, PinIcon, useDashboard, ViewHeader } from './shared';
 
 const PODIUM = ['#f59e0b', '#94a3b8', '#cd7c3e'];
-const SPINNER_STYLE: CSSProperties = { width: '2.5rem', height: '2.5rem', color: '#f59e0b' };
-
 function Medal({ rank }: { readonly rank: number }) {
   const fill = PODIUM[rank - 1];
   if (!fill) {
@@ -73,7 +71,7 @@ export function LeaderboardView() {
       {error && <Alert tone="error">{error}</Alert>}
       {leaders === null ? (
         <div className={styles.loading}>
-          <Spinner label="Loading leaderboard" style={SPINNER_STYLE} />
+          <Spinner label="Loading leaderboard" className={styles.loadingSpinner} />
         </div>
       ) : leaders.length === 0 ? (
         <div className={`dashboard-card ${styles.emptyCard}`}>

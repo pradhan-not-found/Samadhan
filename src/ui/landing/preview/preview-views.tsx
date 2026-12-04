@@ -9,15 +9,6 @@ import { NAV_GLYPHS } from '../../brand/nav-glyphs';
 
 /** The five demo screens of the landing-page dashboard preview. */
 
-const LEADER_AVATAR_STYLE: CSSProperties = {
-  boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
-  border: '2px solid rgba(255,255,255,0.8)',
-};
-const PROFILE_AVATAR_STYLE: CSSProperties = {
-  boxShadow: '0 8px 32px rgba(99,102,241,0.3)',
-  border: '3px solid rgba(255,255,255,0.9)',
-  outline: '2px solid rgba(99,102,241,0.15)',
-};
 const SCROLL_CLASS = `smd-preview-scroll ${styles.scroll}`;
 const CARD_CLIP_CLASS = `${styles.card} ${styles.clip}`;
 
@@ -226,7 +217,7 @@ export function LeaderboardPreview() {
                 #{leader.rank}
               </div>
               <div className={styles.leaderCitizen}>
-                <Avatar seed={leader.name} size={32} style={LEADER_AVATAR_STYLE} />
+                <Avatar seed={leader.name} size={32} className={styles.leaderAvatar} />
                 <div className={styles.leaderName}>
                   {leader.name} {isYou && '(You)'}
                 </div>
@@ -245,7 +236,7 @@ export function ProfilePreview() {
     <div className={SCROLL_CLASS}>
       <h3 className={styles.pageTitle}>My Profile</h3>
       <div className={`${styles.card} ${styles.profileCard}`}>
-        <Avatar seed={USER.name} size={120} style={PROFILE_AVATAR_STYLE} />
+        <Avatar seed={USER.name} size={120} className={styles.profileAvatar} />
         <div>
           <h4 className={styles.profileName}>{USER.name}</h4>
           <div className={styles.muted}>{USER.email}</div>

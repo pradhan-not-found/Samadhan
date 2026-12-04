@@ -4,14 +4,12 @@ import styles from './Spinner.module.css';
 export function Spinner({
   label = 'Loading',
   className,
-  style,
 }: {
   readonly label?: string;
   readonly className?: string | undefined;
-  readonly style?: React.CSSProperties;
 }) {
   return (
-    <span role="status" className={className ? `${styles.spinner} ${className}` : styles.spinner} style={style}>
+    <span role="status" className={className ? `${styles.spinner} ${className}` : styles.spinner}>
       <span aria-hidden="true" className={styles.wheel}>
         {Array.from({ length: 12 }, (_, index) => (
           <span key={index} className={`smd-spoke ${styles.spoke}`} />
