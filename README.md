@@ -220,7 +220,7 @@ npm run test:coverage   # the same, with the coverage report and floors
 npm run verify          # all of the above, plus the secret scan and a production build
 ```
 
-140 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
+144 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
 domain, application, infrastructure and shared layers. CI fails if coverage drops below 93%. They cover:
 
 - **Safety rules:** emergency red flags in English and Hindi, severity that can only be raised and never
@@ -252,7 +252,7 @@ domain, application, infrastructure and shared layers. CI fails if coverage drop
 | Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route        |
 | Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, nonce CSP, rate limits |
 | Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls    |
-| Testing                 | 140 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
+| Testing                 | 144 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
 | Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                  |
 | Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel         |
 
