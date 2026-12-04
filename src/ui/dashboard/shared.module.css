@@ -1,0 +1,59 @@
+/* ViewHeader, Pill, EmptyState, RefreshButton and ReportThumb (formerly inline styles). */
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pill,
+.refresh {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--glass-bg);
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-medium);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.refresh {
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* --thumb-size is set per instance from the `size` prop. */
+.thumb {
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border-medium);
+  flex-shrink: 0;
+}

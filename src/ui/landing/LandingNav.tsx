@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Avatar } from '../brand/Avatar';
 import { LogoMark } from '../brand/Logo';
 import { useSession } from '../lib/use-session';
+import styles from './LandingNav.module.css';
 
 /** In-page anchors: every navbar link stays on the landing page and scrolls to its section. */
 const SECTION_LINKS = [
@@ -12,8 +13,10 @@ const SECTION_LINKS = [
   { href: '#gamification', label: 'Leaderboard' },
 ] as const;
 
-const PILL = { padding: '0.5rem 1.3rem', fontSize: '0.85rem', borderRadius: '999px' } as const;
-const PILL_SM = { padding: '0.4rem 1rem', fontSize: '0.8rem', borderRadius: '999px' } as const;
+const PILL_DARK = `btn-hero-dark ${styles.pill} ${styles.pillDark}`;
+const PILL_LIGHT = `btn-hero-light ${styles.pill}`;
+const PILL_SM_DARK = `btn-hero-dark ${styles.pillSm}`;
+const PILL_SM_LIGHT = `btn-hero-light ${styles.pillSm}`;
 
 /** Original flat navbar, now driven by the server session instead of a browser-side SDK. */
 export function LandingNav() {
@@ -65,12 +68,12 @@ export function LandingNav() {
 
         <div className="nav-actions desktop-only">
           {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', position: 'relative' }}>
-              <a href="/dashboard" className="btn-hero-dark" style={{ ...PILL, backgroundColor: '#23273b' }}>
+            <div className={styles.account}>
+              <a href="/dashboard" className={PILL_DARK}>
                 Dashboard
               </a>
               <div
-                style={{ position: 'relative', padding: '0.5rem 0' }}
+                className={styles.menuAnchor}
                 onMouseEnter={() => {
                   setMenuOpen(true);
                 }}
@@ -80,13 +83,7 @@ export function LandingNav() {
               >
                 <button
                   type="button"
-                  className="smd-plain-btn"
-                  style={{
-                    width: 'auto',
-                    display: 'grid',
-                    borderRadius: '50%',
-                    boxShadow: '0 0 0 2px rgba(255,255,255,0.2), 0 4px 6px -1px rgba(0,0,0,0.1)',
-                  }}
+                  className={`smd-plain-btn ${styles.avatarBtn}`}
                   aria-haspopup="menu"
                   aria-expanded={menuOpen}
                   aria-label={`Account menu for ${user.name}`}
@@ -98,9 +95,9 @@ export function LandingNav() {
                 </button>
                 {menuOpen && (
                   <div className="smd-profile-menu" role="menu">
-                    <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid #f1f5f9', background: '#f8fafc' }}>
-                      <div style={{ fontSize: '0.85rem', color: '#0f172a', fontWeight: 600 }}>{user.name}</div>
-                      <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{user.email}</div>
+                    <div className={styles.menuHead}>
+                      <div className={styles.menuName}>{user.name}</div>
+                      <div className={styles.menuEmail}>{user.email}</div>
                     </div>
                     <a href="/dashboard" role="menuitem">
                       Dashboard
@@ -114,10 +111,10 @@ export function LandingNav() {
             </div>
           ) : (
             <>
-              <a href="/login" className="btn-hero-dark" style={{ ...PILL, backgroundColor: '#23273b' }}>
+              <a href="/login" className={PILL_DARK}>
                 Sign In
               </a>
-              <a href="/contact" className="btn-hero-light" style={PILL}>
+              <a href="/contact" className={PILL_LIGHT}>
                 Contact Us
               </a>
             </>
@@ -127,24 +124,19 @@ export function LandingNav() {
         <div className="mobile-actions">
           {user ? (
             <>
-              <a href="/dashboard" className="btn-hero-dark" style={PILL_SM}>
+              <a href="/dashboard" className={PILL_SM_DARK}>
                 Dashboard
               </a>
-              <button
-                type="button"
-                className="btn-hero-light"
-                style={{ ...PILL_SM, cursor: 'pointer', border: 'none' }}
-                onClick={() => void logout()}
-              >
+              <button type="button" className={`${PILL_SM_LIGHT} ${styles.logoutBtn}`} onClick={() => void logout()}>
                 Logout
               </button>
             </>
           ) : (
             <>
-              <a href="/login" className="btn-hero-dark" style={PILL_SM}>
+              <a href="/login" className={PILL_SM_DARK}>
                 Sign In
               </a>
-              <a href="/contact" className="btn-hero-light" style={PILL_SM}>
+              <a href="/contact" className={PILL_SM_LIGHT}>
                 Contact Us
               </a>
             </>

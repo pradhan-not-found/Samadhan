@@ -4,6 +4,8 @@ import Link from 'next/link';
 import { useState, type SyntheticEvent } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { AuthVisual, FormAlert } from './AuthVisual';
+import { cx } from '../lib/cx';
+import styles from './auth.module.css';
 
 export function ContactForm() {
   const [name, setName] = useState('');
@@ -56,7 +58,7 @@ export function ContactForm() {
             <FormAlert tone="success">Message sent. Your reference is {state.reference}.</FormAlert>
           )}
           {state.kind === 'error' && <FormAlert tone="error">{state.text}</FormAlert>}
-          <p style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '1rem' }}>
+          <p className={styles.note}>
             In an emergency do not use this form. Call <a href="tel:112">112</a>.
           </p>
           <form className="auth-form" onSubmit={(event) => void submit(event)}>
@@ -102,10 +104,9 @@ export function ContactForm() {
               </label>
               <textarea
                 id="contact-message"
-                className="auth-input"
+                className={cx('auth-input', styles.message)}
                 placeholder="Your Message"
                 rows={5}
-                style={{ resize: 'none', paddingTop: '0.8rem' }}
                 value={message}
                 onChange={(event) => {
                   setMessage(event.target.value);

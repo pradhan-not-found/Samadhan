@@ -7,60 +7,30 @@ import { categoryLabel, severityTone, statusTone } from '../lib/presentation';
 import type { CivicReport, IssueCategory, Severity } from '../lib/types';
 import { Alert, SpinIcon, useReports } from './shared';
 import { EmergencyBanner } from './TriagePlanCard';
-import { HeaderRow, ROW, SeverityPill, type Notice } from './AdminWidgets';
+import { HeaderRow, SeverityPill, type Notice } from './AdminWidgets';
+import { cx } from '../lib/cx';
+import panels from './panels.module.css';
+import styles from './IssueCategorizationView.module.css';
 
 function TranscriptPanel({ ticket }: { readonly ticket: CivicReport | null }) {
   return (
-    <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
-      <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', fontWeight: 500, color: 'var(--text-main)' }}>
-        Citizen&apos;s Report Transcript
-      </h3>
-      <div
-        style={{
-          width: '100%',
-          minHeight: '150px',
-          padding: '1rem',
-          backgroundColor: 'var(--bg-main)',
-          borderRadius: '12px',
-          border: '1px solid var(--border-medium)',
-          color: 'var(--text-main)',
-          fontSize: '0.95rem',
-          marginBottom: '1rem',
-          whiteSpace: 'pre-wrap',
-        }}
-      >
+    <div className={panels.column}>
+      <h3 className={panels.panelTitle}>Citizen&apos;s Report Transcript</h3>
+      <div className={styles.transcript}>
         {ticket ? `“${ticket.text}”` : 'Loading report…'}
         {ticket && ticket.plan.detectedLanguage !== 'English' && (
-          <p style={{ marginTop: '0.75rem', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+          <p className={styles.translation}>
             <strong>Gemini translation ({ticket.plan.detectedLanguage}):</strong> {ticket.plan.englishTranslation}
           </p>
         )}
       </div>
       {ticket?.imageDataUrl && (
         // eslint-disable-next-line @next/next/no-img-element -- data URL evidence
-        <img
-          src={ticket.imageDataUrl}
-          alt={`Citizen photo evidence for ${ticket.ticketId}`}
-          style={{
-            width: '100%',
-            maxHeight: '160px',
-            objectFit: 'cover',
-            display: 'block',
-            borderRadius: '12px',
-            marginBottom: '1rem',
-          }}
-        />
+        <img src={ticket.imageDataUrl} alt={`Citizen photo evidence for ${ticket.ticketId}`} className={styles.photo} />
       )}
-      <div
-        style={{
-          padding: '1rem',
-          backgroundColor: 'var(--glass-bg)',
-          borderRadius: '8px',
-          border: '1px solid var(--border-light)',
-        }}
-      >
-        <div style={{ color: 'var(--text-main)', fontSize: '0.9rem', fontWeight: 500 }}>Location Data Attached</div>
-        <div style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>
+      <div className={styles.location}>
+        <div className={styles.locationTitle}>Location Data Attached</div>
+        <div className={styles.locationText}>
           {ticket
             ? [ticket.location || ticket.plan.location.description, `${ticket.ward}, ${ticket.stateRegion}`]
                 .filter(Boolean)
@@ -74,33 +44,29 @@ function TranscriptPanel({ ticket }: { readonly ticket: CivicReport | null }) {
 
 function AiDecisionSummary({ ticket }: { readonly ticket: CivicReport }) {
   return (
-    <dl style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', margin: 0 }}>
-      <div style={{ ...ROW, backgroundColor: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.3)' }}>
-        <dt style={{ color: '#1d4ed8', fontWeight: 500 }}>Primary Category</dt>
-        <dd style={{ margin: 0, color: 'var(--text-main)' }}>{categoryLabel(ticket.category)}</dd>
+    <dl className={styles.decisions}>
+      <div className={cx(styles.row, styles.rowCategory)}>
+        <dt className={styles.termCategory}>Primary Category</dt>
+        <dd className={styles.value}>{categoryLabel(ticket.category)}</dd>
       </div>
-      <div style={{ ...ROW, backgroundColor: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.3)' }}>
-        <dt style={{ color: '#b91c1c', fontWeight: 500 }}>Severity</dt>
-        <dd style={{ margin: 0 }}>
+      <div className={cx(styles.row, styles.rowSeverity)}>
+        <dt className={styles.termSeverity}>Severity</dt>
+        <dd className={styles.bare}>
           <SeverityPill severity={ticket.severity} />
         </dd>
       </div>
-      <div style={{ ...ROW, backgroundColor: 'var(--glass-bg)', border: '1px solid var(--border-light)' }}>
-        <dt style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Keywords</dt>
-        <dd style={{ margin: 0, color: 'var(--text-main)', fontSize: '0.9rem', textAlign: 'right' }}>
-          {ticket.plan.keywords.join(', ') || '—'}
-        </dd>
+      <div className={cx(styles.row, styles.rowNeutral)}>
+        <dt className={styles.termNeutral}>Keywords</dt>
+        <dd className={cx(styles.valueSmall, styles.valueEnd)}>{ticket.plan.keywords.join(', ') || '—'}</dd>
       </div>
-      <div style={{ ...ROW, backgroundColor: 'var(--glass-bg)', border: '1px solid var(--border-light)' }}>
-        <dt style={{ color: 'var(--text-muted)', fontWeight: 500 }}>Engine · confidence</dt>
-        <dd style={{ margin: 0, color: 'var(--text-main)', fontSize: '0.9rem' }}>
+      <div className={cx(styles.row, styles.rowNeutral)}>
+        <dt className={styles.termNeutral}>Engine · confidence</dt>
+        <dd className={styles.valueSmall}>
           {ticket.plan.engine === 'gemini' ? 'Gemini' : 'Offline rules'} · {Math.round(ticket.plan.confidence * 100)}%
         </dd>
       </div>
       {ticket.plan.severityRationale.length > 0 && (
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0 }}>
-          Why: {ticket.plan.severityRationale.join('; ')}
-        </p>
+        <p className={panels.note}>Why: {ticket.plan.severityRationale.join('; ')}</p>
       )}
     </dl>
   );
@@ -118,19 +84,8 @@ function OverrideFields({
   readonly onSeverity: (value: Severity) => void;
 }) {
   return (
-    <fieldset
-      style={{
-        border: '1px solid var(--border-medium)',
-        borderRadius: '10px',
-        padding: '1rem',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '0.75rem',
-      }}
-    >
-      <legend style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-main)', padding: '0 0.25rem' }}>
-        Override the AI decision
-      </legend>
+    <fieldset className={styles.override}>
+      <legend className={styles.overrideLegend}>Override the AI decision</legend>
       <label className="smd-label" htmlFor="ov-category">
         Category
       </label>
@@ -165,9 +120,7 @@ function OverrideFields({
           </option>
         ))}
       </select>
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0 }}>
-        Department routing is recomputed from your decision.
-      </p>
+      <p className={styles.hint}>Department routing is recomputed from your decision.</p>
     </fieldset>
   );
 }
@@ -236,7 +189,7 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
     return (
       <div className="animate-fade-in smd-view">
         <h2 className="section-title">Issue Categorization Review</h2>
-        <div className="dashboard-card" style={{ padding: '3rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+        <div className={cx('dashboard-card', styles.empty)}>
           No citizen reports in the queue yet. Submit one from a citizen account to see live Gemini triage.
         </div>
       </div>
@@ -248,19 +201,10 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
   return (
     <div className="animate-fade-in smd-view">
       <HeaderRow title="Issue Categorization Review">
-        <label
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.5rem',
-            fontSize: '0.85rem',
-            color: 'var(--text-muted)',
-          }}
-        >
+        <label className={styles.picker}>
           Reviewing ticket
           <select
-            className="smd-field"
-            style={{ width: 'auto', padding: '0.5rem 0.75rem' }}
+            className={cx('smd-field', styles.ticketSelect)}
             value={ticket?.ticketId ?? ''}
             onChange={(event) => {
               setSelectedId(event.target.value);
@@ -276,13 +220,11 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
       </HeaderRow>
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
       {ticket && <EmergencyBanner plan={ticket.plan} />}
-      <div className="dashboard-card" style={{ padding: '2rem' }}>
-        <div className="categorization-flex" style={{ flexWrap: 'wrap' }}>
+      <div className={cx('dashboard-card', panels.card)}>
+        <div className={cx('categorization-flex', panels.wrap)}>
           <TranscriptPanel ticket={ticket} />
-          <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
-            <h3 style={{ fontSize: '1.1rem', marginBottom: '1rem', fontWeight: 500, color: 'var(--text-main)' }}>
-              AI Extracted Categories
-            </h3>
+          <div className={panels.column}>
+            <h3 className={panels.panelTitle}>AI Extracted Categories</h3>
             {ticket && !overriding && <AiDecisionSummary ticket={ticket} />}
             {ticket && overriding && (
               <OverrideFields
@@ -293,25 +235,12 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
               />
             )}
 
-            <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
+            <div className={panels.actions}>
               <button
                 type="button"
                 onClick={() => void approve(overriding)}
                 disabled={disabled}
-                style={{
-                  flex: 1,
-                  padding: '0.8rem',
-                  background: approved ? '#047857' : 'linear-gradient(to right, #4f46e5, #7c3aed)',
-                  color: '#fff',
-                  border: 'none',
-                  borderRadius: '8px',
-                  fontWeight: 500,
-                  cursor: disabled ? 'not-allowed' : 'pointer',
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                }}
+                className={cx(panels.primaryAction, approved && panels.done, styles.withIcon)}
               >
                 {busy && <SpinIcon />}
                 {approveLabel(approved, overriding)}
@@ -323,17 +252,7 @@ export function IssueCategorizationView({ focusTicket }: { readonly focusTicket:
                 }}
                 disabled={disabled}
                 aria-pressed={overriding}
-                style={{
-                  flex: 1,
-                  padding: '0.8rem',
-                  background: 'transparent',
-                  color: 'var(--text-main)',
-                  border: '1px solid var(--border-medium)',
-                  borderRadius: '8px',
-                  fontWeight: 500,
-                  cursor: disabled ? 'not-allowed' : 'pointer',
-                  opacity: disabled ? 0.5 : 1,
-                }}
+                className={panels.secondaryAction}
               >
                 {overriding ? 'Cancel Override' : 'Override AI'}
               </button>

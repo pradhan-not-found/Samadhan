@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
+import styles from './Avatar.module.css';
 
 /**
  * Recreations of the original "white sky, colour wave" avatar artwork (grad-blue/green/red.png)
@@ -32,13 +33,7 @@ export function Avatar({
   const id = useId().replace(/:/g, '');
   const { light, deep } = avatarPalette(seed || 'User');
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 100 100"
-      aria-hidden="true"
-      style={{ display: 'block', flexShrink: 0, borderRadius: '50%', ...style }}
-    >
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" className={styles.avatar} style={style}>
       <defs>
         <clipPath id={`${id}-clip`}>
           <circle cx="50" cy="50" r="50" />
@@ -75,18 +70,7 @@ export function AvatarCircle({
   readonly padding?: number;
 }) {
   return (
-    <div
-      style={{
-        padding: `${padding}px`,
-        background: 'rgba(255,255,255,0.15)',
-        backdropFilter: 'blur(10px)',
-        border: '1px solid rgba(255,255,255,0.4)',
-        boxShadow: '0 4px 15px rgba(0,0,0,0.1), inset 0 0 10px rgba(255,255,255,0.3)',
-        borderRadius: '50%',
-        display: 'inline-flex',
-        flexShrink: 0,
-      }}
-    >
+    <div className={styles.ring} style={{ '--avatar-ring-padding': `${String(padding)}px` } as CSSProperties}>
       <Avatar seed={seed} size={size} />
     </div>
   );

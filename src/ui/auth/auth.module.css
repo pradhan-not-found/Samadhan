@@ -1,0 +1,60 @@
+/* Auth-screen details that used to be inline styles. Doubled selectors out-rank the global
+   AuthPage.css / CreateAccount.css rules they refine, as the inline styles did. */
+
+.plainLink.plainLink {
+  text-decoration: none;
+}
+
+.whiteMark {
+  color: #fff;
+}
+
+.alert {
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.alertError {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.alertSuccess {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* The global hover fade never applied to the sign-in button; keep it that way. */
+.submit.submit {
+  opacity: 1;
+}
+
+.submit.submit:disabled {
+  opacity: 0.7;
+}
+
+.legal {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-top: 1rem;
+}
+
+.legalLink {
+  color: #111827;
+  text-decoration: underline;
+}
+
+.note {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+
+.message.message {
+  resize: none;
+  padding-top: 0.8rem;
+}

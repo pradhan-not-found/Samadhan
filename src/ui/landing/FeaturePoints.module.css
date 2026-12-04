@@ -1,0 +1,4 @@
+/* Zero-size SVG that only hosts the shared sparkle gradient. */
+.defs {
+  position: absolute;
+}

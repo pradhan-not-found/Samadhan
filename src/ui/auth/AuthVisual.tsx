@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { LogoMark } from '../brand/Logo';
+import { cx } from '../lib/cx';
+import styles from './auth.module.css';
 
 /** Left visual pane shared by sign-in and contact (original AuthPage layout). */
 export function AuthVisual({
@@ -13,8 +15,8 @@ export function AuthVisual({
 }) {
   return (
     <div className={`${prefix}-split-visual`}>
-      <Link href="/" className={`${prefix}-visual-logo`} style={{ textDecoration: 'none' }}>
-        <LogoMark size={32} style={{ color: '#fff' }} />
+      <Link href="/" className={cx(`${prefix}-visual-logo`, styles.plainLink)}>
+        <LogoMark size={32} className={styles.whiteMark} />
         Samadhan
       </Link>
       <div className={`${prefix}-visual-content`}>
@@ -32,20 +34,9 @@ export function FormAlert({
   readonly tone: 'error' | 'success';
   readonly children: React.ReactNode;
 }) {
-  const colors =
-    tone === 'error' ? { background: '#fee2e2', color: '#b91c1c' } : { background: '#dcfce7', color: '#166534' };
+  const toneClass = tone === 'error' ? styles.alertError : styles.alertSuccess;
   return (
-    <div
-      role={tone === 'error' ? 'alert' : 'status'}
-      style={{
-        padding: '0.75rem',
-        marginBottom: '1rem',
-        borderRadius: '6px',
-        fontSize: '0.85rem',
-        fontWeight: 500,
-        ...colors,
-      }}
-    >
+    <div role={tone === 'error' ? 'alert' : 'status'} className={cx(styles.alert, toneClass)}>
       {children}
     </div>
   );

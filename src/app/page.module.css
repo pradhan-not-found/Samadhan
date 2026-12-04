@@ -1,0 +1,110 @@
+/* Landing-page refinements that used to be inline styles. Elements that also carry a global
+   class use a tripled selector so they still win over App.css, including its media queries,
+   exactly as the inline styles did. */
+
+.hero.hero.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 0;
+}
+
+.heroCenter {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.heroContent.heroContent.heroContent {
+  padding: 0 2rem;
+}
+
+.heroButton.heroButton.heroButton {
+  padding: 0.8rem 1.8rem;
+  border-radius: 30px;
+  font-size: 1rem;
+}
+
+.logoStrip.logoStrip.logoStrip {
+  width: 100%;
+  padding: 2rem 0;
+  z-index: 10;
+  background-color: transparent;
+}
+
+.centered.centered.centered {
+  text-align: center;
+}
+
+.logoStripTitle.logoStripTitle.logoStripTitle {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.raised.raised.raised {
+  position: relative;
+  z-index: 1;
+}
+
+.platformIntro {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.platformTitle {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.05;
+  font-weight: 700;
+  font-family: var(--font-display, sans-serif);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+  color: #111;
+}
+
+.previewStage {
+  position: relative;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  width: 50%;
+  height: 150%;
+  background: radial-gradient(ellipse at center, rgba(140, 165, 255, 0.8) 0%, transparent 70%);
+  transform: translateY(-50%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+.glowLeft {
+  left: -15%;
+}
+
+.glowRight {
+  right: -15%;
+}
+
+.featuresIntro {
+  margin-bottom: 3rem;
+}
+
+.voices.voices.voices {
+  background: var(--color-bg);
+  padding: 0;
+}
+
+.flush.flush.flush {
+  margin: 0;
+}
+
+.fullHeight.fullHeight.fullHeight {
+  height: 100%;
+}

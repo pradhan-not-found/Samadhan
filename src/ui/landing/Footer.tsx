@@ -1,4 +1,5 @@
 import { LogoMark } from '../brand/Logo';
+import styles from './Footer.module.css';
 
 const REPO = 'https://github.com/pradhan-not-found/Samadhan';
 
@@ -93,51 +94,17 @@ const SOCIAL = [
 
 export function Footer() {
   return (
-    <footer className="footer card-page" style={{ '--stack-index': 7 } as React.CSSProperties}>
-      <div
-        className="container"
-        style={{
-          position: 'relative',
-          zIndex: 10,
-          flex: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          paddingBottom: '2rem',
-        }}
-      >
+    <footer className={`footer card-page ${styles.footer}`}>
+      <div className={`container ${styles.inner}`}>
         <div className="footer-grid">
-          <div className="footer-col" style={{ display: 'flex', flexDirection: 'column' }}>
-            <div
-              className="logo"
-              style={{
-                marginBottom: '0.5rem',
-                fontSize: '1.4rem',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.5rem',
-                color: '#111',
-              }}
-            >
+          <div className={`footer-col ${styles.brandCol}`}>
+            <div className={`logo ${styles.logo}`}>
               <LogoMark size={28} />
               Samadhan
             </div>
-            <p style={{ fontSize: '0.8rem', color: '#6b7280', marginBottom: '2rem', lineHeight: 1.5 }}>
-              Resolution for India starts here
-            </p>
-            <div
-              style={{
-                fontSize: '0.7rem',
-                textTransform: 'uppercase',
-                letterSpacing: '0.1em',
-                color: '#6b7280',
-                marginBottom: '0.75rem',
-                fontWeight: 600,
-              }}
-            >
-              Find us at
-            </div>
-            <div className="smd-footer-social" style={{ display: 'flex', gap: '0.9rem', marginBottom: '2.5rem' }}>
+            <p className={styles.tagline}>Resolution for India starts here</p>
+            <div className={styles.findUs}>Find us at</div>
+            <div className={`smd-footer-social ${styles.social}`}>
               {SOCIAL.map((item) => (
                 <a
                   key={item.label}
@@ -160,16 +127,11 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <div style={{ fontSize: '0.78rem', color: '#6b7280', lineHeight: 1.7 }}>
-              <div style={{ marginBottom: '0.3rem' }}>© 2026 Samadhan. All rights reserved.</div>
+            <div className={styles.legal}>
+              <div className={styles.copyright}>© 2026 Samadhan. All rights reserved.</div>
               <div>
                 Built by{' '}
-                <a
-                  href={REPO}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ color: '#4f46e5', fontWeight: 600, textDecoration: 'none' }}
-                >
+                <a href={REPO} target="_blank" rel="noopener noreferrer" className={styles.author}>
                   @pradhan-not-found
                 </a>
               </div>

@@ -1,8 +1,9 @@
 'use client';
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import type { CivicReport, SessionUser } from '../lib/types';
+import styles from './shared.module.css';
 
 export interface DashboardContextValue {
   readonly user: SessionUser;
@@ -104,47 +105,16 @@ export function ViewHeader({
   return (
     <div className="smd-view-header">
       <div>
-        <h2
-          style={{
-            fontSize: '1.75rem',
-            fontWeight: 700,
-            color: 'var(--text-main)',
-            margin: 0,
-            fontFamily: 'var(--font-display)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.6rem',
-          }}
-        >
-          {title}
-        </h2>
-        {subtitle && <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '0.35rem' }}>{subtitle}</p>}
+        <h2 className={styles.title}>{title}</h2>
+        {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       </div>
-      {actions && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>{actions}</div>
-      )}
+      {actions && <div className={styles.actions}>{actions}</div>}
     </div>
   );
 }
 
 export function Pill({ children }: { readonly children: ReactNode }) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.5rem',
-        backgroundColor: 'var(--glass-bg)',
-        padding: '0.5rem 1rem',
-        borderRadius: '10px',
-        border: '1px solid var(--border-medium)',
-        fontSize: '0.85rem',
-        color: 'var(--text-muted)',
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div className={styles.pill}>{children}</div>;
 }
 
 export function PinIcon({ size = 13, color = 'currentColor' }: { readonly size?: number; readonly color?: string }) {
@@ -188,32 +158,12 @@ export function Alert({
 }
 
 export function EmptyState({ children }: { readonly children: ReactNode }) {
-  return (
-    <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', textAlign: 'center', padding: '2rem 0' }}>
-      {children}
-    </div>
-  );
+  return <div className={styles.empty}>{children}</div>;
 }
 
 export function RefreshButton({ onClick, busy }: { readonly onClick: () => void; readonly busy?: boolean }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={busy}
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '0.4rem',
-        backgroundColor: 'var(--glass-bg)',
-        padding: '0.5rem 1rem',
-        borderRadius: '10px',
-        border: '1px solid var(--border-medium)',
-        fontSize: '0.85rem',
-        color: 'var(--text-muted)',
-        cursor: 'pointer',
-      }}
-    >
+    <button type="button" onClick={onClick} disabled={busy} className={styles.refresh}>
       <svg
         width="13"
         height="13"
@@ -240,14 +190,8 @@ export function ReportThumb({ src, size, alt }: { readonly src: string; readonly
       alt={alt}
       width={size}
       height={size}
-      style={{
-        width: `${size}px`,
-        height: `${size}px`,
-        borderRadius: '10px',
-        objectFit: 'cover',
-        border: '1px solid var(--border-medium)',
-        flexShrink: 0,
-      }}
+      className={styles.thumb}
+      style={{ '--thumb-size': `${String(size)}px` } as CSSProperties}
     />
   );
 }

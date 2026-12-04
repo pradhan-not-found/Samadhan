@@ -1,0 +1,140 @@
+.card {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.fields {
+  flex: 1;
+}
+
+.group {
+  margin-bottom: 1rem;
+}
+
+.photoGroup {
+  margin-bottom: 1.5rem;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* Doubled to outrank the global .smd-label { margin-bottom } rule. */
+.inlineLabel.inlineLabel {
+  margin: 0;
+}
+
+/* Doubled to outrank the global .smd-field { padding } rule. */
+.textarea.textarea {
+  height: 80px;
+  resize: none;
+  padding: 0.9rem 1rem;
+}
+
+.transcript {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.6rem 0.8rem;
+  background: var(--glass-bg);
+  border-radius: 8px;
+  border: 1px dashed var(--border-medium);
+}
+
+.textButton {
+  background: none;
+  border: none;
+  color: #dc2626;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.clearButton {
+  margin-left: 0.5rem;
+}
+
+.removeButton {
+  margin-top: 0.4rem;
+}
+
+.dropZone {
+  border: 2px dashed var(--border-medium);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+  background-color: var(--glass-bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.dropZoneFilled {
+  border-color: #6366f1;
+  background-color: #6366f108;
+}
+
+.dropText {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.dropTextFilled {
+  color: #4f46e5;
+}
+
+.footer {
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.aiNotice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.aiLogo {
+  color: #4f46e5;
+}
+
+.aiText {
+  font-size: 0.8rem;
+  color: #4f46e5;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.submit {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(to bottom, #3a3f5c 0%, #1e2033 100%);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.submit:disabled {
+  cursor: wait;
+}

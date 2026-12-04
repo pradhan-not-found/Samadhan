@@ -1,0 +1,63 @@
+/*
+ * 1:1 translation of the navbar's former inline styles. `.x.x` selectors outrank the global
+ * `.btn-hero-dark` / `.btn-hero-light` rules on the same elements, as the inline styles did.
+ */
+.pill.pill {
+  padding: 0.5rem 1.3rem;
+  font-size: 0.85rem;
+  border-radius: 999px;
+}
+
+.pillSm.pillSm {
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  border-radius: 999px;
+}
+
+/* Only the colour: the global `.btn-hero-dark` gradient (background-image) still shows. */
+.pillDark.pillDark {
+  background-color: #23273b;
+}
+
+.logoutBtn.logoutBtn {
+  cursor: pointer;
+  border: none;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.menuAnchor {
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.avatarBtn {
+  width: auto;
+  display: grid;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.2),
+    0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.menuHead {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+}
+
+.menuName {
+  font-size: 0.85rem;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.menuEmail {
+  font-size: 0.75rem;
+  color: #64748b;
+}

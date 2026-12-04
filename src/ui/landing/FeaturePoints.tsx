@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
+import styles from './FeaturePoints.module.css';
 
 /** Gradient referenced by every sparkle; render once per page. */
 export function SparkleGradientDefs() {
   return (
-    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+    <svg width="0" height="0" className={styles.defs} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="sparkleGrad1" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#a3e635" />

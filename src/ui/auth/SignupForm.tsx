@@ -6,6 +6,7 @@ import { useState, type SyntheticEvent } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { AuthVisual, FormAlert, VISUAL_BODY, VISUAL_HEADING } from './AuthVisual';
 import { PasswordInput } from './PasswordInput';
+import styles from './SignupForm.module.css';
 
 type Role = 'citizen' | 'admin';
 
@@ -31,30 +32,10 @@ const STATES = [
 const RADIUS = 16;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const REQUIRED = (
-  <span style={{ color: '#ef4444' }} aria-hidden="true">
+  <span className={styles.required} aria-hidden="true">
     *
   </span>
 );
-
-function roleButtonStyle(active: boolean) {
-  return {
-    flex: 1,
-    height: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '0.5rem',
-    fontSize: '0.9rem',
-    borderRadius: '8px',
-    border: 'none',
-    background: active ? '#ffffff' : 'transparent',
-    color: active ? '#111' : '#6b7280',
-    fontWeight: 600,
-    cursor: 'pointer',
-    transition: 'all 0.2s',
-    boxShadow: active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
-  } as const;
-}
 
 function ProgressRing({ percent }: { readonly percent: number }) {
   return (
@@ -119,7 +100,7 @@ export function SignupForm() {
   return (
     <div className="ca-split-layout">
       <AuthVisual prefix="ca" heading={VISUAL_HEADING} body={VISUAL_BODY} />
-      <main id="main-content" className="ca-split-form-container" style={{ position: 'relative' }}>
+      <main id="main-content" className={`ca-split-form-container ${styles.formContainer}`}>
         <ProgressRing percent={(filled / Object.keys(form).length) * 100} />
         <div className="ca-card">
           <h1 className="ca-title">Let&apos;s start with you</h1>
@@ -176,8 +157,7 @@ export function SignupForm() {
                 id="su-password"
                 autoComplete="new-password"
                 inputClassName="ca-input"
-                groupClassName="ca-input-group"
-                groupStyle={{ position: 'relative' }}
+                groupClassName={`ca-input-group ${styles.passwordGroup}`}
                 placeholder="8+ characters, letters and numbers"
                 minLength={8}
                 describedBy="su-password-hint"
@@ -192,8 +172,7 @@ export function SignupForm() {
               <div className="ca-input-group">
                 <select
                   id="su-state"
-                  className="ca-input"
-                  style={{ color: form.stateRegion ? '#111827' : '#9ca3af', cursor: 'pointer', appearance: 'none' }}
+                  className={`ca-input ${styles.stateSelect}${form.stateRegion ? ` ${styles.stateChosen}` : ''}`}
                   required
                   {...field('stateRegion')}
                 >
@@ -223,27 +202,15 @@ export function SignupForm() {
               </div>
             </div>
             <div className="ca-field ca-full-width">
-              <span id="su-role-label" style={{ fontSize: '0.85rem', fontWeight: 500, color: '#374151' }}>
+              <span id="su-role-label" className={styles.roleLabel}>
                 Role / Title {REQUIRED}
               </span>
-              <div
-                role="radiogroup"
-                aria-labelledby="su-role-label"
-                style={{
-                  display: 'flex',
-                  gap: '0.5rem',
-                  background: '#f3f4f6',
-                  padding: '0.375rem',
-                  borderRadius: '12px',
-                  height: '56px',
-                  alignItems: 'center',
-                }}
-              >
+              <div role="radiogroup" aria-labelledby="su-role-label" className={styles.roleGroup}>
                 <button
                   type="button"
                   role="radio"
                   aria-checked={role === 'citizen'}
-                  style={roleButtonStyle(role === 'citizen')}
+                  className={styles.roleButton}
                   onClick={() => {
                     setRole('citizen');
                   }}
@@ -269,7 +236,7 @@ export function SignupForm() {
                   type="button"
                   role="radio"
                   aria-checked={role === 'admin'}
-                  style={roleButtonStyle(role === 'admin')}
+                  className={styles.roleButton}
                   onClick={() => {
                     setRole('admin');
                   }}
@@ -293,34 +260,20 @@ export function SignupForm() {
                 </button>
               </div>
               {role === 'admin' && (
-                <p style={{ fontSize: '0.78rem', color: '#6b7280', margin: '0.5rem 0 0' }}>
+                <p className={styles.adminNote}>
                   Department Admin is available only for department emails approved by the Samadhan team.
                 </p>
               )}
             </div>
-            <div className="ca-full-width" style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
-              <button
-                type="submit"
-                className="ca-submit-btn"
-                disabled={loading}
-                style={{
-                  opacity: loading ? 0.7 : 1,
-                  padding: '0.8rem 2rem',
-                  margin: 0,
-                  width: 'auto',
-                  whiteSpace: 'nowrap',
-                }}
-              >
+            <div className={`ca-full-width ${styles.submitRow}`}>
+              <button type="submit" className={`ca-submit-btn ${styles.submitButton}`} disabled={loading}>
                 {loading ? 'Creating account…' : 'Continue >'}
               </button>
             </div>
           </form>
-          <div style={{ textAlign: 'center', fontSize: '0.85rem', color: '#6b7280', marginTop: '1rem' }}>
+          <div className={styles.footer}>
             Already have an account?{' '}
-            <Link
-              href="/login"
-              style={{ color: '#111', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '2px' }}
-            >
+            <Link href="/login" className={styles.signInLink}>
               Sign in
             </Link>
           </div>

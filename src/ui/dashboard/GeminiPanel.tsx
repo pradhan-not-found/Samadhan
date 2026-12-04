@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useState, type SyntheticEvent } from 'react';
+import { useCallback, useState, type CSSProperties, type SyntheticEvent } from 'react';
 import type { StoredKeyStatus, UsageEvent, UsageSummary } from '@/application/ports/ai-usage';
 import { GeminiMark } from '../brand/GeminiMark';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { timeAgo } from '../lib/format';
+import styles from './GeminiPanel.module.css';
 import { Alert, SpinIcon, useApiResource } from './shared';
 
 interface KeyState {
@@ -18,21 +19,8 @@ const NUMBER = new Intl.NumberFormat('en-IN');
 const COMPACT = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 });
 const OPERATION_LABEL: Record<UsageEvent['operation'], string> = { triage: 'Report triage', image: 'Image analysis' };
 
-/** The same dark pill as the report form's "Submit Report" button. */
-export const PRIMARY_BUTTON = {
-  padding: '0.8rem 1.6rem',
-  background: 'linear-gradient(to bottom, #3a3f5c 0%, #1e2033 100%)',
-  color: '#fff',
-  border: 'none',
-  borderRadius: '30px',
-  fontWeight: 600,
-  fontSize: '0.9rem',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  gap: '0.5rem',
-  whiteSpace: 'nowrap',
-} as const;
+/** Class name for the same dark pill as the report form's "Submit Report" button. */
+export const PRIMARY_BUTTON = styles.primaryButton;
 
 interface GeminiData {
   readonly keyState: KeyState | null;
@@ -87,7 +75,7 @@ export function GeminiUsageSummary({ gemini }: { readonly gemini: GeminiState })
   return (
     <section className="smd-gemini-summary" aria-labelledby="gemini-summary-title" aria-busy={gemini.loading}>
       <div className="smd-gemini-summary-head">
-        <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <span className={styles.brand}>
           <GeminiMark size={20} />
           <span id="gemini-summary-title" className="smd-gemini-summary-title">
             Gemini
@@ -98,7 +86,7 @@ export function GeminiUsageSummary({ gemini }: { readonly gemini: GeminiState })
         </span>
       </div>
       {gemini.loading && gemini.usage === null ? (
-        <div className="smd-skeleton" style={{ height: '62px', borderRadius: '10px' }} aria-hidden="true" />
+        <div className={`smd-skeleton ${styles.summarySkeleton}`} aria-hidden="true" />
       ) : (
         <>
           <div className="smd-gemini-stats">
@@ -111,7 +99,10 @@ export function GeminiUsageSummary({ gemini }: { readonly gemini: GeminiState })
             role="img"
             aria-label={`${NUMBER.format(inputTokens)} input tokens and ${NUMBER.format(outputTokens)} output tokens`}
           >
-            <span style={{ width: `${String(totalTokens === 0 ? 0 : inputShare)}%` }} />
+            <span
+              className={styles.barFill}
+              style={{ '--input-share': `${String(totalTokens === 0 ? 0 : inputShare)}%` } as CSSProperties}
+            />
           </div>
           <div className="smd-gemini-legend">
             <span>
@@ -180,19 +171,16 @@ export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
       {saved && (
         <div className="smd-key-row">
           <div>
-            <div style={{ fontWeight: 600, color: 'var(--text-main)', fontFamily: 'monospace' }}>
-              AIza••••••••{saved.hint}
-            </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <div className={styles.keyHint}>AIza••••••••{saved.hint}</div>
+            <div className={styles.keyMeta}>
               Saved {saved.updatedAt ? timeAgo(saved.updatedAt) : ''} · in use for your requests
             </div>
           </div>
           <button
             type="button"
-            className="smd-plain-btn"
+            className={`smd-plain-btn ${styles.removeButton}`}
             onClick={() => void remove()}
             disabled={busy}
-            style={{ width: 'auto', color: '#b91c1c', fontWeight: 600, fontSize: '0.85rem' }}
           >
             Remove key
           </button>
@@ -220,13 +208,13 @@ export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
         <button
           type="submit"
           disabled={!enabled || busy || apiKey.trim().length === 0}
-          style={{ ...PRIMARY_BUTTON, cursor: busy ? 'wait' : 'pointer' }}
+          className={`${PRIMARY_BUTTON} ${styles.submit} ${busy ? styles.busy : ''}`}
         >
           {busy && <SpinIcon />}
           {saved ? 'Replace Key' : 'Verify & Save'}
         </button>
       </form>
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: '0.85rem 0 0' }}>
+      <p className={styles.footnote}>
         Get a free key at{' '}
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="smd-link">
           Google AI Studio
@@ -246,13 +234,13 @@ export function GeminiActivity({ gemini }: { readonly gemini: GeminiState }) {
         Recent Gemini activity
       </h3>
       {gemini.loading && gemini.usage === null ? (
-        <div style={{ display: 'grid', gap: '0.6rem' }} aria-hidden="true">
+        <div className={styles.skeletonList} aria-hidden="true">
           {[0, 1, 2].map((index) => (
-            <div key={index} className="smd-skeleton" style={{ height: '44px', borderRadius: '10px' }} />
+            <div key={index} className={`smd-skeleton ${styles.activitySkeleton}`} />
           ))}
         </div>
       ) : events.length === 0 ? (
-        <p className="smd-card-text" style={{ margin: 0 }}>
+        <p className={`smd-card-text ${styles.flushText}`}>
           No Gemini calls yet. Each report you submit with your key is metered and listed here.
         </p>
       ) : (
@@ -261,8 +249,8 @@ export function GeminiActivity({ gemini }: { readonly gemini: GeminiState }) {
             <li key={`${event.createdAt}-${event.operation}`}>
               <span className={`smd-activity-dot ${event.success ? 'is-ok' : 'is-fail'}`} aria-hidden="true" />
               <span className="smd-activity-main">
-                <span style={{ color: 'var(--text-main)', fontWeight: 500 }}>{OPERATION_LABEL[event.operation]}</span>
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>
+                <span className={styles.operation}>{OPERATION_LABEL[event.operation]}</span>
+                <span className={styles.subtle}>
                   {event.keySource === 'own' ? 'Your key' : 'Platform'} · {event.model} ·{' '}
                   {(event.latencyMs / 1000).toFixed(1)} s
                 </span>
@@ -272,7 +260,7 @@ export function GeminiActivity({ gemini }: { readonly gemini: GeminiState }) {
                   {NUMBER.format(event.inputTokens + event.outputTokens)} tokens
                   {event.success ? '' : ' · failed'}
                 </span>
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem' }}>{timeAgo(event.createdAt)}</span>
+                <span className={styles.subtle}>{timeAgo(event.createdAt)}</span>
               </span>
             </li>
           ))}

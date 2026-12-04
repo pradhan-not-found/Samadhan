@@ -1,0 +1,124 @@
+.alertIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contacts {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.card {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.ticket {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.summary {
+  margin: 0.25rem 0 0;
+  font-size: 1.15rem;
+  color: var(--text-main);
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.categoryChip {
+  color: #4f46e5;
+  background: #6366f115;
+}
+
+.engineChip {
+  color: var(--text-muted);
+  background: var(--glass-bg);
+}
+
+.columns {
+  margin-bottom: 1rem;
+}
+
+.columnHeading {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 0.5rem;
+}
+
+.department {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.spacedNote {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+.actions {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.evidenceToggle {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Doubled to outrank the global .smd-evidence-list { margin: 0 }. */
+.evidenceList.evidenceList {
+  margin-top: 0.75rem;
+}
+
+.status {
+  white-space: nowrap;
+}
+.verified {
+  color: #047857;
+}
+.consistent {
+  color: #2563eb;
+}
+.unverified {
+  color: #b45309;
+}
+.conflict {
+  color: #dc2626;
+}

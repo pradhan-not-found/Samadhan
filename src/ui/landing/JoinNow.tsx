@@ -1,3 +1,5 @@
+import styles from './JoinNow.module.css';
+
 export function JoinNow() {
   return (
     <div className="join-now-container">
@@ -14,7 +16,7 @@ export function JoinNow() {
         </div>
         <div className="join-now-grid-bg" aria-hidden="true" />
         <div className="join-now-bottom">
-          <a href="/signup" className="join-now-btn" style={{ textDecoration: 'none' }}>
+          <a href="/signup" className={`join-now-btn ${styles.signUp}`}>
             Sign Up
           </a>
         </div>

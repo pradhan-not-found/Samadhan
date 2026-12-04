@@ -1,18 +1,20 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { AvatarCircle } from '../brand/Avatar';
 import { Spinner } from '../brand/Spinner';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import type { LeaderboardEntry } from '../lib/types';
+import styles from './LeaderboardView.module.css';
 import { Alert, Pill, PinIcon, useDashboard, ViewHeader } from './shared';
 
 const PODIUM = ['#f59e0b', '#94a3b8', '#cd7c3e'];
+const SPINNER_STYLE: CSSProperties = { width: '2.5rem', height: '2.5rem', color: '#f59e0b' };
 
 function Medal({ rank }: { readonly rank: number }) {
   const fill = PODIUM[rank - 1];
   if (!fill) {
-    return <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-muted)' }}>#{rank}</span>;
+    return <span className={styles.rankText}>#{rank}</span>;
   }
   return (
     <svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label={`Rank ${String(rank)}`}>
@@ -70,11 +72,11 @@ export function LeaderboardView() {
       />
       {error && <Alert tone="error">{error}</Alert>}
       {leaders === null ? (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '4rem 0', gap: '1rem' }}>
-          <Spinner label="Loading leaderboard" style={{ width: '2.5rem', height: '2.5rem', color: '#f59e0b' }} />
+        <div className={styles.loading}>
+          <Spinner label="Loading leaderboard" style={SPINNER_STYLE} />
         </div>
       ) : leaders.length === 0 ? (
-        <div className="dashboard-card" style={{ padding: '4rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+        <div className={`dashboard-card ${styles.emptyCard}`}>
           No leaders found yet. Be the first to earn impact points!
         </div>
       ) : (
@@ -89,56 +91,35 @@ export function LeaderboardView() {
               return (
                 <div
                   key={leader.userId}
-                  className="dashboard-card"
-                  style={{
-                    padding: '1.5rem 1rem',
-                    textAlign: 'center',
-                    border: `1px solid ${color}30`,
-                    background: center ? `linear-gradient(160deg, ${color}12, transparent)` : undefined,
-                    transform: center ? 'scale(1.03)' : undefined,
-                  }}
+                  className={`dashboard-card ${styles.podiumCard} ${center ? styles.podiumCenter : ''}`}
+                  style={{ '--podium-border': `${color}30`, '--podium-tint': `${color}12` } as CSSProperties}
                 >
-                  <div style={{ marginBottom: '0.75rem', display: 'flex', justifyContent: 'center' }}>
+                  <div className={styles.podiumAvatar}>
                     <AvatarCircle seed={leader.name} size={56} padding={4} />
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.5rem' }}>
+                  <div className={styles.podiumMedal}>
                     <Medal rank={leader.rank} />
                   </div>
-                  <div
-                    style={{ fontWeight: 700, color: 'var(--text-main)', fontSize: '0.9rem', marginBottom: '0.25rem' }}
-                  >
-                    {leader.name}
-                  </div>
-                  <div
-                    style={{
-                      fontSize: '1.4rem',
-                      fontWeight: 800,
-                      color: 'var(--text-main)',
-                      fontFamily: 'var(--font-display)',
-                    }}
-                  >
-                    {leader.score.toLocaleString('en-IN')}
-                  </div>
-                  <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>
-                    {leader.reports} reports
-                  </div>
+                  <div className={styles.podiumName}>{leader.name}</div>
+                  <div className={styles.podiumScore}>{leader.score.toLocaleString('en-IN')}</div>
+                  <div className={styles.podiumReports}>{leader.reports} reports</div>
                 </div>
               );
             })}
           </div>
-          <div className="dashboard-card smd-table-scroll" style={{ padding: '1.5rem' }}>
+          <div className={`dashboard-card smd-table-scroll ${styles.tableCard}`}>
             <table className="admin-table">
               <caption className="sr-only">All contributors ranked by impact score</caption>
               <thead>
                 <tr>
-                  <th scope="col" style={{ width: '56px', textAlign: 'center' }}>
+                  <th scope="col" className={styles.rankHead}>
                     Rank
                   </th>
                   <th scope="col">Contributor</th>
-                  <th scope="col" className="smd-lb-hide-sm" style={{ textAlign: 'center' }}>
+                  <th scope="col" className={`smd-lb-hide-sm ${styles.center}`}>
                     Reports
                   </th>
-                  <th scope="col" style={{ textAlign: 'right' }}>
+                  <th scope="col" className={styles.right}>
                     Score
                   </th>
                 </tr>
@@ -147,46 +128,27 @@ export function LeaderboardView() {
                 {leaders.map((leader) => {
                   const isYou = leader.userId === user.id;
                   return (
-                    <tr key={leader.userId} style={isYou ? { backgroundColor: 'rgba(59,130,246,0.08)' } : undefined}>
-                      <td style={{ textAlign: 'center' }}>
+                    <tr key={leader.userId} className={isYou ? styles.youRow : undefined}>
+                      <td className={styles.center}>
                         <Medal rank={leader.rank} />
                       </td>
                       <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                        <div className={styles.contributor}>
                           <AvatarCircle seed={leader.name} size={36} padding={2} />
-                          <span style={{ fontWeight: 600, color: isYou ? '#2563eb' : 'var(--text-main)' }}>
+                          <span className={isYou ? `${styles.name} ${styles.nameYou}` : styles.name}>
                             {leader.name}
-                            {isYou && (
-                              <span
-                                className="smd-chip"
-                                style={{ marginLeft: '0.4rem', color: '#2563eb', backgroundColor: '#3b82f615' }}
-                              >
-                                You
-                              </span>
-                            )}
+                            {isYou && <span className={`smd-chip ${styles.youChip}`}>You</span>}
                           </span>
                         </div>
                       </td>
-                      <td className="smd-lb-hide-sm" style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
-                        {leader.reports}
-                      </td>
-                      <td style={{ textAlign: 'right', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
-                        {leader.score.toLocaleString('en-IN')}
-                      </td>
+                      <td className={`smd-lb-hide-sm ${styles.reportsCell}`}>{leader.reports}</td>
+                      <td className={styles.scoreCell}>{leader.score.toLocaleString('en-IN')}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
-            <p
-              style={{
-                marginTop: '1.25rem',
-                paddingTop: '1rem',
-                borderTop: '1px solid var(--border-light)',
-                fontSize: '0.75rem',
-                color: 'var(--text-muted)',
-              }}
-            >
+            <p className={styles.footnote}>
               Scores combine your base score with points from submitted, approved and resolved tickets.
             </p>
           </div>

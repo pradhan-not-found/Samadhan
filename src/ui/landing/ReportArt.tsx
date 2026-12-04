@@ -1,3 +1,5 @@
+import styles from './ReportArt.module.css';
+
 export type ReportArtKind = 'lamp' | 'pothole' | 'garbage';
 
 const LABELS: Readonly<Record<ReportArtKind, string>> = {
@@ -17,7 +19,8 @@ export function ReportArt({ kind, style }: { readonly kind: ReportArtKind; reado
       preserveAspectRatio="xMidYMid slice"
       role="img"
       aria-label={LABELS[kind]}
-      style={{ display: 'block', width: '100%', height: '100%', ...style }}
+      className={styles.art}
+      style={style}
     >
       {kind === 'lamp' && <LampScene />}
       {kind === 'pothole' && <PotholeScene />}

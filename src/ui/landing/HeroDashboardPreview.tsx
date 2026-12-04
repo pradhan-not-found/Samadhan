@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Avatar } from '../brand/Avatar';
 import { LogoMark } from '../brand/Logo';
 import { type PreviewTab, USER } from './preview/preview-data';
 import { HomeView, MyReportsView, TrackView, LeaderboardPreview, ProfilePreview, NAV } from './preview/preview-views';
+import styles from './preview/preview.module.css';
 
 export type { PreviewTab } from './preview/preview-data';
 
@@ -14,6 +15,12 @@ export type { PreviewTab } from './preview/preview-data';
  * It is a static, illustrative preview for the landing page; the real dashboard is at /dashboard
  * and is only reachable after email sign-in.
  */
+
+const SIDEBAR_AVATAR_STYLE: CSSProperties = { border: '2px solid rgba(99,102,241,0.35)' };
+const HEADER_AVATAR_STYLE: CSSProperties = {
+  boxShadow: '0 2px 8px rgba(99,102,241,0.25)',
+  border: '2px solid rgba(255,255,255,0.7)',
+};
 
 const HOME_ICON = (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -25,7 +32,7 @@ const HOME_ICON = (
 /** A single dashboard screen without the app chrome (sidebar, header), for floating cards. */
 export function DashboardPanel({ view }: { readonly view: 'my-reports' | 'leaderboard' }) {
   return (
-    <div className="dashboard-layout theme-light" style={{ height: '100%', display: 'block', overflow: 'hidden' }}>
+    <div className={`dashboard-layout theme-light ${styles.panel}`}>
       {view === 'my-reports' ? <MyReportsView /> : <LeaderboardPreview />}
     </div>
   );
@@ -61,25 +68,12 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
   return (
     <section
       aria-label="Citizen dashboard preview"
-      className="dashboard-layout theme-light smd-preview"
-      style={
-        variant === 'window'
-          ? { height: '100%', overflow: 'hidden', position: 'relative' }
-          : {
-              height: '700px',
-              borderRadius: '16px',
-              overflow: 'hidden',
-              border: '1px solid var(--border-medium)',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.1)',
-              position: 'relative',
-            }
-      }
+      className={`dashboard-layout theme-light smd-preview ${variant === 'window' ? styles.previewWindow : styles.previewFramed}`}
     >
       {menuOpen && (
         <div
-          className="smd-preview-overlay"
+          className={`smd-preview-overlay ${styles.overlay}`}
           aria-hidden="true"
-          style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.5)', zIndex: 140 }}
           onClick={() => {
             setMenuOpen(false);
           }}
@@ -88,22 +82,14 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
 
       <aside className={`dashboard-sidebar ${menuOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <span style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-main)' }}>
-            <LogoMark size={32} style={{ color: '#111' }} />
+          <span className={styles.brand}>
+            <LogoMark size={32} className={styles.brandMark} />
             Samadhan
           </span>
           <button
             type="button"
-            className="smd-preview-burger"
+            className={`smd-preview-burger ${styles.closeBtn}`}
             aria-label="Close menu"
-            style={{
-              background: 'none',
-              border: 'none',
-              fontSize: '1.5rem',
-              cursor: 'pointer',
-              color: 'var(--text-main)',
-              marginLeft: 'auto',
-            }}
             onClick={() => {
               setMenuOpen(false);
             }}
@@ -119,33 +105,23 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
           </div>
         </nav>
         <div className="sidebar-bottom">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', paddingTop: '1rem' }}>
-            <Avatar seed={USER.name} size={32} style={{ border: '2px solid rgba(99,102,241,0.35)' }} />
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-main)' }}>{USER.name}</span>
-              <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Citizen Account</span>
+          <div className={styles.sidebarUser}>
+            <Avatar seed={USER.name} size={32} style={SIDEBAR_AVATAR_STYLE} />
+            <div className={styles.column}>
+              <span className={styles.sidebarUserName}>{USER.name}</span>
+              <span className={styles.sidebarUserRole}>Citizen Account</span>
             </div>
           </div>
         </div>
       </aside>
 
       <div className="smd-preview-main">
-        <header
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            padding: '1rem 2rem',
-            borderBottom: '1px solid var(--border-light)',
-            backgroundColor: 'white',
-          }}
-        >
+        <header className={styles.topbar}>
           <button
             type="button"
-            className="smd-preview-burger"
+            className={`smd-preview-burger ${styles.menuBtn}`}
             aria-label="Open menu"
             aria-expanded={menuOpen}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#111', padding: '0.5rem' }}
             onClick={() => {
               setMenuOpen(true);
             }}
@@ -164,16 +140,10 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', marginLeft: 'auto' }}>
-            <div style={{ position: 'relative', width: '280px' }} className="smd-desktop">
+          <div className={styles.topbarRight}>
+            <div className={`smd-desktop ${styles.search}`}>
               <svg
-                style={{
-                  position: 'absolute',
-                  left: '16px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: 'var(--text-faint)',
-                }}
+                className={styles.searchIcon}
                 width="16"
                 height="16"
                 viewBox="0 0 24 24"
@@ -189,25 +159,11 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
                 type="search"
                 aria-label="Search reports (preview)"
                 placeholder="Search reports..."
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 1rem 0.65rem 2.8rem',
-                  borderRadius: '100px',
-                  border: '1px solid var(--border-medium)',
-                  backgroundColor: 'var(--bg-main)',
-                  fontSize: '0.9rem',
-                }}
+                className={styles.searchInput}
               />
             </div>
-            <div
-              style={{ height: '28px', width: '1px', backgroundColor: 'var(--border-light)' }}
-              className="smd-desktop"
-            />
-            <span
-              style={{ position: 'relative', color: 'var(--text-muted)', display: 'inline-flex' }}
-              aria-label="2 unread notifications"
-              role="img"
-            >
+            <div className={`smd-desktop ${styles.divider}`} />
+            <span className={styles.bell} aria-label="2 unread notifications" role="img">
               <svg
                 width="20"
                 height="20"
@@ -220,29 +176,13 @@ export function HeroDashboardPreview({ initialTab = 'home', variant = 'framed' }
                 <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
               </svg>
-              <span
-                style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '-2px',
-                  width: '8px',
-                  height: '8px',
-                  backgroundColor: '#ef4444',
-                  borderRadius: '50%',
-                }}
-              />
+              <span className={styles.bellDot} />
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', paddingLeft: '0.5rem' }}>
-              <Avatar
-                seed={USER.name}
-                size={36}
-                style={{ boxShadow: '0 2px 8px rgba(99,102,241,0.25)', border: '2px solid rgba(255,255,255,0.7)' }}
-              />
-              <div className="smd-desktop" style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#111', lineHeight: 1.2 }}>
-                  {USER.name}
-                </span>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Citizen</span>
+            <div className={styles.topbarUser}>
+              <Avatar seed={USER.name} size={36} style={HEADER_AVATAR_STYLE} />
+              <div className={`smd-desktop ${styles.column}`}>
+                <span className={styles.topbarUserName}>{USER.name}</span>
+                <span className={styles.topbarUserRole}>Citizen</span>
               </div>
             </div>
           </div>

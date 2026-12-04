@@ -1,0 +1,69 @@
+/*
+ * 1:1 translation of the footer's former inline styles. `.x.x` selectors outrank the global
+ * `.container` and `.logo` rules on the same elements, as the inline styles did.
+ */
+.footer {
+  --stack-index: 7;
+}
+
+.inner.inner {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2rem;
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo.logo {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #111;
+}
+
+.tagline {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.findUs {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #6b7280;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.social {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 2.5rem;
+}
+
+.legal {
+  font-size: 0.78rem;
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+.copyright {
+  margin-bottom: 0.3rem;
+}
+
+.author {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}

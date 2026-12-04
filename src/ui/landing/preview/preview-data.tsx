@@ -1,7 +1,8 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import { type CSSProperties, type ReactNode } from 'react';
 import { type ReportArtKind } from '../ReportArt';
+import styles from './preview.module.css';
 
 /** Demo data and small building blocks for the landing-page dashboard preview. */
 
@@ -62,10 +63,10 @@ export const LEADERS = [
   { rank: 42, name: USER.name, score: USER.impactScore },
 ];
 
-const STATUS: Readonly<Record<PreviewStatus, { color: string; label: string }>> = {
-  resolved: { color: '#10b981', label: 'Resolved' },
-  in_progress: { color: '#f59e0b', label: 'In Progress' },
-  pending: { color: '#ef4444', label: 'Pending Review' },
+const STATUS: Readonly<Record<PreviewStatus, { className: string | undefined; label: string }>> = {
+  resolved: { className: styles.pillResolved, label: 'Resolved' },
+  in_progress: { className: styles.pillInProgress, label: 'In Progress' },
+  pending: { className: styles.pillPending, label: 'Pending Review' },
 };
 
 export function CategoryGlyph({
@@ -119,30 +120,8 @@ export function CategoryGlyph({
 
 export function StatusPill({ status }: { readonly status: PreviewStatus }) {
   const tone = STATUS[status];
-  return (
-    <span
-      style={{
-        fontSize: '0.75rem',
-        padding: '0.2rem 0.5rem',
-        borderRadius: '20px',
-        backgroundColor: `${tone.color}15`,
-        color: tone.color,
-        fontWeight: 600,
-        whiteSpace: 'nowrap',
-      }}
-    >
-      {tone.label}
-    </span>
-  );
+  return <span className={`${styles.pill} ${tone.className}`}>{tone.label}</span>;
 }
-
-export const SCROLL_STYLE = { padding: '2rem', overflowY: 'auto', flex: 1 } as const;
-export const CARD_STYLE = {
-  backgroundColor: 'var(--glass-bg)',
-  borderRadius: '16px',
-  border: '1px solid var(--border-medium)',
-} as const;
-export const H1_STYLE = { fontSize: '1.8rem', color: '#111', fontWeight: 600, margin: '0 0 1.5rem 0' } as const;
 
 export function StatTile({
   value,
@@ -156,22 +135,14 @@ export function StatTile({
   readonly icon: ReactNode;
 }) {
   return (
-    <div style={{ ...CARD_STYLE, padding: '1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-      <div
-        style={{
-          width: '48px',
-          height: '48px',
-          borderRadius: '12px',
-          backgroundColor: `${color}15`,
-          display: 'grid',
-          placeItems: 'center',
-        }}
-      >
-        {icon}
-      </div>
+    <div
+      className={`${styles.card} ${styles.statTile}`}
+      style={{ '--tile-color': color, '--tile-tint': `${color}15` } as CSSProperties}
+    >
+      <div className={styles.statIcon}>{icon}</div>
       <div>
-        <div style={{ fontSize: '1.75rem', fontWeight: 700, color, lineHeight: 1 }}>{value}</div>
-        <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>{label}</div>
+        <div className={styles.statValue}>{value}</div>
+        <div className={styles.statLabel}>{label}</div>
       </div>
     </div>
   );

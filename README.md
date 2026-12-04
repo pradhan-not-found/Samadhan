@@ -142,6 +142,9 @@ src/
   lookup, role authorisation, `Cache-Control: no-store`, and uniform error bodies that never leak internals.
 - **Composition root** (`service-factory.ts`): the only place that knows which adapter implements which port.
   It selects Supabase in production and in-memory adapters in tests.
+- **Styling:** global design tokens in `src/styles/`, and a co-located CSS Module next to each component
+  (`ReportForm.tsx` + `ReportForm.module.css`). Inline styles are used only to pass runtime values, such as a
+  progress percentage, into CSS custom properties.
 
 ## Security
 
@@ -199,6 +202,15 @@ npm run dev                     # http://localhost:3000
 2. Under Authentication → Sign In / Providers, make sure **Email** is enabled.
 3. Copy the project URL, the publishable key and the secret key into `.env.local`.
 
+**Try it without Supabase:** leave the Supabase variables empty and start with `LOCAL_ACCOUNTS=true`. Sign-up
+and sign-in then use process-local accounts (salted scrypt hashes) and reports are kept in memory, so the whole
+app runs with no external services. Everything resets on restart, and the option has no effect when Supabase is
+configured.
+
+```bash
+LOCAL_ACCOUNTS=true ADMIN_EMAILS=officer@example.com npm run dev
+```
+
 **Environment variables** (all server-side; see `.env.example`)
 
 | Variable                                                         | Required          | Purpose                                               |
@@ -208,6 +220,7 @@ npm run dev                     # http://localhost:3000
 | `KEY_ENCRYPTION_SECRET`                                          | for personal keys | Encrypts users' Gemini keys (32+ characters)          |
 | `ADMIN_EMAILS`                                                   | for admins        | Comma-separated emails allowed to be Department Admin |
 | `GEMINI_API_KEY`                                                 | optional          | Fallback key for users who have not added their own   |
+| `LOCAL_ACCOUNTS`                                                 | optional          | `true`: in-memory accounts when Supabase is not set   |
 
 ## Quality gates
 
@@ -220,7 +233,7 @@ npm run test:coverage   # the same, with the coverage report and floors
 npm run verify          # all of the above, plus the secret scan and a production build
 ```
 
-144 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
+148 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
 domain, application, infrastructure and shared layers. CI fails if coverage drops below 93%. They cover:
 
 - **Safety rules:** emergency red flags in English and Hindi, severity that can only be raised and never
@@ -249,10 +262,10 @@ domain, application, infrastructure and shared layers. CI fails if coverage drop
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_          |
 | Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered      |
-| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one HTTP wrapper for every API route        |
+| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one API wrapper; CSS Modules, no inline CSS |
 | Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, nonce CSP, rate limits |
 | Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls    |
-| Testing                 | 144 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
+| Testing                 | 148 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
 | Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                  |
 | Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel         |
 

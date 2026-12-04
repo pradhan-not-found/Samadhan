@@ -7,6 +7,7 @@ import { ImageInputError, prepareImage } from '../lib/image';
 import type { CivicReport } from '../lib/types';
 import { useDictation } from '../lib/use-dictation';
 import { Alert, PinIcon, SpinIcon } from './shared';
+import styles from './ReportForm.module.css';
 
 interface Coordinates {
   readonly latitude: number;
@@ -114,19 +115,13 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
   };
 
   return (
-    <div className="dashboard-card" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column' }}>
-      <form
-        onSubmit={(event) => void submit(event)}
-        style={{ display: 'flex', flexDirection: 'column', flex: 1 }}
-        aria-label="Report a civic issue"
-      >
-        <div style={{ flex: 1 }}>
+    <div className={`dashboard-card ${styles.card}`}>
+      <form onSubmit={(event) => void submit(event)} className={styles.form} aria-label="Report a civic issue">
+        <div className={styles.fields}>
           {error && <Alert tone="error">{error}</Alert>}
-          <div style={{ marginBottom: '1rem' }}>
-            <div
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}
-            >
-              <label htmlFor="report-text" className="smd-label" style={{ margin: 0 }}>
+          <div className={styles.group}>
+            <div className={styles.labelRow}>
+              <label htmlFor="report-text" className={`smd-label ${styles.inlineLabel}`}>
                 Issue Description
               </label>
               {dictation.supported && (
@@ -156,28 +151,16 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
             </div>
             <textarea
               id="report-text"
-              className="smd-field"
+              className={`smd-field ${styles.textarea}`}
               placeholder="e.g. Large pothole on Main Street near the school... (any language)"
               value={text}
               onChange={(event) => {
                 setText(event.target.value);
               }}
               maxLength={8000}
-              style={{ height: '80px', resize: 'none', padding: '0.9rem 1rem' }}
             />
             {(transcript || dictation.listening) && (
-              <div
-                aria-live="polite"
-                style={{
-                  marginTop: '0.5rem',
-                  fontSize: '0.8rem',
-                  color: 'var(--text-muted)',
-                  padding: '0.6rem 0.8rem',
-                  background: 'var(--glass-bg)',
-                  borderRadius: '8px',
-                  border: '1px dashed var(--border-medium)',
-                }}
-              >
+              <div aria-live="polite" className={styles.transcript}>
                 <strong>{dictation.listening ? 'Listening… ' : 'Voice transcript: '}</strong>
                 {transcript}
                 {transcript && (
@@ -186,14 +169,7 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
                     onClick={() => {
                       setTranscript('');
                     }}
-                    style={{
-                      marginLeft: '0.5rem',
-                      background: 'none',
-                      border: 'none',
-                      color: '#dc2626',
-                      cursor: 'pointer',
-                      fontSize: '0.75rem',
-                    }}
+                    className={`${styles.textButton} ${styles.clearButton}`}
                   >
                     Clear
                   </button>
@@ -202,11 +178,9 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
             )}
           </div>
 
-          <div style={{ marginBottom: '1rem' }}>
-            <div
-              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}
-            >
-              <label htmlFor="report-location" className="smd-label" style={{ margin: 0 }}>
+          <div className={styles.group}>
+            <div className={styles.labelRow}>
+              <label htmlFor="report-location" className={`smd-label ${styles.inlineLabel}`}>
                 Location
               </label>
               <button
@@ -233,22 +207,9 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
             />
           </div>
 
-          <div style={{ marginBottom: '1.5rem' }}>
+          <div className={styles.photoGroup}>
             <span className="smd-label">Photo Evidence (Optional)</span>
-            <label
-              style={{
-                border: `2px dashed ${image ? '#6366f1' : 'var(--border-medium)'}`,
-                borderRadius: '10px',
-                padding: '1.25rem',
-                textAlign: 'center',
-                backgroundColor: image ? '#6366f108' : 'var(--glass-bg)',
-                cursor: 'pointer',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '0.5rem',
-              }}
-            >
+            <label className={image ? `${styles.dropZone} ${styles.dropZoneFilled}` : styles.dropZone}>
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -256,7 +217,7 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
                 onChange={(event) => void onImage(event)}
               />
               {busy === 'image' ? <SpinIcon size={20} /> : PHOTO_ICON(image ? '#6366f1' : 'var(--text-faint)')}
-              <div style={{ fontSize: '0.8rem', color: image ? '#4f46e5' : 'var(--text-muted)', fontWeight: 500 }}>
+              <div className={image ? `${styles.dropText} ${styles.dropTextFilled}` : styles.dropText}>
                 {image ? image.name : 'Drop photo or click to upload'}
               </div>
             </label>
@@ -266,61 +227,19 @@ export function ReportForm({ onSubmitted }: { readonly onSubmitted: (report: Civ
                 onClick={() => {
                   setImage(null);
                 }}
-                style={{
-                  marginTop: '0.4rem',
-                  background: 'none',
-                  border: 'none',
-                  color: '#dc2626',
-                  cursor: 'pointer',
-                  fontSize: '0.75rem',
-                }}
+                className={`${styles.textButton} ${styles.removeButton}`}
               >
                 Remove photo
               </button>
             )}
           </div>
         </div>
-        <div style={{ marginTop: 'auto', paddingTop: '1.5rem' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              padding: '0.75rem 1rem',
-              background: 'linear-gradient(135deg, rgba(99,102,241,0.08), rgba(139,92,246,0.08))',
-              borderRadius: '10px',
-              marginBottom: '1.25rem',
-              border: '1px solid rgba(99,102,241,0.2)',
-            }}
-          >
-            <LogoMark
-              size={22}
-              className={busy === 'submitting' ? 'animate-spin' : undefined}
-              style={{ color: '#4f46e5' }}
-            />
-            <span style={{ fontSize: '0.8rem', color: '#4f46e5', fontWeight: 600, letterSpacing: '0.02em' }}>
-              Samadhan AI will classify, verify and route your report
-            </span>
+        <div className={styles.footer}>
+          <div className={styles.aiNotice}>
+            <LogoMark size={22} className={busy === 'submitting' ? `${styles.aiLogo} animate-spin` : styles.aiLogo} />
+            <span className={styles.aiText}>Samadhan AI will classify, verify and route your report</span>
           </div>
-          <button
-            type="submit"
-            disabled={busy === 'submitting'}
-            style={{
-              width: '100%',
-              padding: '1rem',
-              background: 'linear-gradient(to bottom, #3a3f5c 0%, #1e2033 100%)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '30px',
-              fontWeight: 600,
-              fontSize: '1rem',
-              cursor: busy === 'submitting' ? 'wait' : 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.5rem',
-            }}
-          >
+          <button type="submit" disabled={busy === 'submitting'} className={styles.submit}>
             {busy === 'submitting' ? 'Gemini is analyzing…' : 'Submit Report'}
           </button>
         </div>

@@ -7,6 +7,7 @@ import { statusTone } from '../lib/presentation';
 import type { CivicReport } from '../lib/types';
 import { Alert, EmptyState, RefreshButton, useReports } from './shared';
 import { HeaderRow, type Notice } from './AdminWidgets';
+import styles from './AutoRoutingView.module.css';
 
 /** Routes approved tickets to their department and closes routed ones. */
 export function AutoRoutingView() {
@@ -40,25 +41,13 @@ export function AutoRoutingView() {
   return (
     <div className="animate-fade-in smd-view">
       <HeaderRow title="Auto-Routing Log">
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
+        <div className={styles.toolbar}>
           <RefreshButton onClick={() => void refresh()} busy={loading} />
           <button
             type="button"
             onClick={() => next && void act(next.ticketId, 'route')}
             disabled={busy !== null || !next}
-            style={{
-              padding: '0.6rem 1.2rem',
-              background: '#1e293b',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '8px',
-              fontWeight: 500,
-              cursor: busy !== null || !next ? 'not-allowed' : 'pointer',
-              opacity: busy !== null || !next ? 0.7 : 1,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-            }}
+            className={styles.routeBtn}
           >
             {busy !== null && next?.ticketId === busy
               ? 'Routing…'
@@ -70,17 +59,7 @@ export function AutoRoutingView() {
       </HeaderRow>
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
       {next && (
-        <div
-          style={{
-            padding: '1rem',
-            backgroundColor: 'var(--glass-bg)',
-            border: '1px dashed var(--border-hover)',
-            borderRadius: '12px',
-            color: 'var(--text-muted)',
-            fontSize: '0.9rem',
-            marginBottom: '1rem',
-          }}
-        >
+        <div className={styles.nextHint}>
           Next:{' '}
           <code>
             route_issue(ticket=&quot;{next.ticketId}&quot;, category=&quot;{next.category}&quot;)
@@ -88,7 +67,7 @@ export function AutoRoutingView() {
           → <strong>{next.plan.department.name}</strong>
         </div>
       )}
-      <div className="dashboard-card smd-table-scroll" style={{ padding: '2rem' }}>
+      <div className={`dashboard-card smd-table-scroll ${styles.tableCard}`}>
         {logs.length === 0 ? (
           <EmptyState>No routing history yet. Approve a triage, then route it to its department.</EmptyState>
         ) : (
@@ -99,10 +78,10 @@ export function AutoRoutingView() {
                 <th scope="col">Issue Summary</th>
                 <th scope="col">Assigned Department</th>
                 <th scope="col">Status</th>
-                <th scope="col" style={{ textAlign: 'right' }}>
+                <th scope="col" className={styles.alignEnd}>
                   Routing Time
                 </th>
-                <th scope="col" style={{ textAlign: 'right' }}>
+                <th scope="col" className={styles.alignEnd}>
                   Action
                 </th>
               </tr>
@@ -112,58 +91,34 @@ export function AutoRoutingView() {
                 const tone = statusTone(log.status);
                 return (
                   <tr key={log.ticketId}>
-                    <td style={{ fontWeight: 500 }}>
-                      <div
-                        style={{
-                          maxWidth: '350px',
-                          whiteSpace: 'nowrap',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                        }}
-                      >
+                    <td className={styles.summaryCell}>
+                      <div className={styles.summaryText}>
                         {truncate(log.plan.summary || log.text, 60)} (ID: {log.ticketId})
                       </div>
                     </td>
                     <td>
-                      <strong style={{ color: 'var(--text-main)' }}>{log.routedTo}</strong>
+                      <strong className={styles.department}>{log.routedTo}</strong>
                     </td>
                     <td>
-                      <span
-                        style={{
-                          color: tone.color,
-                          fontSize: '0.85rem',
-                          fontWeight: 500,
-                          backgroundColor: tone.bg,
-                          padding: '0.25rem 0.75rem',
-                          borderRadius: '999px',
-                        }}
-                      >
+                      <span className={styles.statusPill} style={{ color: tone.color, backgroundColor: tone.bg }}>
                         {log.status === 'ROUTED' ? 'Routed Successfully' : 'Resolved'}
                       </span>
                     </td>
-                    <td style={{ textAlign: 'right', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                    <td className={styles.timeCell}>
                       {log.routedAt ? new Date(log.routedAt).toLocaleString('en-IN') : '—'}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td className={styles.alignEnd}>
                       {log.status === 'ROUTED' ? (
                         <button
                           type="button"
                           onClick={() => void act(log.ticketId, 'resolve')}
                           disabled={busy !== null}
-                          style={{
-                            padding: '0.4rem 0.8rem',
-                            borderRadius: '8px',
-                            border: '1px solid var(--border-medium)',
-                            background: 'transparent',
-                            color: 'var(--text-main)',
-                            cursor: 'pointer',
-                            fontSize: '0.8rem',
-                          }}
+                          className={styles.resolveBtn}
                         >
                           Mark resolved
                         </button>
                       ) : (
-                        <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Closed</span>
+                        <span className={styles.closed}>Closed</span>
                       )}
                     </td>
                   </tr>

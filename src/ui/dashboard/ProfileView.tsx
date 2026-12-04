@@ -1,13 +1,19 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { Avatar } from '../brand/Avatar';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import type { SessionUser } from '../lib/types';
 import { GeminiActivity, GeminiKeyCard, GeminiUsageSummary, PRIMARY_BUTTON, useGemini } from './GeminiPanel';
+import styles from './ProfileView.module.css';
 import { Alert, SpinIcon, useDashboard, ViewHeader } from './shared';
 
 type Editable = Pick<SessionUser, 'name' | 'ward' | 'stateRegion' | 'bio'>;
+
+const AVATAR_STYLE: CSSProperties = {
+  boxShadow: '0 8px 32px rgba(0,0,0,0.15)',
+  border: '5px solid rgba(255,255,255,0.6)',
+};
 
 function Field({
   id,
@@ -24,53 +30,33 @@ function Field({
   readonly onChange?: (value: string) => void;
   readonly multiline?: boolean;
 }) {
-  const labelStyle = {
-    display: 'block',
-    marginBottom: '0.4rem',
-    fontSize: '0.75rem',
-    fontWeight: 500,
-    color: 'var(--text-muted)',
-    textTransform: 'uppercase',
-    letterSpacing: '0.06em',
-  } as const;
-  const readOnly: ReactNode = (
-    <div
-      style={{
-        padding: '0.75rem 0.9rem',
-        backgroundColor: 'var(--glass-bg)',
-        borderRadius: '9px',
-        border: '1px solid var(--border-light)',
-        fontSize: '0.875rem',
-        color: value ? 'var(--text-main)' : 'var(--text-muted)',
-        minHeight: multiline ? '80px' : '42px',
-      }}
-    >
-      {value || 'Not set'}
-    </div>
-  );
+  const readOnlyClass = [styles.readOnly, value ? '' : styles.readOnlyEmpty, multiline ? styles.readOnlyTall : '']
+    .filter(Boolean)
+    .join(' ');
+  const readOnly: ReactNode = <div className={readOnlyClass}>{value || 'Not set'}</div>;
+  const wrapperClass = multiline ? styles.fullWidth : undefined;
   if (!editing || !onChange) {
     return (
-      <div style={{ gridColumn: multiline ? '1 / -1' : undefined }}>
-        <span style={labelStyle}>{label}</span>
+      <div className={wrapperClass}>
+        <span className={styles.label}>{label}</span>
         {readOnly}
       </div>
     );
   }
   return (
-    <div style={{ gridColumn: multiline ? '1 / -1' : undefined }}>
-      <label htmlFor={id} style={labelStyle}>
+    <div className={wrapperClass}>
+      <label htmlFor={id} className={styles.label}>
         {label}
       </label>
       {multiline ? (
         <textarea
           id={id}
-          className="smd-field"
+          className={`smd-field ${styles.textarea}`}
           value={value}
           onChange={(event) => {
             onChange(event.target.value);
           }}
           maxLength={400}
-          style={{ height: '80px', resize: 'none' }}
         />
       ) : (
         <input
@@ -118,16 +104,6 @@ export function ProfileView() {
     }
   };
 
-  const secondaryButton = {
-    padding: '0.6rem 1.2rem',
-    backgroundColor: 'var(--glass-bg)',
-    border: '1px solid var(--border-medium)',
-    borderRadius: '30px',
-    color: 'var(--text-main)',
-    fontSize: '0.85rem',
-    cursor: 'pointer',
-    fontWeight: 500,
-  } as const;
   return (
     <div className="animate-fade-in smd-view">
       <ViewHeader
@@ -138,7 +114,7 @@ export function ProfileView() {
             <>
               <button
                 type="button"
-                style={secondaryButton}
+                className={styles.secondaryButton}
                 onClick={() => {
                   setEditing(false);
                 }}
@@ -149,7 +125,7 @@ export function ProfileView() {
                 type="button"
                 onClick={() => void save()}
                 disabled={saving}
-                style={{ ...PRIMARY_BUTTON, padding: '0.6rem 1.4rem', fontSize: '0.85rem', cursor: 'pointer' }}
+                className={`${PRIMARY_BUTTON} ${styles.saveButton}`}
               >
                 {saving && <SpinIcon />}
                 Save Changes
@@ -158,7 +134,7 @@ export function ProfileView() {
           ) : (
             <button
               type="button"
-              style={secondaryButton}
+              className={styles.secondaryButton}
               onClick={() => {
                 setEditing(true);
               }}
@@ -170,62 +146,23 @@ export function ProfileView() {
       />
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
       <div className="smd-profile-grid">
-        <div className="dashboard-card" style={{ padding: '2rem', textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>
-            <Avatar
-              seed={user.name || user.email}
-              size={120}
-              style={{ boxShadow: '0 8px 32px rgba(0,0,0,0.15)', border: '5px solid rgba(255,255,255,0.6)' }}
-            />
+        <div className={`dashboard-card ${styles.profileCard}`}>
+          <div className={styles.avatarWrap}>
+            <Avatar seed={user.name || user.email} size={120} style={AVATAR_STYLE} />
           </div>
-          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-main)', marginBottom: '0.25rem' }}>
-            {user.name}
-          </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem', wordBreak: 'break-all' }}>
-            {user.email}
-          </div>
-          <span
-            className="smd-chip"
-            style={{
-              background: 'linear-gradient(135deg, #6366f120, #8b5cf620)',
-              border: '1px solid #6366f130',
-              color: '#4f46e5',
-              padding: '0.3rem 1rem',
-            }}
-          >
-            {user.role === 'admin' ? 'Administrator' : 'Citizen'}
-          </span>
+          <div className={styles.name}>{user.name}</div>
+          <div className={styles.email}>{user.email}</div>
+          <span className={`smd-chip ${styles.roleChip}`}>{user.role === 'admin' ? 'Administrator' : 'Citizen'}</span>
           {user.ward && (
-            <div
-              style={{
-                marginTop: '1.25rem',
-                padding: '0.75rem 1rem',
-                borderRadius: '10px',
-                border: '1px solid #6366f120',
-                fontSize: '0.8rem',
-                color: '#4f46e5',
-                fontWeight: 500,
-              }}
-            >
+            <div className={styles.ward}>
               {user.ward}, {user.stateRegion}
             </div>
           )}
           <GeminiUsageSummary gemini={gemini} />
         </div>
-        <div style={{ display: 'grid', gap: '1.5rem' }}>
+        <div className={styles.column}>
           <div className="dashboard-card smd-card-body">
-            <h3
-              style={{
-                fontSize: '0.95rem',
-                fontWeight: 700,
-                color: 'var(--text-main)',
-                margin: '0 0 1.5rem',
-                paddingBottom: '1rem',
-                borderBottom: '1px solid var(--border-light)',
-              }}
-            >
-              Personal Information
-            </h3>
+            <h3 className={styles.sectionTitle}>Personal Information</h3>
             <div className="smd-two-col">
               <Field id="pf-name" label="Full Name" value={draft.name} editing={editing} onChange={set('name')} />
               <Field id="pf-email" label="Email Address" value={user.email} editing={false} />
@@ -245,9 +182,7 @@ export function ProfileView() {
               />
               <Field id="pf-bio" label="Bio" value={draft.bio} editing={editing} onChange={set('bio')} multiline />
             </div>
-            <p style={{ marginTop: '1.25rem', fontSize: '0.775rem', color: 'var(--text-muted)' }}>
-              Your email and role are fixed. Role changes require an administrator.
-            </p>
+            <p className={styles.footnote}>Your email and role are fixed. Role changes require an administrator.</p>
           </div>
           <GeminiKeyCard gemini={gemini} />
           <GeminiActivity gemini={gemini} />

@@ -6,6 +6,8 @@ import { useState, type SyntheticEvent } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { AuthVisual, FormAlert, VISUAL_BODY, VISUAL_HEADING } from './AuthVisual';
 import { PasswordInput } from './PasswordInput';
+import { cx } from '../lib/cx';
+import styles from './auth.module.css';
 
 /** Original Samadhan sign-in screen, backed by Supabase Auth through `/api/auth/login`. */
 export function LoginForm() {
@@ -76,24 +78,24 @@ export function LoginForm() {
                 Forgot password?
               </Link>
             </div>
-            <button type="submit" className="auth-submit-btn" disabled={loading} style={{ opacity: loading ? 0.7 : 1 }}>
+            <button type="submit" className={cx('auth-submit-btn', styles.submit)} disabled={loading}>
               {loading ? 'Signing in…' : 'Sign In'}
             </button>
           </form>
 
           <div className="auth-footer-link">
             Don&apos;t have an account?{' '}
-            <Link href="/signup" className="auth-toggle-link" style={{ textDecoration: 'none' }}>
+            <Link href="/signup" className={cx('auth-toggle-link', styles.plainLink)}>
               Create one
             </Link>
           </div>
-          <div style={{ textAlign: 'center', fontSize: '0.8rem', color: '#6b7280', marginTop: '1rem' }}>
+          <div className={styles.legal}>
             By continuing you agree to our{' '}
-            <Link href="/terms" style={{ color: '#111827', textDecoration: 'underline' }}>
+            <Link href="/terms" className={styles.legalLink}>
               terms of service
             </Link>{' '}
             and{' '}
-            <Link href="/privacy" style={{ color: '#111827', textDecoration: 'underline' }}>
+            <Link href="/privacy" className={styles.legalLink}>
               privacy policy
             </Link>
           </div>

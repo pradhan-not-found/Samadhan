@@ -11,9 +11,10 @@ import { Point, PointList, SparkleGradientDefs } from '@/ui/landing/FeaturePoint
 import type { PreviewTab } from '@/ui/landing/HeroDashboardPreview';
 import { ShowcaseWindow } from '@/ui/landing/ShowcaseWindow';
 import { initials } from '@/ui/lib/format';
+import styles from './page.module.css';
 
-const stack = (index: number, extra: CSSProperties = {}): CSSProperties =>
-  ({ '--stack-index': index, ...extra }) as CSSProperties;
+/** Stacking order of the scroll-stacked "card pages", read by App.css. */
+const stack = (index: number): CSSProperties => ({ '--stack-index': index }) as CSSProperties;
 
 const PARTNER_LOGOS = [
   { src: '/logos/CPGRAMS.png', alt: 'CPGRAMS' },
@@ -57,18 +58,6 @@ const TESTIMONIALS = [
   },
 ];
 
-const GLOW: CSSProperties = {
-  position: 'absolute',
-  top: '50%',
-  width: '50%',
-  height: '150%',
-  background: 'radial-gradient(ellipse at center, rgba(140, 165, 255, 0.8) 0%, transparent 70%)',
-  transform: 'translateY(-50%)',
-  zIndex: -1,
-  pointerEvents: 'none',
-  filter: 'blur(40px)',
-};
-
 interface ShowcaseProps {
   readonly id: string;
   readonly number: string;
@@ -105,21 +94,11 @@ export default function LandingPage() {
       <LandingNav />
 
       <main id="main-content" className="main-wrapper">
-        <section
-          id="top"
-          className="hero card-page smd-hero-dusk"
-          style={stack(1, {
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            paddingBottom: 0,
-          })}
-        >
+        <section id="top" className={`hero card-page smd-hero-dusk ${styles.hero}`} style={stack(1)}>
           <div className="smd-hero-arcs" aria-hidden="true" />
           <div className="smd-hero-grain" aria-hidden="true" />
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-            <div className="hero-content" style={{ padding: '0 2rem' }}>
+          <div className={styles.heroCenter}>
+            <div className={`hero-content ${styles.heroContent}`}>
               <LogoMark size={35} className="hero-motif dark-motif" />
               <div className="hero-subtitle-box">
                 <span className="hero-subtitle-text">Community Hero Platform</span>
@@ -130,40 +109,19 @@ export default function LandingPage() {
                 route it to the right department, and an officer verifies it before action.
               </p>
               <div className="hero-actions-wrapper">
-                <a
-                  href="/signup"
-                  className="btn-hero-dark"
-                  style={{ padding: '0.8rem 1.8rem', borderRadius: '30px', fontSize: '1rem' }}
-                >
+                <a href="/signup" className={`btn-hero-dark ${styles.heroButton}`}>
                   Sign up
                 </a>
-                <a
-                  href="/contact"
-                  className="btn-hero-light"
-                  style={{ padding: '0.8rem 1.8rem', borderRadius: '30px', fontSize: '1rem' }}
-                >
+                <a href="/contact" className={`btn-hero-light ${styles.heroButton}`}>
                   Contact Us
                 </a>
               </div>
             </div>
           </div>
 
-          <div
-            className="logo-strip-hero"
-            style={{ width: '100%', padding: '2rem 0', zIndex: 10, backgroundColor: 'transparent' }}
-          >
-            <div className="container" style={{ textAlign: 'center' }}>
-              <h2
-                className="logo-strip-title"
-                style={{
-                  fontSize: '0.65rem',
-                  letterSpacing: '2px',
-                  textTransform: 'uppercase',
-                  color: 'var(--color-text-muted)',
-                  marginBottom: '2rem',
-                  fontWeight: 600,
-                }}
-              >
+          <div className={`logo-strip-hero ${styles.logoStrip}`}>
+            <div className={`container ${styles.centered}`}>
+              <h2 className={`logo-strip-title ${styles.logoStripTitle}`}>
                 Built for India&apos;s public service ecosystem
               </h2>
               <div className="logo-marquee-container">
@@ -191,28 +149,17 @@ export default function LandingPage() {
           style={stack(2)}
           aria-labelledby="platform-heading"
         >
-          <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-            <div style={{ marginBottom: '3rem', textAlign: 'center' }}>
-              <h2
-                id="platform-heading"
-                style={{
-                  fontSize: 'clamp(2.5rem, 5vw, 4rem)',
-                  lineHeight: 1.05,
-                  fontWeight: 700,
-                  fontFamily: 'var(--font-display, sans-serif)',
-                  letterSpacing: '-0.03em',
-                  marginBottom: '0.5rem',
-                  color: '#111',
-                }}
-              >
+          <div className={`container ${styles.raised}`}>
+            <div className={styles.platformIntro}>
+              <h2 id="platform-heading" className={styles.platformTitle}>
                 The AI Platform
                 <br />
                 India Builds On
               </h2>
             </div>
-            <div style={{ position: 'relative' }}>
-              <div style={{ ...GLOW, left: '-15%' }} aria-hidden="true" />
-              <div style={{ ...GLOW, right: '-15%' }} aria-hidden="true" />
+            <div className={styles.previewStage}>
+              <div className={`${styles.glow} ${styles.glowLeft}`} aria-hidden="true" />
+              <div className={`${styles.glow} ${styles.glowRight}`} aria-hidden="true" />
               <HeroDashboardPreview />
             </div>
           </div>
@@ -225,7 +172,7 @@ export default function LandingPage() {
           aria-labelledby="features-heading"
         >
           <div className="container">
-            <div style={{ marginBottom: '3rem' }}>
+            <div className={styles.featuresIntro}>
               <h2 id="features-heading">Core Features</h2>
               <p className="text-muted">Discover our community-driven tools.</p>
             </div>
@@ -287,8 +234,8 @@ export default function LandingPage() {
 
         <section
           id="voices"
-          className="section card-page smd-anchor"
-          style={stack(6, { background: 'var(--color-bg)', padding: 0 })}
+          className={`section card-page smd-anchor ${styles.voices}`}
+          style={stack(6)}
           aria-labelledby="testimonials-heading"
         >
           <div className="testimonials-section">
@@ -297,13 +244,11 @@ export default function LandingPage() {
             </h2>
             <div className="testimonials-grid">
               {TESTIMONIALS.map((item) => (
-                <figure key={item.name} className="testimonial-card" style={{ margin: 0 }}>
+                <figure key={item.name} className={`testimonial-card ${styles.flush}`}>
                   <div className="testimonial-avatar smd-initials" aria-hidden="true">
                     {initials(item.name)}
                   </div>
-                  <blockquote className="testimonial-text" style={{ margin: 0 }}>
-                    &ldquo;{item.text}&rdquo;
-                  </blockquote>
+                  <blockquote className={`testimonial-text ${styles.flush}`}>&ldquo;{item.text}&rdquo;</blockquote>
                   <figcaption className="testimonial-author">
                     {item.name}, {item.city}
                   </figcaption>
@@ -319,7 +264,7 @@ export default function LandingPage() {
           style={stack(7)}
           aria-label="Join Samadhan"
         >
-          <div className="container" style={{ height: '100%' }}>
+          <div className={`container ${styles.fullHeight}`}>
             <JoinNow />
           </div>
         </section>

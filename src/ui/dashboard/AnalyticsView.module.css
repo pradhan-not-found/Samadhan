@@ -1,0 +1,45 @@
+.kpi {
+  padding: 1.5rem;
+}
+
+.kpiLabel {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.kpiValue {
+  font-size: 2rem;
+  font-family: var(--font-display);
+  color: var(--text-main);
+}
+
+.kpiNote {
+  font-size: 0.75rem;
+  margin-top: 0.5rem;
+}
+.noteGreen {
+  color: #047857;
+}
+.noteBlue {
+  color: #2563eb;
+}
+
+.chartCard {
+  padding: 2rem;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.chartTitle {
+  color: var(--text-main);
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.chartBody {
+  flex: 1;
+  min-height: 0;
+}

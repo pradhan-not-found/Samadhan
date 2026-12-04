@@ -1,10 +1,14 @@
 'use client';
 
-import { useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent, type CSSProperties } from 'react';
 import { apiFetch, errorMessage } from '../lib/api-client';
 import { ImageInputError, prepareImage } from '../lib/image';
 import type { CivicReport, ImageAnalysis } from '../lib/types';
 import { Alert, SpinIcon, useReports } from './shared';
+import { HeaderRow } from './AdminWidgets';
+import { cx } from '../lib/cx';
+import panels from './panels.module.css';
+import styles from './ImageAnalysisView.module.css';
 
 interface Target {
   readonly ticketId: string | null;
@@ -22,19 +26,10 @@ function Meter({
 }) {
   const pct = value ?? 0;
   return (
-    <div
-      style={{
-        padding: '1rem',
-        backgroundColor: accent ? 'rgba(239,68,68,0.05)' : 'var(--glass-bg)',
-        borderRadius: '8px',
-        border: accent ? '1px solid rgba(239,68,68,0.2)' : '1px solid var(--border-light)',
-      }}
-    >
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-        <span style={{ color: accent ? '#b91c1c' : 'var(--text-muted)', fontWeight: 500 }}>{label}</span>
-        <span style={{ color: 'var(--text-main)', fontWeight: 'bold' }}>
-          {value === null ? '—' : `${String(pct)}%`}
-        </span>
+    <div className={cx(styles.meter, accent && styles.accent)}>
+      <div className={styles.meterHead}>
+        <span className={styles.meterLabel}>{label}</span>
+        <span className={styles.meterValue}>{value === null ? '—' : `${String(pct)}%`}</span>
       </div>
       <div
         role="meter"
@@ -42,22 +37,9 @@ function Meter({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
-        style={{
-          width: '100%',
-          height: '6px',
-          backgroundColor: accent ? 'rgba(239,68,68,0.2)' : 'var(--border-medium)',
-          borderRadius: '3px',
-        }}
+        className={styles.track}
       >
-        <div
-          style={{
-            width: `${String(pct)}%`,
-            height: '100%',
-            backgroundColor: accent ? '#ef4444' : '#6366f1',
-            borderRadius: '3px',
-            transition: 'width 1s ease-out',
-          }}
-        />
+        <div className={styles.fill} style={{ '--pct': `${String(pct)}%` } as CSSProperties} />
       </div>
     </div>
   );
@@ -75,87 +57,31 @@ function EvidenceStage({
   readonly busy: boolean;
 }) {
   return (
-    <div
-      style={{
-        position: 'relative',
-        borderRadius: '12px',
-        overflow: 'hidden',
-        border: '1px solid var(--border-medium)',
-        height: '350px',
-        backgroundColor: 'var(--glass-bg)',
-        display: 'grid',
-        placeItems: 'center',
-      }}
-    >
+    <div className={styles.stage}>
       {target ? (
         // eslint-disable-next-line @next/next/no-img-element -- data URL evidence
         <img
           src={target.imageDataUrl}
           alt={`Photo evidence${target.ticketId ? ` for ${target.ticketId}` : ''}`}
-          style={{
-            position: 'absolute',
-            inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-          }}
+          className={styles.stageImage}
         />
       ) : (
-        <div
-          style={{
-            color: 'var(--text-muted)',
-            fontSize: '0.9rem',
-            textAlign: 'center',
-            padding: '2rem',
-          }}
-        >
+        <div className={styles.stageEmpty}>
           No photo evidence in the queue yet.
           <br />
           Upload an image or submit a citizen report with a photo.
         </div>
       )}
       {busy && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundColor: 'rgba(0,0,0,0.5)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'white',
-            gap: '1rem',
-          }}
-        >
+        <div className={styles.scanning}>
           <SpinIcon size={32} />
           Gemini is scanning the image…
         </div>
       )}
       {result && !busy && (
-        <div
-          style={{
-            position: 'absolute',
-            left: 0,
-            right: 0,
-            bottom: 0,
-            padding: '1rem',
-            background: 'linear-gradient(transparent, rgba(0,0,0,0.85))',
-            color: '#fff',
-          }}
-        >
-          <div
-            style={{
-              fontSize: '0.7rem',
-              textTransform: 'uppercase',
-              letterSpacing: '1px',
-              opacity: 0.8,
-              marginBottom: '0.3rem',
-            }}
-          >
-            Vision analysis · {result.engine}
-          </div>
-          <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>{result.description}</div>
+        <div className={styles.caption}>
+          <div className={styles.captionEngine}>Vision analysis · {result.engine}</div>
+          <div className={styles.captionText}>{result.description}</div>
         </div>
       )}
     </div>
@@ -175,15 +101,7 @@ function EvidenceStrip({
     return null;
   }
   return (
-    <div
-      style={{
-        display: 'flex',
-        gap: '0.5rem',
-        marginTop: '0.75rem',
-        overflowX: 'auto',
-        paddingBottom: '0.25rem',
-      }}
-    >
+    <div className={styles.strip}>
       {evidence.map((report) => (
         <button
           key={report.ticketId}
@@ -193,35 +111,10 @@ function EvidenceStrip({
           }}
           aria-label={`Show evidence for ${report.ticketId}`}
           aria-pressed={selectedId === report.ticketId}
-          style={{
-            width: '64px',
-            height: '48px',
-            flexShrink: 0,
-            borderRadius: '8px',
-            backgroundImage: `url(${report.imageDataUrl})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-            cursor: 'pointer',
-            border: selectedId === report.ticketId ? '2px solid #7c3aed' : '1px solid var(--border-medium)',
-            position: 'relative',
-            padding: 0,
-          }}
+          className={styles.thumb}
+          style={{ '--thumb': `url(${report.imageDataUrl})` } as CSSProperties}
         >
-          {report.imageAnalysis && (
-            <span
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                top: '-4px',
-                right: '-4px',
-                width: '12px',
-                height: '12px',
-                borderRadius: '50%',
-                backgroundColor: '#10b981',
-                border: '2px solid white',
-              }}
-            />
-          )}
+          {report.imageAnalysis && <span aria-hidden="true" className={styles.analysedDot} />}
         </button>
       ))}
     </div>
@@ -241,45 +134,24 @@ function DetectionPanel({
 }) {
   const verdict = result?.verdict;
   return (
-    <div style={{ flex: 1, minWidth: 'min(300px, 100%)' }}>
-      <h3
-        style={{
-          fontSize: '1.1rem',
-          marginBottom: '1rem',
-          fontWeight: 500,
-          color: 'var(--text-main)',
-        }}
-      >
-        Detection Results
-      </h3>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', opacity: result ? 1 : 0.5 }}>
+    <div className={panels.column}>
+      <h3 className={panels.panelTitle}>Detection Results</h3>
+      <div className={cx(styles.detections, !result && styles.idle)}>
         <Meter label="Pothole Detected" value={result?.pothole ?? null} accent />
         <Meter label="Water Logging" value={result?.waterlogging ?? null} />
         <Meter label="Faded Markings" value={result?.fadedMarkings ?? null} />
         {result && result.hazards.length > 0 && (
-          <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0 }}>
-            Other hazards: {result.hazards.join(', ')}
-          </p>
+          <p className={panels.note}>Other hazards: {result.hazards.join(', ')}</p>
         )}
       </div>
-      <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
+      <div className={panels.actions}>
         <button
           type="button"
           onClick={() => {
             onVerdict('VERIFIED');
           }}
           disabled={!canDecide}
-          style={{
-            flex: 1,
-            padding: '0.8rem',
-            background: verdict === 'VERIFIED' ? '#047857' : 'linear-gradient(to right, #4f46e5, #7c3aed)',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '8px',
-            fontWeight: 500,
-            cursor: canDecide ? 'pointer' : 'not-allowed',
-            opacity: result ? 1 : 0.7,
-          }}
+          className={cx(panels.primaryAction, verdict === 'VERIFIED' && panels.done, !result && styles.awaitingResult)}
         >
           {verdict === 'VERIFIED' ? 'Evidence Verified' : 'Verify Detection'}
         </button>
@@ -289,23 +161,13 @@ function DetectionPanel({
             onVerdict('FALSE_POSITIVE');
           }}
           disabled={!canDecide}
-          style={{
-            flex: 1,
-            padding: '0.8rem',
-            background: 'transparent',
-            color: verdict === 'FALSE_POSITIVE' ? '#b91c1c' : 'var(--text-main)',
-            border: '1px solid var(--border-medium)',
-            borderRadius: '8px',
-            fontWeight: 500,
-            cursor: canDecide ? 'pointer' : 'not-allowed',
-            opacity: canDecide || verdict === 'FALSE_POSITIVE' ? 1 : 0.5,
-          }}
+          className={cx(panels.secondaryAction, verdict === 'FALSE_POSITIVE' && panels.flagged)}
         >
           {verdict === 'FALSE_POSITIVE' ? 'Flagged as False Positive' : 'Flag as False Positive'}
         </button>
       </div>
       {directUpload && (
-        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.75rem' }}>
+        <p className={styles.uploadNote}>
           Direct uploads are analysed but not stored; verdicts apply to ticket evidence.
         </p>
       )}
@@ -402,69 +264,20 @@ export function ImageAnalysisView() {
   const canDecide = result !== null && !decided && target?.ticketId != null && !busy;
   return (
     <div className="animate-fade-in smd-view">
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '1rem',
-          gap: '1rem',
-          flexWrap: 'wrap',
-        }}
-      >
-        <h2 className="section-title" style={{ marginBottom: 0 }}>
-          Visual Evidence Engine
-        </h2>
-        <span
-          style={{
-            backgroundColor: 'var(--glass-bg)',
-            padding: '0.5rem 1rem',
-            borderRadius: '8px',
-            border: '1px solid var(--border-medium)',
-            fontSize: '0.85rem',
-            color: 'var(--text-muted)',
-          }}
-        >
+      <HeaderRow title="Visual Evidence Engine">
+        <span className={styles.reviewing}>
           Reviewing Evidence for:{' '}
           <strong>{target ? (target.ticketId ?? 'Direct Upload') : 'No evidence selected'}</strong>
         </span>
-      </div>
+      </HeaderRow>
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
-      <div className="dashboard-card" style={{ padding: '2rem' }}>
-        <div className="analysis-flex" style={{ flexWrap: 'wrap' }}>
-          <div style={{ flex: 1.5, minWidth: 'min(300px, 100%)' }}>
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '1rem',
-                gap: '0.5rem',
-                flexWrap: 'wrap',
-              }}
-            >
-              <h3
-                style={{
-                  fontSize: '1.1rem',
-                  fontWeight: 500,
-                  color: 'var(--text-main)',
-                  margin: 0,
-                }}
-              >
-                Attached Photo
-              </h3>
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <label
-                  style={{
-                    padding: '0.45rem 0.9rem',
-                    color: 'var(--text-main)',
-                    border: '1px solid var(--border-medium)',
-                    borderRadius: '8px',
-                    fontSize: '0.8rem',
-                    fontWeight: 500,
-                    cursor: 'pointer',
-                  }}
-                >
+      <div className={cx('dashboard-card', panels.card)}>
+        <div className={cx('analysis-flex', panels.wrap)}>
+          <div className={styles.photoColumn}>
+            <div className={styles.photoHeader}>
+              <h3 className={styles.photoTitle}>Attached Photo</h3>
+              <div className={styles.photoActions}>
+                <label className={styles.uploadButton}>
                   <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
@@ -477,17 +290,7 @@ export function ImageAnalysisView() {
                   type="button"
                   onClick={() => target?.ticketId && void scan({ ticketId: target.ticketId })}
                   disabled={!target?.ticketId || busy}
-                  style={{
-                    padding: '0.45rem 0.9rem',
-                    background: 'linear-gradient(to right, #4f46e5, #7c3aed)',
-                    color: '#fff',
-                    border: 'none',
-                    borderRadius: '8px',
-                    fontSize: '0.8rem',
-                    fontWeight: 500,
-                    cursor: !target?.ticketId || busy ? 'not-allowed' : 'pointer',
-                    opacity: !target?.ticketId || busy ? 0.6 : 1,
-                  }}
+                  className={styles.scanButton}
                 >
                   {busy ? 'Scanning…' : 'Scan with Gemini'}
                 </button>

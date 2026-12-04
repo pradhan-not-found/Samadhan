@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { timeAgo, truncate } from '../lib/format';
 import { CategoryIcon, categoryLabel, severityTone, statusTone } from '../lib/presentation';
 import type { CivicReport } from '../lib/types';
 import { ReportForm } from './ReportForm';
+import styles from './MyReportsView.module.css';
 import { Alert, Pill, PinIcon, RefreshButton, ReportThumb, useDashboard, useReports, ViewHeader } from './shared';
 import { TriagePlanCard } from './TriagePlanCard';
 
@@ -50,21 +51,10 @@ function StatCard({
 }) {
   return (
     <div
-      className="dashboard-card"
-      style={{ padding: '1.25rem 1.5rem', display: 'flex', alignItems: 'center', gap: '1rem' }}
+      className={`dashboard-card ${styles.statCard}`}
+      style={{ '--stat-color': color, '--stat-tint': `${color}18` } as CSSProperties}
     >
-      <div
-        style={{
-          width: '44px',
-          height: '44px',
-          borderRadius: '12px',
-          backgroundColor: `${color}18`,
-          color,
-          display: 'grid',
-          placeItems: 'center',
-          flexShrink: 0,
-        }}
-      >
+      <div className={styles.statIcon}>
         <svg
           width="20"
           height="20"
@@ -78,10 +68,8 @@ function StatCard({
         </svg>
       </div>
       <div>
-        <div style={{ fontSize: '1.6rem', fontWeight: 700, color, lineHeight: 1, fontFamily: 'var(--font-display)' }}>
-          {value}
-        </div>
-        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>{label}</div>
+        <div className={styles.statValue}>{value}</div>
+        <div className={styles.statLabel}>{label}</div>
       </div>
     </div>
   );
@@ -92,95 +80,38 @@ function FeedItem({ report }: { readonly report: CivicReport }) {
   const severity = severityTone(report.severity);
   return (
     <li
-      className="smd-hover-row"
-      style={{
-        display: 'flex',
-        gap: '0.9rem',
-        padding: '1rem 1.1rem',
-        backgroundColor: 'var(--glass-bg)',
-        borderRadius: '12px',
-        border: '1px solid var(--border-light)',
-      }}
+      className={`smd-hover-row ${styles.feedItem}`}
+      style={
+        {
+          '--status-color': status.color,
+          '--status-bg': status.bg,
+          '--status-tint': `${status.color}15`,
+          '--severity-color': severity.color,
+          '--severity-bg': severity.bg,
+        } as CSSProperties
+      }
     >
       {report.imageDataUrl ? (
         <ReportThumb src={report.imageDataUrl} size={52} alt={`Photo for ${report.ticketId}`} />
       ) : (
-        <div
-          style={{
-            width: '52px',
-            height: '52px',
-            borderRadius: '10px',
-            backgroundColor: `${status.color}15`,
-            display: 'grid',
-            placeItems: 'center',
-            flexShrink: 0,
-          }}
-        >
+        <div className={styles.placeholder}>
           <CategoryIcon category={report.category} color={status.color} />
         </div>
       )}
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem' }}>
-          <div
-            style={{
-              fontSize: '0.875rem',
-              fontWeight: 600,
-              color: 'var(--text-main)',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              flex: 1,
-            }}
-          >
-            {truncate(report.plan.summary || report.text, 60)}
-          </div>
-          <span className="smd-chip" style={{ color: status.color, backgroundColor: status.bg }}>
-            {status.label}
-          </span>
+      <div className={styles.feedBody}>
+        <div className={styles.feedHead}>
+          <div className={styles.summary}>{truncate(report.plan.summary || report.text, 60)}</div>
+          <span className={`smd-chip ${styles.statusChip}`}>{status.label}</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginTop: '0.4rem', flexWrap: 'wrap' }}>
-          <span
-            style={{
-              fontSize: '0.72rem',
-              color: 'var(--text-muted)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.25rem',
-            }}
-          >
+        <div className={styles.metaRow}>
+          <span className={styles.category}>
             <CategoryIcon category={report.category} size={12} /> {categoryLabel(report.category)}
           </span>
-          <span
-            style={{
-              fontSize: '0.7rem',
-              color: severity.color,
-              backgroundColor: severity.bg,
-              padding: '0.15rem 0.5rem',
-              borderRadius: '4px',
-              fontWeight: 500,
-            }}
-          >
-            {severity.label} Priority
-          </span>
-          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-            #{report.ticketId}
-          </span>
-          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>{timeAgo(report.createdAt)}</span>
+          <span className={styles.severity}>{severity.label} Priority</span>
+          <span className={styles.ticket}>#{report.ticketId}</span>
+          <span className={styles.time}>{timeAgo(report.createdAt)}</span>
         </div>
-        {report.plan.keywords.length > 0 && (
-          <div
-            style={{
-              marginTop: '0.4rem',
-              fontSize: '0.68rem',
-              color: 'var(--text-muted)',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {report.plan.keywords.join(', ')}
-          </div>
-        )}
+        {report.plan.keywords.length > 0 && <div className={styles.keywords}>{report.plan.keywords.join(', ')}</div>}
       </div>
     </li>
   );
@@ -191,10 +122,10 @@ function SkeletonRows() {
     <>
       {[0, 1, 2].map((index) => (
         <li key={index} className="smd-feed-skeleton" aria-hidden="true">
-          <span className="smd-skeleton" style={{ width: '48px', height: '48px', borderRadius: '10px' }} />
-          <span style={{ flex: 1, display: 'grid', gap: '0.5rem' }}>
-            <span className="smd-skeleton" style={{ height: '12px', width: '72%' }} />
-            <span className="smd-skeleton" style={{ height: '10px', width: '38%' }} />
+          <span className={`smd-skeleton ${styles.skeletonThumb}`} />
+          <span className={styles.skeletonLines}>
+            <span className={`smd-skeleton ${styles.skeletonLong}`} />
+            <span className={`smd-skeleton ${styles.skeletonShort}`} />
           </span>
         </li>
       ))}
@@ -245,10 +176,10 @@ export function MyReportsView() {
       <div className="smd-report-grid">
         <ReportForm onSubmitted={onSubmitted} />
         <div className="dashboard-card smd-card-body">
-          <h3 style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-main)', margin: '0 0 1.25rem' }}>
+          <h3 className={styles.submissionsTitle}>
             My Submissions
             {!(loading && reports.length === 0) && (
-              <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}>
+              <span className={styles.submissionsCount}>
                 {' '}
                 · {reports.length} report{reports.length === 1 ? '' : 's'}
               </span>
@@ -265,7 +196,7 @@ export function MyReportsView() {
                   <line x1="9" y1="15" x2="15" y2="15" />
                 </svg>
               </span>
-              <span style={{ color: 'var(--text-main)', fontWeight: 600 }}>No reports yet</span>
+              <span className={styles.emptyTitle}>No reports yet</span>
               <span>Describe an issue in the form and it will appear here with its live status.</span>
             </div>
           ) : (

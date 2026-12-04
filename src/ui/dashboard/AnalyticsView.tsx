@@ -16,6 +16,7 @@ import {
 import { apiFetch, errorMessage } from '../lib/api-client';
 import type { PlatformStats } from '../lib/types';
 import { Alert } from './shared';
+import styles from './AnalyticsView.module.css';
 
 const TOOLTIP_STYLE = {
   backgroundColor: 'var(--bg-card)',
@@ -28,18 +29,18 @@ function Kpi({
   label,
   value,
   note,
-  noteColor = '#047857',
+  noteTone = 'green',
 }: {
   readonly label: string;
   readonly value: string;
   readonly note: string;
-  readonly noteColor?: string;
+  readonly noteTone?: 'green' | 'blue';
 }) {
   return (
-    <div className="dashboard-card" style={{ padding: '1.5rem' }}>
-      <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '0.5rem' }}>{label}</div>
-      <div style={{ fontSize: '2rem', fontFamily: 'var(--font-display)', color: 'var(--text-main)' }}>{value}</div>
-      <div style={{ color: noteColor, fontSize: '0.75rem', marginTop: '0.5rem' }}>{note}</div>
+    <div className={`dashboard-card ${styles.kpi}`}>
+      <div className={styles.kpiLabel}>{label}</div>
+      <div className={styles.kpiValue}>{value}</div>
+      <div className={`${styles.kpiNote} ${noteTone === 'blue' ? styles.noteBlue : styles.noteGreen}`}>{note}</div>
     </div>
   );
 }
@@ -83,18 +84,13 @@ export function AnalyticsView() {
               ? `Share of ${String(stats.reviewedCount)} officer-reviewed tickets kept without override`
               : 'Awaiting reviews'
           }
-          noteColor="#2563eb"
+          noteTone="blue"
         />
       </div>
       <div className="smd-chart-grid">
-        <figure
-          className="dashboard-card"
-          style={{ padding: '2rem', height: '350px', display: 'flex', flexDirection: 'column', margin: 0 }}
-        >
-          <figcaption style={{ color: 'var(--text-main)', fontWeight: 500, marginBottom: '1rem' }}>
-            Issues Reported (Past Week)
-          </figcaption>
-          <div style={{ flex: 1, minHeight: 0 }}>
+        <figure className={`dashboard-card ${styles.chartCard}`}>
+          <figcaption className={styles.chartTitle}>Issues Reported (Past Week)</figcaption>
+          <div className={styles.chartBody}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 data={[...(stats?.analyticsData ?? [])]}
@@ -145,14 +141,9 @@ export function AnalyticsView() {
             </ResponsiveContainer>
           </div>
         </figure>
-        <figure
-          className="dashboard-card"
-          style={{ padding: '2rem', height: '350px', display: 'flex', flexDirection: 'column', margin: 0 }}
-        >
-          <figcaption style={{ color: 'var(--text-main)', fontWeight: 500, marginBottom: '1rem' }}>
-            Top Categories
-          </figcaption>
-          <div style={{ flex: 1, minHeight: 0 }}>
+        <figure className={`dashboard-card ${styles.chartCard}`}>
+          <figcaption className={styles.chartTitle}>Top Categories</figcaption>
+          <div className={styles.chartBody}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={[...(stats?.categoryData ?? [])]}

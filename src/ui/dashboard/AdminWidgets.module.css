@@ -1,0 +1,23 @@
+.pill {
+  color: var(--tone);
+  background-color: var(--tone-bg);
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Two classes so this beats the global .section-title margin. */
+.headerRow .title {
+  margin-bottom: 0;
+}

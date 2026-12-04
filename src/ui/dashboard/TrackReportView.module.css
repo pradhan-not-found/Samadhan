@@ -1,0 +1,233 @@
+/* ---------- Ticket card ---------- */
+.ticketHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+}
+.ticketId {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: var(--text-main);
+}
+/* Two classes so the padding beats the global .smd-chip padding. */
+.ticketHead .statusChip {
+  color: var(--tone);
+  background-color: var(--tone-bg);
+  border: 1px solid var(--tone-border);
+  padding: 0.4rem 0.9rem;
+}
+.photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+  margin-bottom: 1.25rem;
+}
+.summary {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  padding: 0.9rem;
+  background-color: var(--glass-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+/* Two classes so the gap beats the global .smd-two-col gap. */
+.ticketCard .facts {
+  margin: 0;
+  gap: 0.75rem;
+}
+.fact {
+  padding: 0.75rem;
+  background-color: var(--glass-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+.factLabel {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.factValue {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.factValue.toned {
+  color: var(--tone);
+}
+.tags {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Timeline ---------- */
+.timelineTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin: 0 0 1.75rem;
+}
+.steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rail {
+  position: absolute;
+  left: 19px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background-color: var(--border-medium);
+}
+.step {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+.step:last-child {
+  margin-bottom: 0;
+}
+.stepDot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-medium);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: none;
+  color: white;
+}
+.stepDot.done {
+  background-color: #6366f1;
+  border: 2px solid #6366f1;
+  box-shadow: 0 0 0 4px #6366f120;
+}
+.pendingPip {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-hover);
+}
+.stepBody {
+  padding-top: 0.5rem;
+}
+.stepLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.stepLabel.done {
+  color: var(--text-main);
+}
+.stepDetail {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+.assigned {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #3b82f610;
+  border-radius: 10px;
+  border: 1px solid #3b82f625;
+}
+.assignedEyebrow {
+  font-size: 0.7rem;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+.assignedName {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+/* ---------- Search ---------- */
+.search {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.searchBox {
+  flex: 1 1 260px;
+  position: relative;
+}
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+/* Three classes so these beat the global .smd-field and .smd-field:focus rules, as the inline
+   style did (the border stays put on focus; only the focus ring shadow is added). */
+.search .searchBox .ticketInput {
+  padding: 1rem 1rem 1rem 3rem;
+  background-color: #fdfdfd;
+  border: 1.5px solid var(--border-medium);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-family: monospace;
+  letter-spacing: 0.05em;
+}
+.submit {
+  padding: 0.9rem 2rem;
+  background: linear-gradient(to bottom, #3a3f5c 0%, #1e2033 100%);
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+/* ---------- Empty prompt ---------- */
+.prompt {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+.promptTitle {
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.promptText {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+.promptCode {
+  background-color: var(--glass-bg);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}

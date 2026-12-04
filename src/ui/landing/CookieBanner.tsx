@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useClientValue } from '../lib/use-client-value';
 import { LogoMark } from '../brand/Logo';
+import styles from './CookieBanner.module.css';
 
 const CONSENT_KEY = 'cookie_consent';
 
@@ -43,7 +44,7 @@ export function CookieBanner() {
         </div>
         <div className="cookie-footer">
           <span className="cookie-brand">
-            <LogoMark size={20} style={{ color: '#9ca3af' }} />
+            <LogoMark size={20} className={styles.mark} />
             Samadhan
           </span>
           <button type="button" className="cookie-btn-primary" onClick={accept}>

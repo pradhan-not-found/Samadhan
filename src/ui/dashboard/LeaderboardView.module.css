@@ -1,0 +1,128 @@
+.rankText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 0;
+  gap: 1rem;
+}
+
+.emptyCard {
+  padding: 4rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* --podium-border and --podium-tint come from the leader's medal colour.
+   Doubled class: the border must beat the global .dashboard-card border. */
+.podiumCard.podiumCard {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  border: 1px solid var(--podium-border);
+}
+
+/* The shorthand also clears .dashboard-card's background-color, as the inline style did. */
+.podiumCard.podiumCenter {
+  background: linear-gradient(160deg, var(--podium-tint), transparent);
+  transform: scale(1.03);
+}
+
+.podiumAvatar {
+  margin-bottom: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.podiumMedal {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.podiumName {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.podiumScore {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: var(--font-display);
+}
+
+.podiumReports {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.tableCard {
+  padding: 1.5rem;
+}
+
+.rankHead {
+  width: 56px;
+  text-align: center;
+}
+
+.center {
+  text-align: center;
+}
+
+.right {
+  text-align: right;
+}
+
+/* Tripled class: must beat the global .admin-table tbody tr:hover background. */
+.youRow.youRow.youRow {
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+.contributor {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.nameYou {
+  color: #2563eb;
+}
+
+.youChip {
+  margin-left: 0.4rem;
+  color: #2563eb;
+  background-color: #3b82f615;
+}
+
+/* Doubled class: the colour must beat the global .admin-table td colour. */
+.reportsCell.reportsCell {
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.scoreCell {
+  text-align: right;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.footnote {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}

@@ -8,6 +8,7 @@ import { apiFetch } from '../lib/api-client';
 import { useClientValue } from '../lib/use-client-value';
 import type { SessionUser } from '../lib/types';
 import { AutoRoutingView } from './AutoRoutingView';
+import styles from './DashboardApp.module.css';
 import { IncomingIssuesView } from './IncomingIssuesView';
 import { IssueCategorizationView } from './IssueCategorizationView';
 import { AnalyticsView } from './AnalyticsView';
@@ -15,6 +16,7 @@ import { ImpactScoreView } from './ImpactScoreView';
 import { LeaderboardView } from './LeaderboardView';
 import { MyReportsView } from './MyReportsView';
 import { ImageAnalysisView } from './ImageAnalysisView';
+import { NAV_GLYPHS } from '../brand/nav-glyphs';
 import { DashboardContext } from './shared';
 import { ProfileView } from './ProfileView';
 import { TrackReportView } from './TrackReportView';
@@ -45,60 +47,27 @@ const CITIZEN_NAV: readonly NavItem[] = [
   {
     id: 'my-reports',
     label: 'My Reports',
-    icon: svg(
-      <>
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="16" y1="13" x2="8" y2="13" />
-        <line x1="16" y1="17" x2="8" y2="17" />
-      </>,
-    ),
+    icon: svg(NAV_GLYPHS.myReports),
   },
   {
     id: 'track-report',
     label: 'Track Report',
-    icon: svg(
-      <>
-        <circle cx="12" cy="12" r="10" />
-        <circle cx="12" cy="12" r="2" />
-        <line x1="12" y1="2" x2="12" y2="4" />
-        <line x1="12" y1="20" x2="12" y2="22" />
-        <line x1="20" y1="12" x2="22" y2="12" />
-        <line x1="2" y1="12" x2="4" y2="12" />
-      </>,
-    ),
+    icon: svg(NAV_GLYPHS.trackReport),
   },
   {
     id: 'impact-score',
     label: 'Impact Score',
-    icon: svg(
-      <>
-        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-        <polyline points="17 6 23 6 23 12" />
-      </>,
-    ),
+    icon: svg(NAV_GLYPHS.impactScore),
   },
   {
     id: 'leaderboard',
     label: 'Leaderboard',
-    icon: svg(
-      <>
-        <circle cx="12" cy="8" r="7" />
-        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-      </>,
-      24,
-    ),
+    icon: svg(NAV_GLYPHS.leaderboard, 24),
   },
   {
     id: 'profile',
     label: 'My Profile',
-    icon: svg(
-      <>
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-        <circle cx="12" cy="7" r="4" />
-      </>,
-      24,
-    ),
+    icon: svg(NAV_GLYPHS.profile, 24),
   },
 ];
 
@@ -241,17 +210,8 @@ export function DashboardApp({
   return (
     <DashboardContext.Provider value={contextValue}>
       <div className="dashboard-layout">
-        <div className="mobile-header" style={{ display: 'none' }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '0.75rem',
-              fontWeight: 700,
-              fontSize: '1.25rem',
-              color: 'var(--text-main)',
-            }}
-          >
+        <div className={`mobile-header ${styles.mobileHeader}`}>
+          <div className={styles.mobileBrand}>
             <LogoMark size={28} />
             Samadhan
           </div>
@@ -263,13 +223,7 @@ export function DashboardApp({
             aria-label="Open navigation"
             aria-expanded={mobileOpen}
             aria-controls="dashboard-sidebar"
-            style={{
-              background: 'transparent',
-              border: 'none',
-              color: 'var(--text-main)',
-              cursor: 'pointer',
-              display: 'flex',
-            }}
+            className={styles.menuButton}
           >
             {svg(
               <>
@@ -291,7 +245,7 @@ export function DashboardApp({
 
         <aside id="dashboard-sidebar" className={`dashboard-sidebar ${mobileOpen ? 'mobile-open' : ''}`}>
           <div className="sidebar-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-main)' }}>
+            <div className={styles.brand}>
               <LogoMark size={32} />
               Samadhan
             </div>
@@ -307,31 +261,19 @@ export function DashboardApp({
             )}
           </nav>
           <div className="sidebar-bottom">
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginTop: '1.5rem',
-                paddingTop: '1rem',
-                borderTop: '1px solid var(--border-light)',
-              }}
-            >
+            <div className={styles.userRow}>
               <button
                 type="button"
-                className="smd-plain-btn"
-                style={{ width: 'auto', display: 'flex', alignItems: 'center', gap: '0.75rem' }}
+                className={`smd-plain-btn ${styles.profileButton}`}
                 onClick={() => {
                   navigate('profile');
                 }}
                 aria-label="Open my profile"
               >
                 <AvatarCircle seed={user.name || user.email} size={32} />
-                <span style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 500, color: 'var(--text-main)' }}>{user.name}</span>
-                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-                    {isAdmin ? 'Administrator' : 'Citizen'}
-                  </span>
+                <span className={styles.userText}>
+                  <span className={styles.userName}>{user.name}</span>
+                  <span className={styles.userRole}>{isAdmin ? 'Administrator' : 'Citizen'}</span>
                 </span>
               </button>
               <button
@@ -339,13 +281,7 @@ export function DashboardApp({
                 onClick={() => void logout()}
                 title="Sign Out"
                 aria-label="Sign out"
-                style={{
-                  color: 'var(--text-muted)',
-                  cursor: 'pointer',
-                  display: 'flex',
-                  background: 'none',
-                  border: 'none',
-                }}
+                className={styles.logoutButton}
               >
                 {svg(
                   <>
@@ -362,13 +298,13 @@ export function DashboardApp({
 
         <main id="main-content" className="dashboard-main">
           <header className="dashboard-header">
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <div className={styles.welcomeRow}>
               <AvatarCircle seed={user.name || user.email} size={40} />
               <div>
-                <h1 className="dashboard-welcome" style={{ margin: 0 }}>
+                <h1 className={`dashboard-welcome ${styles.welcome}`}>
                   Welcome back, {isAdmin ? user.name || 'Administrator' : user.name.split(' ')[0]}
                 </h1>
-                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>{today}</div>
+                <div className={styles.today}>{today}</div>
               </div>
             </div>
             {!isAdmin && (
