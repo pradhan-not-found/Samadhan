@@ -49,7 +49,11 @@ export class SupabaseAccountRepository implements AccountRepository {
       if (existing.role === role) {
         return existing;
       }
-      await this.admin.from(TABLE).update({ role }).eq('id', identity.id);
+      // Never report a role the database did not store (a failed demotion must not look applied).
+      const { error } = await this.admin.from(TABLE).update({ role }).eq('id', identity.id);
+      if (error) {
+        throw new Error(`Profile role update failed: ${error.message}`);
+      }
       return { ...existing, role };
     }
     const row = {
