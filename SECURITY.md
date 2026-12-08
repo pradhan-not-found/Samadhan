@@ -29,4 +29,4 @@ A summary is in the README's _Security_ section. In short:
   `X-Frame-Options: DENY`, `nosniff`, COOP and a restrictive `Permissions-Policy`.
 - **Secrets and AI keys:** server-only environment variables; users' own Gemini keys are encrypted at rest
   (AES-256-GCM) and never sent back to the browser. A secret scanner runs in CI.
-- **Supply chain:** `npm audit` in CI and weekly Dependabot updates.
+- **Supply chain:** `npm audit` runs in CI on every push, and the lockfile is committed.
