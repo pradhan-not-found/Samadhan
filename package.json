@@ -15,6 +15,7 @@
     "format:write": "prettier --write .",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
     "check:architecture": "depcruise src --config .dependency-cruiser.cjs",
     "check:unused": "knip",
     "check:duplication": "jscpd src --threshold 5 --ignore \"**/*.css\"",
