@@ -29,14 +29,14 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    // React components: line counts in .tsx measure JSX markup (the original Samadhan UI was
-    // ported verbatim with its inline styles), not control flow, so length limits are off here.
-    // Cyclomatic complexity is still enforced; plain `.ts` logic keeps every strict limit above.
+    // React components: JSX markup is verbose without being complex, so components get more
+    // room for length; branching stays tightly bounded. Logic lives in hooks and `.ts` modules,
+    // which keep every strict limit above.
     files: ['src/**/*.tsx'],
     rules: {
-      complexity: ['error', { max: 25 }],
-      'max-lines-per-function': 'off',
-      'max-lines': 'off',
+      complexity: ['error', { max: 12 }],
+      'max-lines-per-function': ['error', { max: 120, skipBlankLines: true, skipComments: true }],
+      'max-lines': ['error', { max: 250, skipBlankLines: true, skipComments: true }],
     },
   },
   {

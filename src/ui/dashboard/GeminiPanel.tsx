@@ -1,19 +1,14 @@
 'use client';
 
-import { useCallback, useState, type CSSProperties, type SyntheticEvent } from 'react';
+import { useCallback, type CSSProperties } from 'react';
 import type { StoredKeyStatus, UsageEvent, UsageSummary } from '@/application/ports/ai-usage';
 import { GeminiMark } from '../brand/GeminiMark';
-import { apiFetch, errorMessage } from '../lib/api-client';
+import { apiFetch } from '../lib/api-client';
 import { timeAgo } from '../lib/format';
+import { savedKey, usageFigures, type UsageFigures } from './gemini-usage';
 import styles from './GeminiPanel.module.css';
 import { Alert, SpinIcon, useApiResource } from './shared';
-
-interface KeyState {
-  readonly enabled: boolean;
-  readonly key: StoredKeyStatus | null;
-}
-
-type Notice = { tone: 'success' | 'error' | 'info'; text: string } | null;
+import { useGeminiKey, type KeyState } from './use-gemini-key';
 
 const NUMBER = new Intl.NumberFormat('en-IN');
 const COMPACT = new Intl.NumberFormat('en-IN', { notation: 'compact', maximumFractionDigits: 1 });
@@ -60,17 +55,37 @@ function MiniStat({ label, value }: { readonly label: string; readonly value: st
   );
 }
 
+function UsageBreakdown({ figures }: { readonly figures: UsageFigures }) {
+  const { requests, inputTokens, outputTokens, totalTokens, inputShare, successRate } = figures;
+  return (
+    <>
+      <div className="smd-gemini-stats">
+        <MiniStat label="Requests" value={NUMBER.format(requests)} />
+        <MiniStat label="Tokens" value={COMPACT.format(totalTokens)} />
+        <MiniStat label="Success" value={successRate} />
+      </div>
+      <div
+        className="smd-gemini-bar"
+        role="img"
+        aria-label={`${NUMBER.format(inputTokens)} input tokens and ${NUMBER.format(outputTokens)} output tokens`}
+      >
+        <span className={styles.barFill} style={{ '--input-share': `${String(inputShare)}%` } as CSSProperties} />
+      </div>
+      <div className="smd-gemini-legend">
+        <span>
+          <i className="is-in" /> In {COMPACT.format(inputTokens)}
+        </span>
+        <span>
+          <i className="is-out" /> Out {COMPACT.format(outputTokens)}
+        </span>
+      </div>
+    </>
+  );
+}
+
 /** Compact Gemini block for the profile card: logo, key status, request and token counts. */
 export function GeminiUsageSummary({ gemini }: { readonly gemini: GeminiState }) {
-  const totals = gemini.usage?.totals;
-  const saved = gemini.keyState?.key?.configured === true ? gemini.keyState.key : null;
-  const requests = totals?.requests ?? 0;
-  const successful = totals?.successful ?? 0;
-  const inputTokens = totals?.inputTokens ?? 0;
-  const outputTokens = totals?.outputTokens ?? 0;
-  const totalTokens = inputTokens + outputTokens;
-  const inputShare = totalTokens === 0 ? 0 : Math.round((inputTokens / totalTokens) * 100);
-  const successRate = requests === 0 ? '–' : `${String(Math.round((successful / requests) * 100))}%`;
+  const saved = savedKey(gemini.keyState);
 
   return (
     <section className="smd-gemini-summary" aria-labelledby="gemini-summary-title" aria-busy={gemini.loading}>
@@ -88,72 +103,85 @@ export function GeminiUsageSummary({ gemini }: { readonly gemini: GeminiState })
       {gemini.loading && gemini.usage === null ? (
         <div className={`smd-skeleton ${styles.summarySkeleton}`} aria-hidden="true" />
       ) : (
-        <>
-          <div className="smd-gemini-stats">
-            <MiniStat label="Requests" value={NUMBER.format(requests)} />
-            <MiniStat label="Tokens" value={COMPACT.format(totalTokens)} />
-            <MiniStat label="Success" value={successRate} />
-          </div>
-          <div
-            className="smd-gemini-bar"
-            role="img"
-            aria-label={`${NUMBER.format(inputTokens)} input tokens and ${NUMBER.format(outputTokens)} output tokens`}
-          >
-            <span
-              className={styles.barFill}
-              style={{ '--input-share': `${String(totalTokens === 0 ? 0 : inputShare)}%` } as CSSProperties}
-            />
-          </div>
-          <div className="smd-gemini-legend">
-            <span>
-              <i className="is-in" /> In {COMPACT.format(inputTokens)}
-            </span>
-            <span>
-              <i className="is-out" /> Out {COMPACT.format(outputTokens)}
-            </span>
-          </div>
-        </>
+        <UsageBreakdown figures={usageFigures(gemini.usage)} />
       )}
     </section>
   );
 }
 
+function SavedKeyRow({
+  saved,
+  busy,
+  onRemove,
+}: {
+  readonly saved: StoredKeyStatus;
+  readonly busy: boolean;
+  readonly onRemove: () => void;
+}) {
+  return (
+    <div className="smd-key-row">
+      <div>
+        <div className={styles.keyHint}>AIza••••••••{saved.hint}</div>
+        <div className={styles.keyMeta}>
+          Saved {saved.updatedAt ? timeAgo(saved.updatedAt) : ''} · in use for your requests
+        </div>
+      </div>
+      <button type="button" className={`smd-plain-btn ${styles.removeButton}`} onClick={onRemove} disabled={busy}>
+        Remove key
+      </button>
+    </div>
+  );
+}
+
+function KeyForm({
+  actions,
+  hasSaved,
+  enabled,
+}: {
+  readonly actions: ReturnType<typeof useGeminiKey>;
+  readonly hasSaved: boolean;
+  readonly enabled: boolean;
+}) {
+  const { apiKey, setApiKey, busy, save } = actions;
+  return (
+    <form onSubmit={(event) => void save(event)} className="smd-key-form">
+      <label htmlFor="byok-input" className="sr-only">
+        Gemini API key
+      </label>
+      <input
+        id="byok-input"
+        type="password"
+        className="smd-field"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder={hasSaved ? 'Paste a new key to replace it' : 'Paste your key (starts with AIza…)'}
+        value={apiKey}
+        onChange={(event) => {
+          setApiKey(event.target.value);
+        }}
+        disabled={!enabled || busy}
+        maxLength={200}
+        required
+      />
+      <button
+        type="submit"
+        disabled={!enabled || busy || apiKey.trim().length === 0}
+        className={`${PRIMARY_BUTTON} ${styles.submit} ${busy ? styles.busy : ''}`}
+      >
+        {busy && <SpinIcon />}
+        {hasSaved ? 'Replace Key' : 'Verify & Save'}
+      </button>
+    </form>
+  );
+}
+
 /** Add, replace or remove the user's own Gemini key. */
 export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
-  const [apiKey, setApiKey] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<Notice>(null);
+  const keyActions = useGeminiKey(gemini.setKeyState);
+  const { busy, notice, remove } = keyActions;
   const state = gemini.keyState;
-  const saved = state?.key?.configured === true ? state.key : null;
+  const saved = savedKey(state);
   const enabled = state?.enabled === true;
-
-  const save = async (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setBusy(true);
-    setNotice(null);
-    try {
-      gemini.setKeyState(await apiFetch<KeyState>('/api/ai-key', 'PUT', { apiKey }));
-      setApiKey('');
-      setNotice({ tone: 'success', text: 'Key verified with Google and saved encrypted. Your reports now use it.' });
-    } catch (caught) {
-      setNotice({ tone: 'error', text: errorMessage(caught) });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const remove = async () => {
-    setBusy(true);
-    setNotice(null);
-    try {
-      gemini.setKeyState(await apiFetch<KeyState>('/api/ai-key', 'DELETE'));
-      setNotice({ tone: 'info', text: 'Key removed. New reports use the built-in rules engine.' });
-    } catch (caught) {
-      setNotice({ tone: 'error', text: errorMessage(caught) });
-    } finally {
-      setBusy(false);
-    }
-  };
 
   return (
     <section className="dashboard-card smd-card-body" aria-labelledby="byok-title">
@@ -168,52 +196,8 @@ export function GeminiKeyCard({ gemini }: { readonly gemini: GeminiState }) {
       {notice && <Alert tone={notice.tone}>{notice.text}</Alert>}
       {gemini.error && <Alert tone="error">{gemini.error}</Alert>}
       {state && !enabled && <Alert tone="info">Personal keys are not enabled on this server.</Alert>}
-      {saved && (
-        <div className="smd-key-row">
-          <div>
-            <div className={styles.keyHint}>AIza••••••••{saved.hint}</div>
-            <div className={styles.keyMeta}>
-              Saved {saved.updatedAt ? timeAgo(saved.updatedAt) : ''} · in use for your requests
-            </div>
-          </div>
-          <button
-            type="button"
-            className={`smd-plain-btn ${styles.removeButton}`}
-            onClick={() => void remove()}
-            disabled={busy}
-          >
-            Remove key
-          </button>
-        </div>
-      )}
-      <form onSubmit={(event) => void save(event)} className="smd-key-form">
-        <label htmlFor="byok-input" className="sr-only">
-          Gemini API key
-        </label>
-        <input
-          id="byok-input"
-          type="password"
-          className="smd-field"
-          autoComplete="off"
-          spellCheck={false}
-          placeholder={saved ? 'Paste a new key to replace it' : 'Paste your key (starts with AIza…)'}
-          value={apiKey}
-          onChange={(event) => {
-            setApiKey(event.target.value);
-          }}
-          disabled={!enabled || busy}
-          maxLength={200}
-          required
-        />
-        <button
-          type="submit"
-          disabled={!enabled || busy || apiKey.trim().length === 0}
-          className={`${PRIMARY_BUTTON} ${styles.submit} ${busy ? styles.busy : ''}`}
-        >
-          {busy && <SpinIcon />}
-          {saved ? 'Replace Key' : 'Verify & Save'}
-        </button>
-      </form>
+      {saved && <SavedKeyRow saved={saved} busy={busy} onRemove={() => void remove()} />}
+      <KeyForm actions={keyActions} hasSaved={saved !== null} enabled={enabled} />
       <p className={styles.footnote}>
         Get a free key at{' '}
         <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="smd-link">
