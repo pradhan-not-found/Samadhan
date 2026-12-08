@@ -268,13 +268,13 @@ export function DashboardApp({
                 onClick={() => {
                   navigate('profile');
                 }}
-                aria-label="Open my profile"
               >
                 <AvatarCircle seed={user.name || user.email} size={32} />
                 <span className={styles.userText}>
                   <span className={styles.userName}>{user.name}</span>
                   <span className={styles.userRole}>{isAdmin ? 'Administrator' : 'Citizen'}</span>
                 </span>
+                <span className="sr-only">, open my profile</span>
               </button>
               <button
                 type="button"

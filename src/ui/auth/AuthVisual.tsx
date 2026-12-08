@@ -14,7 +14,7 @@ export function AuthVisual({
   readonly body: string;
 }) {
   return (
-    <div className={`${prefix}-split-visual`}>
+    <aside className={`${prefix}-split-visual`} aria-label="About Samadhan">
       <Link href="/" className={cx(`${prefix}-visual-logo`, styles.plainLink)}>
         <LogoMark size={32} className={styles.whiteMark} />
         Samadhan
@@ -23,7 +23,7 @@ export function AuthVisual({
         <h2>{heading}</h2>
         <p>{body}</p>
       </div>
-    </div>
+    </aside>
   );
 }
 

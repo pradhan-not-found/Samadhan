@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #6b7280;
+  color: #676d7b;
   font-size: 0.875rem;
   text-decoration: none;
   transition: color 0.2s;
@@ -173,7 +173,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: #9ca3af;
+  color: #70757e;
   font-size: 0.8rem;
 }
 
@@ -252,7 +252,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9ca3af;
+  color: #70757e;
   transition: color 0.2s;
 }
 
@@ -271,7 +271,7 @@
 }
 
 .auth-forgot {
-  color: var(--color-primary, #f9730c);
+  color: #b35309; /* darker brand orange: 4.6:1 on the form background */
   font-size: 0.85rem;
   text-decoration: none;
   transition: opacity 0.2s;
@@ -309,7 +309,7 @@
 .auth-footer-link {
   text-align: center;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #676d7b;
   margin-top: 1rem;
 }
 

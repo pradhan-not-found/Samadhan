@@ -1,40 +1,49 @@
 /* Severity / status palettes from ui/lib/presentation.ts (SEVERITY_COLORS, STATUS_COLORS),
    exposed as custom properties so components can colour text, fills and borders without
-   inline styles. Keep in sync with presentation.ts. */
+   inline styles. --tone-text is the darker shade used for text (WCAG AA 4.5:1).
+   Keep in sync with presentation.tsx. */
 .severityCritical {
   --tone: #dc2626;
+  --tone-text: #b01e1e;
   --tone-bg: #dc262618;
 }
 .severityHigh {
   --tone: #ef4444;
+  --tone-text: #ac3131;
   --tone-bg: #ef444418;
 }
 .severityModerate {
   --tone: #f59e0b;
+  --tone-text: #8c5a06;
   --tone-bg: #f59e0b18;
 }
 .severityLow {
   --tone: #3b82f6;
+  --tone-text: #2a5eb1;
   --tone-bg: #3b82f618;
 }
 
 .statusPendingTriage {
   --tone: #f59e0b;
+  --tone-text: #8c5a06;
   --tone-bg: #f59e0b15;
   --tone-border: #f59e0b30;
 }
 .statusTriageApproved {
   --tone: #10b981;
+  --tone-text: #0a6f4d;
   --tone-bg: #10b98115;
   --tone-border: #10b98130;
 }
 .statusRouted {
   --tone: #3b82f6;
+  --tone-text: #2a5eb1;
   --tone-bg: #3b82f615;
   --tone-border: #3b82f630;
 }
 .statusResolved {
   --tone: #10b981;
+  --tone-text: #0a6f4d;
   --tone-bg: #10b98115;
   --tone-border: #10b98130;
 }

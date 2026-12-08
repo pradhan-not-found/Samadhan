@@ -683,7 +683,7 @@
 }
 
 .footer .text-muted {
-  color: #6b7280 !important;
+  color: #676d7b !important;
   transition: color 0.15s ease;
 }
 .footer .text-muted:hover {
@@ -714,7 +714,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 1.25rem;
-  color: #9ca3af;
+  color: #70757e;
   font-weight: 600;
 }
 
@@ -891,7 +891,7 @@
 .testimonial-author {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #64748b;
+  color: #5e6d83;
 }
 
 /* --- TRUSTED LOGOS GRAYSCALE --- */
@@ -1652,7 +1652,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: #687281;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;

@@ -100,7 +100,7 @@ export function AutoRoutingView() {
                       <strong className={styles.department}>{log.routedTo}</strong>
                     </td>
                     <td>
-                      <span className={styles.statusPill} style={{ color: tone.color, backgroundColor: tone.bg }}>
+                      <span className={styles.statusPill} style={{ color: tone.text, backgroundColor: tone.bg }}>
                         {log.status === 'ROUTED' ? 'Routed Successfully' : 'Resolved'}
                       </span>
                     </td>

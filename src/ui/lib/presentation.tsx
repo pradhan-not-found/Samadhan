@@ -3,9 +3,29 @@ import { categoryLabel } from '@/domain/models/labels';
 import type { IssueCategory, ReportStatus, Severity } from './types';
 
 export interface Tone {
+  /** Bright accent for icons, dots, borders and tints. */
   readonly color: string;
+  /** Darker shade of the accent for text: at least 4.5:1 on the tint and on light cards (WCAG AA). */
+  readonly text: string;
   readonly bg: string;
   readonly label: string;
+}
+
+const TEXT_SHADES: Readonly<Record<string, string>> = {
+  '#f59e0b': '#8c5a06',
+  '#10b981': '#0a6f4d',
+  '#3b82f6': '#2a5eb1',
+  '#dc2626': '#b01e1e',
+  '#ef4444': '#ac3131',
+};
+
+/** Readable text colour for a palette accent (the accent itself when it already passes). */
+export function textShade(color: string): string {
+  return TEXT_SHADES[color] ?? color;
+}
+
+function tone(color: string, alpha: string, label: string): Tone {
+  return { color, text: textShade(color), bg: `${color}${alpha}`, label };
 }
 
 const STATUS_COLORS: Readonly<Record<ReportStatus, string>> = {
@@ -16,8 +36,7 @@ const STATUS_COLORS: Readonly<Record<ReportStatus, string>> = {
 };
 
 export function statusTone(status: ReportStatus): Tone {
-  const color = STATUS_COLORS[status];
-  return { color, bg: `${color}15`, label: statusLabel(status) };
+  return tone(STATUS_COLORS[status], '15', statusLabel(status));
 }
 
 const SEVERITY_COLORS: Readonly<Record<Severity, string>> = {
@@ -28,8 +47,7 @@ const SEVERITY_COLORS: Readonly<Record<Severity, string>> = {
 };
 
 export function severityTone(severity: Severity): Tone {
-  const color = SEVERITY_COLORS[severity];
-  return { color, bg: `${color}18`, label: priorityLabel(severity) };
+  return tone(SEVERITY_COLORS[severity], '18', priorityLabel(severity));
 }
 
 export { categoryLabel };

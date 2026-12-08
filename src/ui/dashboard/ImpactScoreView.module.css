@@ -59,7 +59,7 @@
 }
 
 .tierName {
-  color: #c2410c;
+  color: #a8380a;
   font-weight: bold;
   font-size: 1.25rem;
 }
@@ -118,7 +118,7 @@
 }
 
 .earned {
-  color: #c2410c;
+  color: #a8380a;
   font-weight: bold;
   background-color: rgba(249, 115, 12, 0.1);
   padding: 0.25rem 0.75rem;

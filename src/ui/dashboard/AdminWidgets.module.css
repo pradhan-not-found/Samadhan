@@ -1,5 +1,5 @@
 .pill {
-  color: var(--tone);
+  color: var(--tone-text);
   background-color: var(--tone-bg);
   padding: 0.25rem 0.75rem;
   border-radius: 999px;

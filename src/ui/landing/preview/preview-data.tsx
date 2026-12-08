@@ -3,6 +3,7 @@
 import { type CSSProperties, type ReactNode } from 'react';
 import { type ReportArtKind } from '../ReportArt';
 import styles from './preview.module.css';
+import { textShade } from '../../lib/presentation';
 
 /** Demo data and small building blocks for the landing-page dashboard preview. */
 
@@ -137,7 +138,7 @@ export function StatTile({
   return (
     <div
       className={`${styles.card} ${styles.statTile}`}
-      style={{ '--tile-color': color, '--tile-tint': `${color}15` } as CSSProperties}
+      style={{ '--tile-color': textShade(color), '--tile-tint': `${color}15` } as CSSProperties}
     >
       <div className={styles.statIcon}>{icon}</div>
       <div>

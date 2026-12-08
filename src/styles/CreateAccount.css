@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #6b7280;
+  color: #676d7b;
   font-size: 0.875rem;
   text-decoration: none;
   transition: color 0.2s;
@@ -173,7 +173,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  color: #9ca3af;
+  color: #70757e;
   font-size: 0.8rem;
 }
 
@@ -297,7 +297,7 @@
 .ca-footer-link {
   text-align: center;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: #676d7b;
   margin-top: 1rem;
 }
 

@@ -12,7 +12,7 @@
 
 /* Doubled to outrank the global .ca-input { color } rule. */
 .stateSelect.stateSelect {
-  color: #9ca3af;
+  color: #70757e;
   cursor: pointer;
   appearance: none;
 }
@@ -47,7 +47,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: #676d7b;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -61,7 +61,7 @@
 
 .adminNote {
   font-size: 0.78rem;
-  color: #6b7280;
+  color: #676d7b;
   margin: 0.5rem 0 0;
 }
 
@@ -91,7 +91,7 @@
 .footer {
   text-align: center;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: #676d7b;
   margin-top: 1rem;
 }
 

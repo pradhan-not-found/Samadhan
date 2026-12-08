@@ -59,7 +59,7 @@ export function TriagePlanCard({ plan }: { readonly plan: TriagePlan }) {
           </h3>
         </div>
         <div className={styles.chips}>
-          <span className="smd-chip" style={{ color: severity.color, background: severity.bg }}>
+          <span className="smd-chip" style={{ color: severity.text, background: severity.bg }}>
             {severity.label} priority
           </span>
           <span className={`smd-chip ${styles.categoryChip}`}>{categoryLabel(plan.category)}</span>

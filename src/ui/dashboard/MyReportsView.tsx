@@ -83,10 +83,10 @@ function FeedItem({ report }: { readonly report: CivicReport }) {
       className={`smd-hover-row ${styles.feedItem}`}
       style={
         {
-          '--status-color': status.color,
+          '--status-text': status.text,
           '--status-bg': status.bg,
           '--status-tint': `${status.color}15`,
-          '--severity-color': severity.color,
+          '--severity-text': severity.text,
           '--severity-bg': severity.bg,
         } as CSSProperties
       }

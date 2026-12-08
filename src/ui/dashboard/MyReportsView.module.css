@@ -74,7 +74,7 @@
 }
 
 .statusChip {
-  color: var(--status-color);
+  color: var(--status-text);
   background-color: var(--status-bg);
 }
 
@@ -96,7 +96,7 @@
 
 .severity {
   font-size: 0.7rem;
-  color: var(--severity-color);
+  color: var(--severity-text);
   background-color: var(--severity-bg);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;

@@ -276,7 +276,7 @@
 }
 
 .smd-footer-social a {
-  color: #6b7280;
+  color: #676d7b;
   transition: color 0.15s;
 }
 .smd-footer-social a:hover {
@@ -383,7 +383,7 @@
 .smd-alert-error {
   background: #ef444415;
   border: 1px solid #ef444430;
-  color: #dc2626;
+  color: #b91c1c;
 }
 .smd-alert-success {
   background: #10b98115;
@@ -445,7 +445,7 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin: 0 0 1.25rem;
-  color: #6b7280;
+  color: #676d7b;
   font-weight: 600;
   font-family: var(--font-sans);
 }

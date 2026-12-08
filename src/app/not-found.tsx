@@ -59,7 +59,7 @@ export default function NotFound() {
           </a>
         </div>
       </main>
-      <div className={styles.footer}>Samadhan · Civic Issue Resolution Platform</div>
+      <footer className={styles.footer}>Samadhan · Civic Issue Resolution Platform</footer>
     </div>
   );
 }

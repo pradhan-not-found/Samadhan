@@ -21,7 +21,7 @@
 }
 /* Two classes so the padding beats the global .smd-chip padding. */
 .ticketHead .statusChip {
-  color: var(--tone);
+  color: var(--tone-text);
   background-color: var(--tone-bg);
   border: 1px solid var(--tone-border);
   padding: 0.4rem 0.9rem;
@@ -69,7 +69,7 @@
   color: var(--text-main);
 }
 .factValue.toned {
-  color: var(--tone);
+  color: var(--tone-text);
 }
 .tags {
   margin-top: 0.75rem;

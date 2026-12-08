@@ -217,17 +217,17 @@
 
 .pillResolved {
   background-color: #10b98115;
-  color: #10b981;
+  color: #0a6f4d;
 }
 
 .pillInProgress {
   background-color: #f59e0b15;
-  color: #f59e0b;
+  color: #8c5a06;
 }
 
 .pillPending {
   background-color: #ef444415;
-  color: #ef4444;
+  color: #ac3131;
 }
 
 /* `--tile-color` / `--tile-tint` are set per tile from its `color` prop. */

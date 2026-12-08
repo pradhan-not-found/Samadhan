@@ -66,7 +66,10 @@ function AiDecisionSummary({ ticket }: { readonly ticket: CivicReport }) {
         </dd>
       </div>
       {ticket.plan.severityRationale.length > 0 && (
-        <p className={panels.note}>Why: {ticket.plan.severityRationale.join('; ')}</p>
+        <div>
+          <dt className="sr-only">Severity rationale</dt>
+          <dd className={panels.note}>Why: {ticket.plan.severityRationale.join('; ')}</dd>
+        </div>
       )}
     </dl>
   );
