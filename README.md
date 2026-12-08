@@ -176,6 +176,10 @@ src/
 - **Keyboard and focus:** visible focus rings on the whole field, and full keyboard operation of the
   dashboard and mobile navigation.
 - **Motion and layout:** `prefers-reduced-motion` is respected, and responsive layouts go down to 320 px.
+- **Colour contrast:** text meets WCAG AA (4.5:1). Status and severity colours have a darker text shade, and
+  the bright accent is kept for dots, borders and tints.
+- **Checked automatically:** CI runs axe-core in a real browser over every public page and every citizen and
+  officer dashboard tab, and fails on any serious or critical WCAG 2.2 AA violation.
 
 ## Performance
 
@@ -231,10 +235,12 @@ npm run check:architecture
 npm test                # Vitest unit, integration and accessibility tests
 npm run test:coverage   # the same, with the coverage report and floors
 npm run verify          # all of the above, plus the secret scan and a production build
+npm run test:e2e        # Playwright: full citizen-to-officer journey and an axe WCAG 2.2 AA audit (after a build)
 ```
 
-148 tests run on every push through GitHub Actions (`.github/workflows/ci.yml`), with about 96% line coverage of the
-domain, application, infrastructure and shared layers. CI fails if coverage drops below 93%. They cover:
+240 Vitest tests and 12 Playwright end-to-end tests run on every push through GitHub Actions
+(`.github/workflows/ci.yml`), with about 96% line coverage of the domain, application, infrastructure (including
+the Supabase adapters) and shared layers. CI fails if coverage drops below 93%. They cover:
 
 - **Safety rules:** emergency red flags in English and Hindi, severity that can only be raised and never
   lowered, unsafe-advice blocking, mandatory "call 112" steps, routing for every category, and prompt-injection
@@ -255,6 +261,11 @@ domain, application, infrastructure and shared layers. CI fails if coverage drop
 - **Usage metering:** token accounting and failure recording.
 - **Key selection:** each request uses the caller's own key, the platform key, or the offline engine.
 - **API handlers:** origin checks, authentication gates and error formats.
+- **UI behaviour:** sign-in, sign-up, contact, report submission, tracking, profile and Gemini-key forms, and
+  the landing preview, driven through Testing Library with a faked API.
+- **Supabase adapters:** row mapping, error handling and key encryption against a recording fake client.
+- **End to end (Playwright):** a citizen signs in and files a report, an officer approves, routes and resolves
+  it, and the citizen sees the result. This runs on the production build with no external services.
 
 ## How this maps to the evaluation criteria
 
@@ -262,11 +273,11 @@ domain, application, infrastructure and shared layers. CI fails if coverage drop
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Problem alignment       | One flow for civic grievances and the emergencies hidden inside them; see _The problem_ and _How it works_          |
 | Smart, contextual logic | Gemini extraction fused with deterministic rules in `src/domain/policies/`; severity is never silently lowered      |
-| Code quality            | Clean architecture enforced by `dependency-cruiser`; strict TypeScript; one API wrapper; CSS Modules, no inline CSS |
+| Code quality            | Layering enforced by `dependency-cruiser`; strict TypeScript; lint caps on complexity and size; CSS Modules         |
 | Security                | Supabase Auth, signed HttpOnly sessions, RLS with no client access, encrypted per-user keys, nonce CSP, rate limits |
 | Efficiency              | Server components, browser-side image downscaling, time-bounded AI calls, offline fallback without network calls    |
-| Testing                 | 148 Vitest tests (~96% line coverage, 93% floor), run in CI with lint, typecheck, architecture checks and a build   |
-| Accessibility           | Skip link, landmarks, labelled controls, live regions, keyboard navigation, reduced-motion support                  |
+| Testing                 | 240 Vitest tests (~96% line coverage, 93% floor) and 12 Playwright end-to-end tests, all run in CI                  |
+| Accessibility           | WCAG 2.2 AA audited by axe in CI on every page; AA contrast, landmarks, live regions, full keyboard use             |
 | Real-world usability    | Text, voice and photo input in any language; live ticket tracking; officer review queue; deployed on Vercel         |
 
 ## Assumptions
